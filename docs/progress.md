@@ -52,3 +52,20 @@
 
 **Next step** - Check chapter A scenes a04-a09 in the emulator (jump discs), then the remaining picture
 captions (list from tools/capscan.py), movie-subtitle prototype (C22), chapter B translation.
+
+## 2026-11-27 night (unattended) - chapters B and C
+
+**Finished**
+- Group 1 approved by the user (DuckStation). ePSXe on this PC is unconfigured and crashes with any disc.
+- Chapters B and C translated (1,384 of 4,949 messages now in English; lint clean).
+- tools/tm.py (show untranslated, copy identical lines, merge batches, stats); scene-check plan
+  tools/redux/plans/scene.lua (jump number via memory poke, one disc for many scenes).
+- Fixed the glyph-cache overflow in long messages (one letter per record above 60 different pairs).
+
+**Learned** - see NOTES.md "Glyph cache limit".
+
+**Didn't work** - pair-only layout for long messages (garbage letters in Starsha's message).
+
+**Needs the user** - nothing new.
+
+**Next step** - chapters D-H, remaining captions (e.g. 旧東京地下・地球艦隊司令部 in scn_a06), menus, movies.
