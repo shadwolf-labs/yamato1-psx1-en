@@ -174,3 +174,20 @@ Each character is a 16-byte record, little-endian:
   first, before anything goes after the script. DATA05 now 7723 sectors; DATA02 stays 10283 (scn_hd08 line shortened
   by a few letters to keep its piece at 5 sectors). Rule: DATA02 must not grow, or it no longer fits with DATA05.
 - Verified on screen in Redux (test_rvH1): scn_h03f (Korsak), scn_h10c (Dessler).
+
+## Text inside pictures (2026-11-28)
+- tools/vrmsurvey.py FOLDER OUT: contact sheets of every distinct .vrm image (4-bit grey view) to spot Japanese.
+  Folders: menu, space (planets, no text), pro (scenes + bridge menus), battle, model, pmap, effe.
+- Bridge command menus are 4-bit textures at video memory (384,256): pro\SC00c.vrm (weapons/auto fire),
+  sc00d.vrm image 2 (steering), SC00e.vrm (warp). White (15) letters on transparent (0); each label is a sprite.
+  Ground combat: pro\SC98.vrm image 2 (legends), menu\menu01.vrm (soldier classes). tools/uitext.py redraws them.
+- The game cuts some labels into pieces: SC98 [選択][・][解除] = x 99-128 / 129-142 / 143-170 plus [全]
+  (156-171, y 192-203); "select/deselect" = 選択+・+解除, "select all / deselect all" = 全+選択+・+全+選択+解除.
+  Measured with a ruler test disc (hex digit per 16-pixel cell + ticks every 4 px drawn into the texture).
+- Captions below row 224 of 8-bit pictures: tools/capfind.py lists all 26 boxes (box 16, letters 15 or 0).
+  sc20 has two boxes side by side; sc32's second caption runs into the next image (x512 -> x640), so it is
+  rendered once and cut (captions.SPLITS); SC52 is dark letters (16) on a grey box (17).
+- pmap\H00-H14.vrm image 1 (448,256): crew profile cards (sketch + 4-6 lines of Japanese bio). Loaded by
+  scn_b01b/b01c/d17/d57/e09/f29/g30/g48 and a table in DATA04, but not seen on screen yet (not in b01b).
+- The bridge menus are not drawn with the BIOS font or font\font0.fnt (16x14 4-bit, 877 glyphs, loaded at
+  $80010018; inverting it changed nothing on the bridge). What uses font0 is unknown.

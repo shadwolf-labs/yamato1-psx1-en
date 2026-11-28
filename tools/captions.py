@@ -28,7 +28,27 @@ SHEETS = {
         (63, 84, 0, 195, 16, 15, "Earth Federation 32nd Japan Fleet"),   # 地球連合第32日本艦隊
         (85, 103, 0, 175, 16, 0, "Flagship: Command Battleship 225"),    # 旗艦・司令戦艦225号
     ]),
+    "pro_sc20": (11, 933, 512, [           # scn_a09: two captions side by side (white bar x 40-43 kept)
+        (224, 243, 0, 39, 16, 0, "Next day"),                              # 翌日
+        (224, 243, 44, 243, 16, 0, "Earth Command Medical Center"),        # 地球司令部・治療センター
+    ]),
+    "pro_sc32a": (11, 1933, 512, [         # scn_b06/b10/b13: 冥王星前線基地 | ガミラス軍銀河系侵 ...
+        (224, 243, 0, 131, 16, 15, "Pluto Front Base"),
+        (224, 243, 132, 251, 16, 15, "=sc32"),        # first part of a line split over two images (SPLITS)
+    ]),
+    "pro_sc32b": (11, 1933, 640, [         # ... 攻部隊 (continues the line above in the next image)
+        (224, 243, 0, 39, 16, 15, "=sc32"),
+    ]),
+    "pro_SC52": (11, 2631, 640, [          # scn_d44: dark letters on a grey box
+        (227, 240, 0, 221, 17, 16, "Gamilas Galactic Invasion Supply Base"),   # ガミラス軍・銀河系侵攻作戦補給基地
+    ]),
+    "pro_SC52b": (11, 2631, 576, [         # the line above it: バラン星北極点
+        (224, 239, 0, 99, 17, 16, "Balan North Pole"),
+    ]),
 }
+
+# A caption that runs from one image into the next: rendered once at the total width and cut, in order.
+SPLITS = {"sc32": "Gamilas Galactic Invasion Force"}   # ガミラス軍銀河系侵|攻部隊
 
 # Scene captions stored below row 224 of a scene background (black box = index 16, letters 0 or 15,
 # drawn as one quad the size of the box). (archive, sector, image VRAM x, English; "\n" = two lines)
@@ -36,6 +56,13 @@ STRIPS = [
     (11, 272, 512, "Mars"),                               # pro/sc02.vrm 火星
     (11, 311, 512, "Mars\nObservation Base"),             # pro/sc03.vrm 同・観測基地
     (11, 370, 512, "Near the Martian\nPolar Cap"),        # pro/sc04.vrm 火星極冠付近
+    (11, 992, 640, "Central Underground Garden"),         # pro/sc21.vrm 中央地下庭園 (scn_b04)
+    (11, 992, 512, "Days later: Earth Command HQ"),       # pro/sc21.vrm 後日、地球司令本部
+    (11, 2592, 640, "Pluto"),                             # pro/sc51.vrm 冥王星
+    (11, 2674, 640, "Planet Balan"),                      # pro/SC53.vrm バラン星 (scn_d44)
+    (11, 2988, 640, "12 days after leaving Iscandar\nRainbow Star Cluster"),   # pro/sc61a.vrm (scn_g49, return trip)
+    (11, 3068, 640, "76 days later\nOctopus Star Cluster"),                   # pro/sc61c.vrm 同・76日後 オクトパス星団宙域
+    (3, 3214, 384, " button opens the ring menu"),        # pro/tp03.vrm ○ボタンでリングメニューが開きます (○ is an icon)
 ]
 
 
@@ -52,7 +79,7 @@ def strip_box(vrm, vx):
 def _sheets_with_strips():
     out = dict(SHEETS)
     for arc, sec, vx, text in STRIPS:
-        out["strip_%d_%d" % (arc, sec)] = (arc, sec, vx, [("auto", text)])
+        out["strip_%d_%d_%d" % (arc, sec, vx)] = (arc, sec, vx, [("auto", text)])
     return out
 
 
@@ -60,6 +87,27 @@ def _image(vrm, vx):
     img = [c for c in chunks(vrm) if c[0] == "img" and c[1] == vx][0]
     _, x, y, w, h, off = img
     return off, w * 2, h
+
+
+def _split_pixels(key):
+    """pixels of every part of SPLITS[key], in sheet order: {(sheet, line index): rows}"""
+    parts = []
+    for name, (arc, sec, vx, lines) in _sheets_with_strips().items():
+        for k, ln in enumerate(lines):
+            if ln[0] != "auto" and ln[6] == "=" + key:
+                parts.append((name, k, ln[3] - ln[2] + 1, ln[1] - ln[0] + 1))
+    full = render_line(SPLITS[key], sum(p[2] for p in parts), parts[0][3])
+    out, x = {}, 0
+    for name, k, w, h in parts:
+        out[(name, k)] = [row[x:x + w] for row in full]
+        x += w
+    return out
+
+
+def line_pixels(name, k, text, width, height):
+    if text.startswith("="):
+        return _split_pixels(text[1:])[(name, k)]
+    return render_line(text, width, height)
 
 
 def render_line(text, width, height):
@@ -108,11 +156,14 @@ def patch_sheet(name):
         off, W, H = _image(vrm, vx)
         for k, (r0, r1, c0, c1, bg, fg, text) in enumerate(_lines(vrm, vx, lines)):
             key = "%s/%d" % (name, k)
-            px = cache.get(key) or render_line(text, c1 - c0 + 1, r1 - r0 + 1)
+            px = cache.get(key) or line_pixels(name, k, text, c1 - c0 + 1, r1 - r0 + 1)
             for i, r in enumerate(range(r0, r1 + 1)):
                 for j, c in enumerate(range(c0, c1 + 1)):
                     v = px[i][j]
-                    b[off + r * W + c] = bg if v == 0 else fg if v == 4 else GREY[v]
+                    if bg != 16:   # not the usual black box: no grey steps (they assume black -> white)
+                        b[off + r * W + c] = fg if v >= 2 else bg
+                    else:
+                        b[off + r * W + c] = bg if v == 0 else fg if v == 4 else GREY[v]
         return bytes(b)
     return arc, sec, fn
 
@@ -126,10 +177,12 @@ if __name__ == "__main__":
     cache = {}
     os.makedirs(os.path.join(HERE, "..", "captures", "captions"), exist_ok=True)
     for name, (arc, sec, vx, lines) in _sheets_with_strips().items():
+        from refs import refs
+        cnt = max(r["count"] for r in refs() if r["arc"] == arc and r["sector"] == sec)
         d = open(os.path.join(HERE, "..", "work", "disc", "DATA%02d.DAT" % arc), "rb").read()
-        vrm = d[sec * 2048:(sec + 64) * 2048]
+        vrm = d[sec * 2048:(sec + cnt) * 2048]
         for k, (r0, r1, c0, c1, bg, fg, text) in enumerate(_lines(vrm, vx, lines)):
-            px = render_line(text, c1 - c0 + 1, r1 - r0 + 1)
+            px = line_pixels(name, k, text, c1 - c0 + 1, r1 - r0 + 1)
             cache["%s/%d" % (name, k)] = px
             im = Image.new("RGB", (len(px[0]), len(px)))
             for y, row in enumerate(px):
