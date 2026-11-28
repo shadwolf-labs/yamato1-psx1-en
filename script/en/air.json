@@ -7,7 +7,7 @@
   "3518": "* Navigation assistant seat empty *",
   "361c": "* Gunnery assistant seat empty *|Without crew there, tags marking distant enemies aren't shown.",
   "39a0": "* The communications seat is empty *|Without crew in the communications seat, the Black Tigers and Cosmo Zero have a smaller range.",
-  "3d34": "* The engine control seat is empty *|Without Tokugawa in the engine control seat, you can't boost output for a while.|Because of this, you can't warp either.",
+  "3d34": "* Engine control seat empty *|Without Tokugawa there, you can't boost output, so you can't warp either.",
   "41d8": "* The engine room is empty *\nWithout Tokugawa in the engine room, you can't use the wave motion gun.",
   "448c": "* The machine shop is empty *|Without Sanada in the machine shop, you can't order production, and set production won't be carried out.",
   "48b0": "Without Kato in the pilots' room, the Black Tigers can't launch.",
