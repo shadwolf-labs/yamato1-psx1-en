@@ -133,10 +133,15 @@ captions (list from tools/capscan.py), movie-subtitle prototype (C22), chapter B
   Proven on screen with test lines on the opening movie (appear/disappear on time, two lines, playback normal);
   now on in every build (YM_MOVIESUBS=0 to leave out). Game boots and plays the opening normally with it.
 
-**Checked** - C22 and G10 played with their subtitles (tools/redux/plans/movie.lua plays any movie at boot):
-lines appear with the speakers. The other 15 not yet looked at; wording not checked by ear (Whisper transcripts).
+**Checked** - all 17 voiced movies played in Redux with their subtitles (tools/redux/plans/movie.lua plays any
+movie at boot; one frame per subtitle looked at): every line shows while its scene/speaker is on screen.
+
+**Needs the user (listen)** - transcripts are Whisper's; these look doubtful from the pictures:
+- G11_4 line 2 "Starsha, goodbye..." (Mamoru is staying with her - who says it, and is it right?)
+- G19 41-60 s: "Final targeting confirmed.", the second "Dessler Gun, fire!" (Dessler looks shocked) and
+  "Energy 130%, ready to fire!" (shown over the Yamato). The survey already marked this stretch unreliable.
 
 **Still open** - scn_a06 caption (旧東京地下・地球艦隊司令部 / 作戦司令室) and a04a: their pictures not found yet;
 SC98 vertical text; profile cards; XA voice messages; full weapon list in a real battle.
 
-**Next step** - look through the other 15 voiced movies with movie.lua; then XA voice messages; open picture items.
+**Next step** - XA voice messages (where do ALL.STR clips play?), open picture items, release patch tooling.
