@@ -144,4 +144,8 @@ movie at boot; one frame per subtitle looked at): every line shows while its sce
 **Still open** - scn_a06 caption (旧東京地下・地球艦隊司令部 / 作戦司令室) and a04a: their pictures not found yet;
 SC98 vertical text; profile cards; XA voice messages; full weapon list in a real battle.
 
-**Next step** - XA voice messages (where do ALL.STR clips play?), open picture items, release patch tooling.
+- Release tooling: tools/release.py makes the xdelta patch (8.2 MB) and checks it reproduces the disc
+  (work/release/, not in git). Not yet tried in an outside patcher (Delta Patcher / Rom Patcher JS).
+
+**Next step** - XA voice messages (where do ALL.STR clips play?), open picture items, try the patch in an
+outside patcher, README for the release.

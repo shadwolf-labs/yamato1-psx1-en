@@ -205,3 +205,9 @@ Each character is a 16-byte record, little-endian:
 - Any movie can be checked without playing to it: tools/redux/plans/movie.lua (YM_MOVIE = file number,
   YM_FRAMES = length) overwrites the opening movie's number/length ($gp = $80194618: +0x234/+0x238) just before
   it starts. Checked this way: C22 (27) and G10 (43), subtitles in step with the speakers.
+
+## Release patch (2026-11-28) - tools/release.py
+- Builds the disc without test hooks, makes an xdelta3-compatible VCDIFF patch (tools/vcdiff.py, from the PC Engine
+  project) and checks it by applying it to the original. 16-sector windows; a window whose data moved takes its
+  source from where that data was on the original; blanked areas copy from an all-zero area. 8.2 MB.
+- Original .bin md5 946e26166319fe14db27ac784ebba119 (the file in this folder; compare with Redump before release).
