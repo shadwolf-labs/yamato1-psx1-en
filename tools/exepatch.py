@@ -192,6 +192,10 @@ def block(jump=None):
     casm, csym, cpal, cpix = credit_asm()
     pixrows = "".join("    .byte %s\n" % ", ".join(str(b) for b in cpix[i:i + 16]) for i in range(0, len(cpix), 16))
     src = ASM.replace("FONT:", casm.replace("CPIX:", "CPIX:\n" + pixrows) + "    .align 2\nFONT:")
+    import moviesubs
+    if moviesubs.ENABLED:
+        prog = open(os.path.join(paths.ROOT, "work", "disc", "SLPS_019.00"), "rb").read()
+        src = src.replace("FONT:", moviesubs.asm(prog) + "    .align 2\nFONT:")
     ext = dict(csym)
     if jump:
         a01, table, start = jump
@@ -232,6 +236,10 @@ def build(orig=None, jump=None):
     put(0x80168A8C, [0x08000000 | (sym["GLYPH"] >> 2) & 0x3FFFFFF, 0], [0x27BDFFE0, 0xAFB10014])
     # title credit line
     put(0x80157C08, [0x0C000000 | (sym["CREDHOOK"] >> 2) & 0x3FFFFFF], [0x0C05A493])
+    # movie subtitles (tools/moviesubs.py)
+    import moviesubs
+    for addr, (orig_word, label) in (moviesubs.HOOKS.items() if moviesubs.ENABLED else []):
+        put(addr, [0x0C000000 | (sym[label] >> 2) & 0x3FFFFFF], [orig_word])
     if jump:  # test builds only
         put(0x8011B480, [0x0C000000 | (sym["JUMPHOOK"] >> 2) & 0x3FFFFFF], [0x0C051EA7])
     return bytes(out)
