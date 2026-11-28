@@ -1,0 +1,18 @@
+{
+  "9210": "The Yamato is controlled through the crew stationed around the ship.\nFirst, let's start by choosing a crew member.|Press the Circle button and a ring menu built around the crew appears.",
+  "97d4": "Turn this ring menu with Left and Right on the directional buttons. The crew member at the front of the ring is the one selected.",
+  "9b98": "From this menu you choose a crew member to run each of the Yamato's systems.|For gunnery, it's Kodai in the combat command seat. For movement, it's Shima at the helm... and so on.",
+  "a10c": "Yes.",
+  "a140": "This time we're attacking with the main guns, so the orders go through Kodai.|Choose Kodai on the ring menu and press Circle to confirm: the gunnery sub-menu appears.",
+  "a614": "From this menu, choose \"Auto Fire\" this time.|The Yamato's guns can also be fired by hand, but let's try auto fire first.|Once Auto Fire is chosen, a sub-menu appears for choosing the weapons that fire automatically.",
+  "aca8": "Choose a weapon with Up and Down and press Triangle to set it to auto fire.|Choose other weapons and keep pressing Triangle to set auto fire on several weapons.|Weapons that are set are shown in blue, like this.",
+  "b3ac": "For now, though, only the \"No. 1 Main Gun\" can be set to auto fire.|Be careful: auto fire can be set on several weapons, but only a limited number.",
+  "b8e0": "Auto fire can be set on at most four weapons in all. If you want to use a fifth weapon, you'll have to fire it by hand.|Will you choose strong long-range guns like the main guns, or defensive ones like the anti-aircraft guns...|At times you'll have to choose according to the kind of enemy.|Auto fire also needs a good deal of energy kept ready for each weapon.|This means that setting too much auto fire will reduce the Yamato's ability to move.",
+  "c734": "If you want speed first, keep auto fire settings to a minimum.|Against some enemies, the Yamato's speed will matter more than her firepower.",
+  "cc78": "I'm counting on you then, Kodai!\nSend some energy my way too!",
+  "ce6c": "When you have finished setting auto fire, press Circle to confirm.|Weapons set to auto fire will aim at enemies within range and fire on their own.",
+  "d310": "Finally, let's go over it again.\nThe steps are:|1: Open the ring menu\n   with Circle.|2: Choose Kodai in the combat\n   command seat; confirm with Circle.|3: Choose \"Auto Fire\"\n   from the sub-menu.|4: Choose \"No. 1 Main Gun\" in the\n   weapon list with Triangle.\n   Set auto fire with Circle.|...That's all.|That's the end of the explanation. Back on the main screen, set the No. 1 Main Gun to auto fire using these steps.|The enemy carrier must be careless: it hasn't launched its planes yet. Now is the time to strike!",
+  "e3f4": "Roger!!",
+  "e438": "Susumu Kodai, at the combat command seat!!",
+  "e54c": "Daisuke Shima, at the helm!!"
+}
