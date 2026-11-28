@@ -1,6 +1,9 @@
 """Contact sheets of every distinct picture in the .vrm files of one folder (4-bit grey view, labelled),
 to look for Japanese text.   python -X utf8 tools/vrmsurvey.py FOLDER OUTDIR [--8bit] [--only prefix1,prefix2]
 Label: index, file name, archive:sector, image index, video-memory x,y, size (16-bit units)."""
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import paths
 import hashlib, os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from refs import refs
@@ -21,7 +24,7 @@ for r in refs():
 cache, uniq = {}, {}
 for (arc, sec), (name, cnt) in sorted(seen.items(), key=lambda t: t[1][0].lower()):
     if arc not in cache:
-        cache[arc] = open(os.path.join(os.path.dirname(__file__), "..", "work", "disc", "DATA%02d.DAT" % arc), "rb").read()
+        cache[arc] = open(os.path.join(paths.DISCDIR, "DATA%02d.DAT" % arc), "rb").read()
     d = cache[arc][sec * 2048:(sec + cnt) * 2048]
     try:
         cs = vrm.chunks(d)

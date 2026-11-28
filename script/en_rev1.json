@@ -1,0 +1,6 @@
+{
+ "_note": "English for messages that exist only in Rev 1 (ids from work/catalog_rev1.json); every other Rev 1 message takes the English of the same Japanese text in the original release (tools/build.py load_en).",
+ "scn_f20:3090": "The Wave-Motion Gun!|Fire the Wave-Motion Gun at the artificial sun!! Turn the bow toward the artificial sun!!",
+ "scn_f15:9ff0": "The outer shell of this fortress is strong.|If I hide in a hollow, I might survive the blast. That's what I'm counting on.|The chance of surviving is probably less than 1%, but I'll bet on that 1%.|But there's no need for you to take that risk too...|Watch the explosion, then come and look for me if you like.|...Though... you may only find my body...",
+ "hbc_warn:2188": "During ground combat, the space battle goes on at the same time.|Press SELECT to go back to space. Keep an eye on the battle in space too as you play."
+}

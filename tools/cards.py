@@ -6,6 +6,9 @@ block 2 = the line endings (below it). The English goes into block 1 only (right
 line, squeezed or smaller if needed); block 2's letters are erased.
 Text: script/cards_en.json.   python tools/cards.py -> previews captures/cards_en_*.png
 """
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import paths
 import json
 import os
 import sys
@@ -164,7 +167,7 @@ def patches():
 if __name__ == "__main__":
     from PIL import Image
     from refs import refs
-    d1 = open(os.path.join(HERE, "..", "work", "disc", "DATA01.DAT"), "rb").read()
+    d1 = open(os.path.join(paths.DISCDIR, "DATA01.DAT"), "rb").read()
     tiles, cache = [], {}
     for n, sec in CARDS.items():
         cnt = max(r["count"] for r in refs() if r["arc"] == 1 and r["sector"] == sec)

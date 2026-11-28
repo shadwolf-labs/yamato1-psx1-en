@@ -6,6 +6,9 @@ Chunk list after a u32 total size:
   $16: separator      $FFFF001A: end of the list
   python tools/vrm.py ARCHIVE SECTOR COUNT OUTDIR    -> one PNG per image for every 16/256-colour palette
 """
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import paths
 import os
 import struct
 import sys
@@ -38,7 +41,7 @@ def rgb(c):
 def main():
     from PIL import Image
     arc, sec, cnt, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
-    d = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "work", "disc",
+    d = open(os.path.join(paths.DISCDIR,
                           "DATA%02d.DAT" % int(arc)), "rb").read()[sec * 2048:(sec + cnt) * 2048]
     os.makedirs(out, exist_ok=True)
     ch = chunks(d)

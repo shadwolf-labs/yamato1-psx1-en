@@ -1,6 +1,9 @@
 """Find caption boxes in the parts of 8-bit pictures below the 224 visible rows (box = index 16, letters 15/0,
 greys 4/8/12) and render them for reading.   python -X utf8 tools/capfind.py OUTDIR
 -> OUTDIR/caps.json [(archive, sector, image x, name, row0, row1, col0, col1)] + OUTDIR/capsNN.png sheets"""
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import paths
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from refs import refs
@@ -15,7 +18,7 @@ for r in refs():
         continue
     seen.add((r["arc"], r["sector"]))
     if r["arc"] not in cache:
-        cache[r["arc"]] = open(os.path.join(os.path.dirname(__file__), "..", "work", "disc", "DATA%02d.DAT" % r["arc"]), "rb").read()
+        cache[r["arc"]] = open(os.path.join(paths.DISCDIR, "DATA%02d.DAT" % r["arc"]), "rb").read()
     cnt = max(x["count"] for x in refs() if x["arc"] == r["arc"] and x["sector"] == r["sector"]) if False else r["count"]
     d = cache[r["arc"]][r["sector"] * 2048:(r["sector"] + cnt) * 2048]
     try:

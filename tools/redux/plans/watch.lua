@@ -3,13 +3,14 @@
 local n = tonumber(os.getenv("YM_SCENE") or "1")
 local gap = tonumber(os.getenv("YM_GAP") or "20")
 local secs = tonumber(os.getenv("YM_SECS") or "20")
+local T0 = tonumber(os.getenv("YM_T0") or "129")   -- second when UP is pressed on the title menu
 local p = {}
-p[#p + 1] = { frame = 128 * 60, poke = 0x8010E7FC, value = n, size = 2 }
-p[#p + 1] = { frame = 129 * 60, press = "UP" }
-p[#p + 1] = { frame = 130 * 60, press = "CIRCLE" }
-local f = 131 * 60
+p[#p + 1] = { frame = (T0 - 1) * 60, poke = tonumber(os.getenv("YM_JUMPADDR") or "0x8010E7FC"), value = n, size = 2 }
+p[#p + 1] = { frame = T0 * 60, press = "UP" }
+p[#p + 1] = { frame = (T0 + 1) * 60, press = "CIRCLE" }
+local f = (T0 + 2) * 60
 local i = 0
-while f < (131 + secs) * 60 do
+while f < (T0 + 2 + secs) * 60 do
     i = i + 1
     p[#p + 1] = { frame = f, shot = string.format("w%03d", i) }
     f = f + gap

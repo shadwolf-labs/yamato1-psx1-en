@@ -25,14 +25,51 @@ import dat05
 import entext
 import exepatch
 from refs import DISC, ROOT
+import paths
 
-CAT = os.path.join(ROOT, "work", "catalog.json")
+CAT = paths.CATALOG
 EN = os.path.join(ROOT, "script", "en")
 MAXLINES = 4
 PAIR_LIMIT = 60   # more different 2-letter codes than this -> one letter per record
 
 
 def load_en(only=None):
+    if paths.VER != "rev0":
+        return load_en_rev1(only)
+    return load_en_rev0(only)
+
+
+def load_en_rev1(only=None):
+    """Rev 1: each message takes the English of the same Japanese text in the original release (same file
+    first); lines that exist only in Rev 1 come from script/en_rev1.json."""
+    import collections
+    en0 = load_en_rev0(None)
+    c0 = json.load(open(os.path.join(ROOT, "work", "catalog.json"), encoding="utf-8"))
+    c1 = json.load(open(CAT, encoding="utf-8"))
+    by_text = collections.defaultdict(list)
+    for m in c0:
+        if m["id"] in en0:
+            by_text[m["text"]].append(m["id"])
+    extra = {k: v for k, v in json.load(open(os.path.join(EN, "..", "en_rev1.json"), encoding="utf-8")).items()
+             if not k.startswith("_")}
+    out = {}
+    for m in c1:
+        piece = m["id"].split(":")[0]
+        if only and piece not in only:
+            continue
+        if m["id"] in extra:
+            out[m["id"]] = extra[m["id"]]
+            continue
+        ids = by_text.get(m["text"], [])
+        same = [i for i in ids if i.split(":")[0] == piece] or [i for i in ids if i.split(":")[1] == m["id"].split(":")[1]] or ids
+        if same:
+            out[m["id"]] = en0[same[0]]
+        elif m["id"] in en0:          # text corrected in Rev 1 (typo), same message: same English
+            out[m["id"]] = en0[m["id"]]
+    return out
+
+
+def load_en_rev0(only=None):
     out = {}
     for f in sorted(glob.glob(os.path.join(EN, "*.json"))):
         piece = os.path.basename(f)[:-5]
@@ -122,7 +159,9 @@ def graphics():
     import uitext
     import cards
     import titlelogo
-    return [(0, 1782, titlelogo.patch)] + captions.patches() + uitext.patches() + cards.patches()   # logo; captions; menus; crew cards
+    from refs import locate
+    pics = [(0, 1782, titlelogo.patch)] + captions.patches() + uitext.patches() + cards.patches()   # logo; captions; menus; crew cards
+    return [locate(a, s)[:2] + (fn,) for a, s, fn in pics]     # tables use original-release positions
 
 
 def scene_list():
@@ -220,7 +259,8 @@ def build(name, only=None, log=print, start=None, release=False):
     if not release:
         scenes = scene_list()
         table = [newpos.get(s, (s, c)) for _, s, c in scenes]
-        a01 = newpos.get(18, (18, 0))[0]
+        s01 = [s for n, s, c in scenes if n == "scn_a01"][0]   # the prologue scene (NEW GAME loads it)
+        a01 = newpos.get(s01, (s01, 0))[0]
         idx = [n for n, _, _ in scenes].index(start) + 1 if start else 0
         jump = (a01, table, idx)
     current["SLPS_019.00"] = exepatch.build(current.get("SLPS_019.00"), jump)

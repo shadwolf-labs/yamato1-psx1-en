@@ -13,7 +13,9 @@ import struct
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DISC = os.path.join(ROOT, "work", "disc")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as _paths
+DISC = _paths.DISCDIR
 PAT = re.compile(rb"(.{4})(.{2})(.{2})[a-zA-Z]:\x5c([\x20-\x7e]{1,60}?\.[a-zA-Z0-9]{2,4})\x00", re.S)
 
 
@@ -64,3 +66,24 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+_R0 = None
+
+
+def locate(arc, sector):
+    """(arc, sector, count) on the version being built of the file that is at (arc, sector) on the original
+    release (tables in the tools are written with original-release positions)."""
+    global _R0
+    if _paths.VER == "rev0":
+        cnt = max(r["count"] for r in refs() if r["arc"] == arc and r["sector"] == sector)
+        return arc, sector, cnt
+    if _R0 is None:
+        d0 = os.path.join(ROOT, "work", "disc")
+        _R0 = []
+        for f in sorted(glob.glob(os.path.join(d0, "DATA*.DAT"))) + [os.path.join(d0, "SLPS_019.00")]:
+            _R0 += scan(os.path.basename(f), open(f, "rb").read())
+    names = {r["name"].lower().split("\\")[-1] for r in _R0 if r["arc"] == arc and r["sector"] == sector}
+    hits = {(r["arc"], r["sector"], r["count"]) for r in refs() if r["name"].lower().split("\\")[-1] in names}
+    assert len(hits) == 1, ("cannot locate", arc, sector, names, hits)
+    return hits.pop()

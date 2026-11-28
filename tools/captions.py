@@ -8,6 +8,9 @@ SHEETS: (archive, sector of the .vrm, image VRAM x, [ (row0, row1, col0, col1, B
   python tools/captions.py           re-render tools/fonts/captions.bin (needs Pillow) + previews in captures/
   patches() -> [(archive, sector, function(bytes) -> bytes)] for build.py
 """
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import paths
 import json
 import os
 import struct
@@ -217,7 +220,7 @@ if __name__ == "__main__":
     for name, (arc, sec, vx, lines) in _sheets_with_strips().items():
         from refs import refs
         cnt = max(r["count"] for r in refs() if r["arc"] == arc and r["sector"] == sec)
-        d = open(os.path.join(HERE, "..", "work", "disc", "DATA%02d.DAT" % arc), "rb").read()
+        d = open(os.path.join(paths.DISCDIR, "DATA%02d.DAT" % arc), "rb").read()
         vrm = d[sec * 2048:(sec + cnt) * 2048]
         for k, (r0, r1, c0, c1, bg, fg, text) in enumerate(_lines(vrm, vx, lines)):
             px = line_pixels(name, k, text, c1 - c0 + 1, r1 - r0 + 1)

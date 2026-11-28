@@ -18,7 +18,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from msgscan import messages
 from refs import DISC, ROOT, refs
 
-OUT = os.path.join(ROOT, "work", "catalog.json")
+import paths as _paths
+OUT = _paths.CATALOG
 
 
 def jtext(recs):
@@ -33,7 +34,7 @@ def jtext(recs):
 def build():
     R = refs()
     out = []
-    for arc in (0, 2, 3, 5, 12):
+    for arc in (0, 2, 3, 5, 12) + ((13,) if _paths.VER == "rev1" else ()):   # Rev 1 adds hbc_warn.dat to DATA13
         name = "DATA%02d.DAT" % arc
         d = open(os.path.join(DISC, name), "rb").read()
         pcs = {}

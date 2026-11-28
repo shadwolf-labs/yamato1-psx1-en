@@ -1,8 +1,11 @@
 """Disassemble the original program (work/disc/SLPS_019.00) around an address (capstone).
    python -X utf8 tools/disasm.py ADDRESS [COUNT=64] [BEFORE=0]"""
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import paths
 import struct, sys, os
 import capstone
-d = open(os.path.join(os.path.dirname(__file__), "..", "work", "disc", "SLPS_019.00"), "rb").read()
+d = open(os.path.join(paths.DISCDIR, "SLPS_019.00"), "rb").read()
 t_addr = struct.unpack_from("<I", d, 0x18)[0]
 a = int(sys.argv[1], 16)
 n = int(sys.argv[2]) if len(sys.argv) > 2 else 64

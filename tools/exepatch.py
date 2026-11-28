@@ -13,6 +13,7 @@ bytes loaded just below the original program:
   python -I tools/exepatch.py OUT.EXE      write the patched program (for checks)
 """
 import os
+import re
 import struct
 import sys
 
@@ -20,7 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths
 from mipsasm import assemble
 
-ORIG_BASE = 0x8010E800
+import reloc
+ORIG_BASE = reloc.load_addr()          # 0x8010E800 original release, 0x8010DF00 Rev 1
 RESERVE = 0x6000   # 24 KB (was 16 KB; movie + title voice subtitles need the room)
 BASE = ORIG_BASE - RESERVE
 
@@ -187,6 +189,16 @@ def credit_asm():
     return CREDIT_ASM, sym, pal, pix
 
 
+def relocate_src(src):
+    """j/jal to original-release addresses -> the version being built (tools/reloc.py)"""
+    return re.sub(r"\b(j|jal)(\s+)0x([0-9a-fA-F]{8})\b",
+                  lambda m: "%s%s0x%08x" % (m.group(1), m.group(2), reloc.R(int(m.group(3), 16))), src)
+
+
+def jal(t):
+    return 0x0C000000 | (t >> 2) & 0x3FFFFFF
+
+
 def block(jump=None):
     """jump: None (release) or (scn_a01 sector, [(sector, count), ...] for scene numbers 1..n, start number)"""
     from font8 import font_bytes
@@ -196,7 +208,7 @@ def block(jump=None):
     import moviesubs
     src = src.replace("TITLESUBCALL", "    jal TITLESUB\n    nop" if moviesubs.ENABLED else "")
     if moviesubs.ENABLED:
-        prog = open(os.path.join(paths.ROOT, "work", "disc", "SLPS_019.00"), "rb").read()
+        prog = open(os.path.join(paths.DISCDIR, "SLPS_019.00"), "rb").read()
         src = src.replace("FONT:", moviesubs.asm(prog) + "    .align 2\nFONT:")
     ext = dict(csym)
     if jump:
@@ -204,6 +216,7 @@ def block(jump=None):
         rows = "".join("    .half %d, %d\n" % st for st in table)
         src = src.replace("FONT:", JUMP_ASM + "    .align 2\nJTABLE:\n" + rows + "FONT:")
         ext.update({"A01SEC": a01, "JUMPIDX": JUMP_ADDR})
+    src = relocate_src(src)
     code, sym = assemble(src, BASE, ext)
     o = sym["CPAL"] - BASE
     code = code[:o] + cpal + code[o + 32:]
@@ -216,7 +229,7 @@ def block(jump=None):
 
 
 def build(orig=None, jump=None):
-    p = bytearray(orig or open(os.path.join(paths.ROOT, "work", "disc", "SLPS_019.00"), "rb").read())
+    p = bytearray(orig or open(os.path.join(paths.DISCDIR, "SLPS_019.00"), "rb").read())
     hdr, text = p[:0x800], p[0x800:]
     t_addr, t_size = struct.unpack_from("<II", hdr, 0x18)
     assert t_addr == ORIG_BASE, "program already patched?"
@@ -224,7 +237,8 @@ def build(orig=None, jump=None):
     out = bytearray(hdr) + blk + text
     struct.pack_into("<II", out, 0x18, BASE, t_size + RESERVE)
 
-    def put(addr, words, expect=None):
+    def put(addr, words, expect=None, raw=False):
+        addr = addr if raw else reloc.R(addr)
         o = 0x800 + addr - BASE
         if expect is not None:
             got = struct.unpack_from("<%dI" % len(expect), out, o)
@@ -232,20 +246,25 @@ def build(orig=None, jump=None):
         struct.pack_into("<%dI" % len(words), out, o, *words)
 
     # heap size $FE800 -> $FE800 - RESERVE  (ori a1, a1, 0xe800)
-    put(0x8011C4F8, [0x34A50000 | ((0xFE800 - RESERVE) & 0xFFFF)], [0x34A5E800])
-    assert (0xFE800 - RESERVE) >> 16 == 0xF, "lui a1, 0x000f would need changing too"
+    heap = 0xF0000 | reloc.word_at(reloc.R(0x8011C4F8)) & 0xFFFF   # InitHeap size (ends at the program)
+    assert 0x80010000 + heap == ORIG_BASE, hex(heap)
+    put(0x8011C4F8, [0x34A50000 | ((heap - RESERVE) & 0xFFFF)], [0x34A50000 | heap & 0xFFFF])
+    assert (heap - RESERVE) >> 16 == 0xF, "lui a1, 0x000f would need changing too"
     # font hook
     put(0x80168A8C, [0x08000000 | (sym["GLYPH"] >> 2) & 0x3FFFFFF, 0], [0x27BDFFE0, 0xAFB10014])
     # title credit line
-    put(0x80157C08, [0x0C000000 | (sym["CREDHOOK"] >> 2) & 0x3FFFFFF], [0x0C05A493])
+    put(0x80157C08, [jal(sym["CREDHOOK"])], [jal(reloc.R(0x8016924C))])
     # movie subtitles (tools/moviesubs.py)
     import moviesubs
     for addr, (orig_word, label) in (moviesubs.HOOKS.items() if moviesubs.ENABLED else []):
-        put(addr, [0x0C000000 | (sym[label] >> 2) & 0x3FFFFFF], [orig_word])
+        put(addr, [jal(sym[label])], [jal(reloc.R((orig_word & 0x3FFFFFF) << 2 | 0x80000000))])
     if moviesubs.ENABLED:   # script command 0x45 (XA voice) -> VOICEHOOK, for the title-screen voice subtitles
-        put(0x8018B4C4, [sym["VOICEHOOK"]], [0x8014C0E4])
+        tab = [a for a in reloc.find_word(reloc.R(0x8014C0E4)) if a >= 0x80180000]   # command table entry 0x45
+        assert len(tab) == 1, tab
+        put(tab[0], [sym["VOICEHOOK"]], [reloc.R(0x8014C0E4)], raw=True)
     if jump:  # test builds only
-        put(0x8011B480, [0x0C000000 | (sym["JUMPHOOK"] >> 2) & 0x3FFFFFF], [0x0C051EA7])
+        site = reloc.R(0x8011B2BC) + (0x8011B480 - 0x8011B2BC)    # 'jal malloc' in the scene loader
+        put(site, [jal(sym["JUMPHOOK"])], [jal(reloc.R(0x80147A9C))], raw=True)
     return bytes(out)
 
 

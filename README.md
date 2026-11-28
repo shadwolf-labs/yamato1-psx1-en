@@ -29,7 +29,7 @@ Star Blazers dub.
 
 ## Patching
 
-There is one patch for each Redump dump of the game. Both give exactly the same translated disc.
+There is one patch for each Redump dump of the game; each translates that version.
 
 | Your copy (Redump) | Patch |
 |---|---|
@@ -47,12 +47,11 @@ Checksums of the `.bin` before patching (Redump):
 | (Japan) | 701,912,064 | A9E15BBB | 946e26166319fe14db27ac784ebba119 | e6fff3ba0b6793239d7bacfd8566d9678afba30c |
 | (Japan) (Rev 1) | 701,606,304 | 1A89BBD5 | 6a90f1721c6176d42c6a3ac35f5d538d | 0a0ab98b2bebad452d69e93dcfbc80a4ad4933c8 |
 
-After patching (both): 701,912,064 bytes, MD5 6422d697c59b7901dc86f909a3c0e89e,
-SHA-1 8cb755f149a764625917962ddee2000a5d97cbf3.
+After patching: see the release's `README.txt` for the checksums of each patched `.bin`.
 
-The translation is built on the original release. Rev 1 differs only in a few lines of Japanese text
-(for example the Analyzer's farewell to Yuki), a reworked program file and the removal of duplicate scene
-data; the movies are the same. Patching Rev 1 therefore gives the translated original release.
+Rev 1 corrects a few lines of the Japanese script (and the year in the prologue caption) and drops some unused
+data; the English is the same in both versions, plus Rev 1's added lines (a ground-combat tip, one extra order
+in a battle scene).
 
 The patched game is meant to run on a real PlayStation; it was tested in PCSX-Redux and DuckStation.
 

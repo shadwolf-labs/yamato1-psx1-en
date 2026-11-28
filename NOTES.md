@@ -230,3 +230,16 @@ Each character is a 16-byte record, little-endian:
 - The code block below the program is now 24 KB (heap 8 KB smaller).
 - Weapon menu: only 7 names exist as pictures (SC00c); the other weapons of the 12 must be drawn another way
   (font0.fnt?). Needs a late-game battle to check.
+
+## Rev 1 (2026-11-28)
+- Redump: (Japan) (Rev 1), also SLPS-03234. Built with YM_VER=rev1 (tools/paths.py): its own extracted files
+  (work/disc_rev1), catalogue (work/catalog_rev1.json) and program addresses (tools/reloc.py: rev0 code address
+  -> Rev 1 by matching 16 instructions with address fields masked; 98% of the code is the same, shifted).
+- Rev 1 program loads at $8010DF00 (rev0 $8010E800); gp $80194654 (rev0 $80194618); movie number at gp+0x238.
+  Jump-number address for test discs $8010DEFC; title menu input accepted a few seconds later (YM_T0=134).
+- Text: Rev 1 fixes typos (犯し->侵し, なるしょう->なるでしょう, 森サン->雪サン in the Analyzer's farewell, page break in
+  Sanada's f15 line), adds an order in scn_f20 and a new file hbc_warn.dat (DATA13, ground-combat SELECT tip),
+  blanks the scn_Z* death-cry files, renames scn_p00 to sc41c. English for Rev 1-only lines: script/en_rev1.json;
+  all other lines take the English of the same Japanese text (tools/build.py load_en_rev1).
+- Pictures: all identical to rev0 except A01A.vrm (prologue caption, 2119 -> 2199); tools address pictures by
+  original-release position, translated with refs.locate().

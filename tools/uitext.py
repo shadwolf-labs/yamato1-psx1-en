@@ -10,6 +10,9 @@ LABELS: name -> (archive, sector of the .vrm, image video-memory x, [(x0, y0, x1
   python tools/uitext.py      re-render tools/fonts/uitext.json (needs Pillow) + previews captures/uitext_*.png
   patches() -> [(archive, sector, function(bytes) -> bytes)] for build.py
 """
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import paths
 import json
 import os
 import sys
@@ -162,7 +165,7 @@ if __name__ == "__main__":
     from refs import refs
     for name, (arc, sec, vx, labels) in LABELS.items():
         cnt = max(r["count"] for r in refs() if r["arc"] == arc and r["sector"] == sec)
-        d = open(os.path.join(HERE, "..", "work", "disc", "DATA%02d.DAT" % arc), "rb").read()[sec * 2048:(sec + cnt) * 2048]
+        d = open(os.path.join(paths.DISCDIR, "DATA%02d.DAT" % arc), "rb").read()[sec * 2048:(sec + cnt) * 2048]
         new = patch(name)[2](d)
         off, W, H = _image(new, vx)
         im = Image.new("RGB", (W * 2, H))

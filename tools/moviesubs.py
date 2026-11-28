@@ -31,7 +31,7 @@ TVX, TVY = 832, 480  # title subtitle texture (4-bit, 64 x 32 halfwords) and pal
 TCX, TCY = 768, 497
 TSX, TSY = 32, 4     # on screen
 
-HOOKS = {  # address: (original word, our label)
+HOOKS = {  # address: (original word, our label) - original-release values, relocated by exepatch
     0x801465F4: (0x0C05312F, "MOVSTART"),
     0x8014685C: (0x0C052987, "MOVFRAME"),
     0x80146C98: (0x0C059825, "SUBSLICE"),
@@ -53,7 +53,7 @@ MOVSTART:                   # a0-a2 belong to $8014C4BC: keep them
     sw zero, 0(t0)
     la t5, CURCNT
     sw zero, 0(t5)
-    lw t1, 0x234(gp)        # file number of this movie
+    lw t1, GPMOVIE(gp)      # file number of this movie
     la t2, SUBDIR
     ori t4, zero, 0xffff
 MS_L:
@@ -664,7 +664,9 @@ def data_asm(program):
 
 def asm(program):
     v0 = TVY - 256
-    c = dict(BANDOFF=BANDY * 48, TDIV=TDIV, TVX=TVX, TVY=TVY, TCX=TCX, TCY=TCY, TSX=TSX, TSY=TSY, TSX2=TSX + 256,
+    import reloc
+    gpmovie = reloc.word_at(reloc.R(0x801465C8)) & 0xFFFF    # lw v1, 0x234(gp) (0x238 in Rev 1)
+    c = dict(GPMOVIE=gpmovie, BANDOFF=BANDY * 48, TDIV=TDIV, TVX=TVX, TVY=TVY, TCX=TCX, TCY=TCY, TSX=TSX, TSY=TSY, TSX2=TSX + 256,
              TSY2=TSY + 31, TUV0=v0 << 8, TUV1=255 | v0 << 8, TUV2=(v0 + 31) << 8, TUV3=255 | (v0 + 31) << 8,
              TCLUT=(TCY << 6) | (TCX >> 4), TTPAGE=(TVX // 64) | (1 << 4))
     src = ASM
