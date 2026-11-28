@@ -149,3 +149,22 @@ SC98 vertical text; profile cards; XA voice messages; full weapon list in a real
 
 **Next step** - XA voice messages (where do ALL.STR clips play?), open picture items, try the patch in an
 outside patcher, README for the release.
+
+## 2026-11-28 midday - pictures, crew cards, title voice
+
+**Finished** (test disc test_rvH16, all checked in Redux)
+- Captions: scn_a04 "7 days later" (七日後); scn_a06 "Under Old Tokyo: Earth Fleet HQ / Operations Room" (pieces
+  stored mirrored and upside down).
+- Crew profile cards in the attract demo (leave the title alone ~70 s): all 12 bios in English (tools/cards.py,
+  script/cards_en.json).
+- Starsha's message on the title screen is subtitled (10 lines, in time with her voice): it plays by itself when
+  the title appears. Same mechanism ready for the 8 answering-machine clips (ALL.STR) - subtitles written.
+- Code block below the program raised to 24 KB (DECISIONS.md).
+
+**Not yet seen / open**
+- Answering-machine clips (ALL.STR): the title script plays one at random, but I haven't caught it playing yet
+  (likely when the title comes round again after the demo). Their subtitles show automatically if it's on the title.
+- SC98 ground-combat hints "を押しながら" (vertical) and "選択ワク": need the party-selection screen on screen.
+- Weapon list: only 7 names exist as pictures; the other 5 weapons need a late-game battle to check.
+
+**Next step** - catch an ALL.STR clip (idle through two title loops with the breakpoint), SC98 hints, release.
