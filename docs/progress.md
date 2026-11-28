@@ -133,11 +133,10 @@ captions (list from tools/capscan.py), movie-subtitle prototype (C22), chapter B
   Proven on screen with test lines on the opening movie (appear/disappear on time, two lines, playback normal);
   now on in every build (YM_MOVIESUBS=0 to leave out). Game boots and plays the opening normally with it.
 
-**Not yet checked** - the real voiced movies with their subtitles (movies are started by the game flow, not by the
-scene jump; e.g. scn_c22 is the dialogue before movie C22). Timing comes from Whisper's transcripts; names fixed
-by context, wording not checked by ear.
+**Checked** - C22 and G10 played with their subtitles (tools/redux/plans/movie.lua plays any movie at boot):
+lines appear with the speakers. The other 15 not yet looked at; wording not checked by ear (Whisper transcripts).
 
 **Still open** - scn_a06 caption (旧東京地下・地球艦隊司令部 / 作戦司令室) and a04a: their pictures not found yet;
 SC98 vertical text; profile cards; XA voice messages; full weapon list in a real battle.
 
-**Next step** - find how to start a movie directly (script command for movies) to check subtitle timing; XA voices.
+**Next step** - look through the other 15 voiced movies with movie.lua; then XA voice messages; open picture items.

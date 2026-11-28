@@ -202,3 +202,6 @@ Each character is a 16-byte record, little-endian:
   from a 320x32 2-bit mask (white letters + black outline) rendered when the subtitle changes.
 - Verified (Redux): test lines on OPEN00 appear/disappear on time, two lines, outline, playback unaffected.
 - Bug met: unaligned word read of the 2nd movie's list (address error -> hang). Lists are now .align 2.
+- Any movie can be checked without playing to it: tools/redux/plans/movie.lua (YM_MOVIE = file number,
+  YM_FRAMES = length) overwrites the opening movie's number/length ($gp = $80194618: +0x234/+0x238) just before
+  it starts. Checked this way: C22 (27) and G10 (43), subtitles in step with the speakers.
