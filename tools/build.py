@@ -152,6 +152,9 @@ def build(name, only=None, log=print, start=None, release=False):
             buf = bytearray(whole[base:base + ms[0]["count"] * 2048])
         end = script_end(buf)
         tail = bytearray()
+        # Pass 1: messages that fit stay where they are; the space they no longer use, and the old space of
+        # messages that grew (each message has exactly one pointer, checked), becomes free "holes".
+        holes, grown = [], []
         for m in sorted(ms, key=lambda m: m["rel"]):
             rec, warn = records(m, en[m["id"]])
             for w in warn:
@@ -160,13 +163,34 @@ def build(name, only=None, log=print, start=None, release=False):
             old = m["nrec"] * 16 + 4
             if len(rec) <= old:
                 buf[m["rel"]:m["rel"] + len(rec)] = rec
+                a = (m["rel"] + len(rec) + 3) & ~3
+                if m["rel"] + old - a >= 36:
+                    holes.append([a, m["rel"] + old])
             elif m["ptr"] is not None:
-                at = end + len(tail)
-                struct.pack_into("<I", buf, m["ptr"], at)
-                tail += rec
+                grown.append((m, rec))
+                holes.append([m["rel"], m["rel"] + old])
             else:
                 log(f"WARNING {m['id']}: {len(rec) // 16} records, only {m['nrec']} fit (no pointer); kept Japanese")
                 nwarn += 1
+        merged = []
+        for h in sorted(holes):
+            if merged and h[0] <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], h[1])
+            else:
+                merged.append(h)
+        holes = merged
+        # Pass 2: grown messages, biggest first, go into the smallest hole they fit (else after the script).
+        for m, rec in sorted(grown, key=lambda t: -len(t[1])):
+            fit = [h for h in holes if h[1] - h[0] >= len(rec)]
+            if fit:
+                h = min(fit, key=lambda h: h[1] - h[0])
+                at = h[0]
+                buf[at:at + len(rec)] = rec
+                h[0] = (at + len(rec) + 3) & ~3
+            else:
+                at = end + len(tail)
+                tail += rec
+            struct.pack_into("<I", buf, m["ptr"], at)
         if base == 0 and sec == 0 and ms[0]["count"] == 0:
             current[fname] = bytes(buf)
             continue

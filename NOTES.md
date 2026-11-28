@@ -165,3 +165,12 @@ Each character is a 16-byte record, little-endian:
 - Script header variants (the 1,497 unmatched DATA05 messages), DATA00 menu text layout and where it is loaded.
 - Peak heap use in battles / the movie player; how STAR.STR and ALL.STR are played and whether the game shows text.
 - The movie player code and its spare CPU time.
+
+## Disc space (2026-11-27)
+- With every story scene in English, DATA05 would grow 7090 -> 8178 sectors and DATA02 by 2 sectors. A grown file
+  moves whole into ZZZZ3MIN.BIN (13500 sectors), so DATA02 (10283) + DATA05 didn't fit.
+- Fix in build.py: free space inside each script (old spot of a message that moved, unused space after a message
+  that shrank; every message has exactly one pointer, checked) is reused for grown messages, smallest fitting hole
+  first, before anything goes after the script. DATA05 now 7723 sectors; DATA02 stays 10283 (scn_hd08 line shortened
+  by a few letters to keep its piece at 5 sectors). Rule: DATA02 must not grow, or it no longer fits with DATA05.
+- Verified on screen in Redux (test_rvH1): scn_h03f (Korsak), scn_h10c (Dessler).
