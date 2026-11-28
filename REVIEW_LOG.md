@@ -12,3 +12,6 @@ then the bridge scene and the Mars scene; checked in Redux that a02 follows a01)
 | a02 | review1 | APPROVED | |
 
 Note: ePSXe on this PC crashes with any disc (original too): it has never been configured. Reviews use DuckStation.
+
+## Movie lines checked by ear
+- G11_4 "Starsha, goodbye..." confirmed correct by the user (2026-11-28, PCSX-Redux).

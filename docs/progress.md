@@ -137,7 +137,7 @@ captions (list from tools/capscan.py), movie-subtitle prototype (C22), chapter B
 movie at boot; one frame per subtitle looked at): every line shows while its scene/speaker is on screen.
 
 **Needs the user (listen)** - transcripts are Whisper's; these look doubtful from the pictures:
-- G11_4 line 2 "Starsha, goodbye..." (Mamoru is staying with her - who says it, and is it right?)
+- G11_4 line 2 "Starsha, goodbye..." - checked by the user by ear (2026-11-28): correct.
 - G19 41-60 s: "Final targeting confirmed.", the second "Dessler Gun, fire!" (Dessler looks shocked) and
   "Energy 130%, ready to fire!" (shown over the Yamato). The survey already marked this stretch unreliable.
 
