@@ -23,6 +23,6 @@
 - Redux's Lua has no gzip writer; states are written raw and gzipped by tools/redux.py.
 - `python -I` hides Pillow; tools/sheet.py is run without -I.
 
-**Needs the user** - the 7 decisions in docs/PLAN.md.
+**Needs the user** - nothing (the 7 decisions were answered the same day; see docs/PLAN.md).
 
 **Next step** - Milestone 1: disc rebuild tool, checked to play identically to the original.

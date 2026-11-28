@@ -16,7 +16,7 @@ Done the same way as the finished PC Engine Yamato (../Uchuu Senkan Yamato: NOTE
 - Only translation-related changes to the game.
 - Must work on a real PlayStation: no emulator-only tricks; respect timing and memory limits.
 - Wording: follow the Star Blazers dub where a scene matches it. Dessler stays Dessler; the radiation remover is
-  "Cosmo DNA". Ask about other recurring names (see docs/PLAN.md decisions).
+  "Cosmo DNA". Japanese names (Kodai, Okita, Gamilas ...); ask about other recurring names. All decisions: docs/PLAN.md.
 - "Translation by shadwolf-labs" on the title screen.
 - Subtitle all voiced speech (movies and in-game voice), not song lyrics. If our text overlaps the game's own
   captions, put a black box behind ours rather than moving it.
