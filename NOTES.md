@@ -130,6 +130,11 @@ Each character is a 16-byte record, little-endian:
   Checked (test_rvB2): Starsha's 13-wait message in scn_a06 clean to the end.
 - Empty lines get one blank record (keeps the line / wait marker).
 
+## Memory check with chapters A-D in English (test_rvC1, 2026-11-27)
+- DATA05 grew from 7,090 to 7,646 sectors. Largest script: scn_b08d 90 KB -> 145 KB.
+- During scn_b08d (jump 21): heap top $80065BCC (limit $8010A740: ~660 KB free); highest heap byte ever written
+  $800D60A8 (from the opening movie): ~209 KB at the top never used. Battles still to measure.
+
 ## Room for English (estimate)
 - Text is 2.5 MB of the 8.6 MB of scripts (29%). Each script's last sector has ~1 KB spare on average.
 - With 2 letters per record, English needs about as many records as the Japanese (typical 2-3 English letters
