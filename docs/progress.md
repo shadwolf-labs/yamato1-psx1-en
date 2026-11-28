@@ -69,3 +69,29 @@ captions (list from tools/capscan.py), movie-subtitle prototype (C22), chapter B
 **Needs the user** - nothing new.
 
 **Next step** - chapters D-H, remaining captions (e.g. 旧東京地下・地球艦隊司令部 in scn_a06), menus, movies.
+
+## 2026-11-27/28 night (unattended) - whole script, disc space, menus
+
+**Finished**
+- Every message in the game is in English: 4,949 of 4,949 (chapters D-H, death lines, enemy cries, scans,
+  all menus and system messages). Lint clean (it now also flags menu lines too long for their space).
+- Disc space: with everything translated DATA05 grew past the spare space. build.py now reuses free space
+  inside each scene file (old spots of moved messages); DATA05 7090 -> 7723 sectors, everything fits.
+- DATA00 (menus, read often) keeps its original size and place: menu wording tightened to fit
+  (tools/fitcheck.py). When it moved to the end of the disc the title appeared ~3 s later.
+- Menu columns: "{@N}" in the English puts the next word at pixel N (options screen On/Off, Fast/Slow).
+- Checked on screen (Redux, test_rvH4): Korsak scene (h03f), Dessler (h10c), options menu, load screen
+  messages, Yes/No box, auto-fire tutorial (b01d).
+
+**Learned**
+- The bridge command menus (クルー移動/手動砲撃/自動砲撃, weapon list, 選択/決定/設定追加) are pictures:
+  pro\SC00c.vrm (DATA11 sector 3479) image 1 at video memory (384,256). Not the font, not font0.fnt.
+- font\font0.fnt is a 16x14 4-bit font (877 glyphs) loaded at $80010018; not used by the bridge menus
+  (inverting it changed nothing there). What uses it is still unknown.
+- Joined menu pieces (name + "is in intensive care") start at x=0 and are placed after the previous piece.
+
+**Didn't work** - finding the menu text through font calls / LoadImage / memory search: it is a texture.
+
+**Needs the user** - nothing yet.
+
+**Next step** - survey all .vrm pictures for Japanese text, then redraw them in English (bridge menus first).
