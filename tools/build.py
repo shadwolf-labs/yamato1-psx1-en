@@ -208,9 +208,9 @@ def build(name, only=None, log=print, start=None, release=False):
     for arc, changed in sorted(changed_by_arc.items()):
         files, pos = dat05.rebuild(changed, arc, current)
         current.update(files)
-        name = "DATA%02d.DAT" % arc
-        if arc != 5 and name in files and len(files[name]) > os.path.getsize(os.path.join(DISC, name)):
-            log(f"WARNING {name} grew: it must move to the disc's spare space, which may not fit (NOTES.md 'Disc space')")
+        fn = "DATA%02d.DAT" % arc
+        if arc == 2 and fn in files and len(files[fn]) > os.path.getsize(os.path.join(DISC, fn)):
+            log(f"WARNING {fn} grew: it must move to the disc's spare space, which may not fit (NOTES.md 'Disc space')")
             nwarn += 1
         if arc == 5:
             newpos = pos
