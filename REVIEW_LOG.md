@@ -16,3 +16,4 @@ Note: ePSXe on this PC crashes with any disc (original too): it has never been c
 ## Movie lines checked by ear
 - G11_4 "Starsha, goodbye..." confirmed correct by the user (2026-11-28, PCSX-Redux).
 - G19 ~45-56 s: "Dessler Gun, fire!" x2 and "Energy 130%, ready to fire!" were Whisper hallucinations (user, by ear): removed.
+- G19 ~42 s: "Final targeting confirmed." also a hallucination (user, by ear): removed.
