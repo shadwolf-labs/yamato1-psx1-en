@@ -80,6 +80,12 @@ def records(m, en):
     return entext.records(txt, step=m["dy"]), warn
 
 
+def graphics():
+    """[(archive, sector of the file, function(bytes) -> bytes)] picture replacements"""
+    import titlelogo
+    return [(0, 1782, titlelogo.patch)]   # TAITORU.vrm (title picture): logo subtitle
+
+
 def scene_list():
     """[(name, old sector, count)] of every scene script file (scn_*) in DATA05, sorted by name"""
     seen = {}
@@ -129,6 +135,14 @@ def build(name, only=None, log=print, start=None, release=False):
             continue
         newpiece = bytes(buf[:end]) + bytes(tail) if tail else bytes(buf)
         changed_by_arc.setdefault(arc, {})[sec] = newpiece
+    # pictures (same size, replaced inside their file)
+    for arc, sec, fn in graphics():
+        old = changed_by_arc.get(arc, {}).get(sec)
+        if old is None:
+            cnt = max(r["count"] for r in dat05.refs() if r["arc"] == arc and r["sector"] == sec)
+            whole = current.get("DATA%02d.DAT" % arc) or open(os.path.join(DISC, "DATA%02d.DAT" % arc), "rb").read()
+            old = whole[sec * 2048:(sec + cnt) * 2048]
+        changed_by_arc.setdefault(arc, {})[sec] = fn(old)
     newpos = {}
     for arc, changed in sorted(changed_by_arc.items()):
         files, pos = dat05.rebuild(changed, arc, current)

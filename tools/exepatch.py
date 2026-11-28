@@ -105,17 +105,102 @@ J_GO:
 """
 
 
+CREDIT_ASM = r"""
+CREDHOOK:                   # replaces 'jal AddPrim' at $80157C08 (a0 = list entry, a1 = command)
+    lbu t0, 12(a1)
+    lbu t1, 13(a1)
+    lhu t2, 14(a1)
+    ori t3, zero, 4
+    bne t0, t3, C_OUT
+    ori t3, zero, 228
+    bne t1, t3, C_OUT
+    ori t3, zero, 0x39d1
+    bne t2, t3, C_OUT       # not the title logo's subtitle (first slice)
+    nop
+    addiu sp, sp, -24
+    sw ra, 16(sp)
+    sw a0, 20(sp)
+    jal 0x8016924c          # add the game's command first
+    nop
+    la a0, CRECT            # upload the credit bitmap and its palette (LoadImage)
+    la a1, CPIX
+    jal 0x80166094
+    nop
+    la a0, CLRECT
+    la a1, CPAL
+    jal 0x80166094
+    nop
+    la t0, CFLIP            # two copies of our command, used in turn (double-buffered drawing lists)
+    lw t1, 0(t0)
+    nop
+    xori t1, t1, 1
+    sw t1, 0(t0)
+    la a1, PRIMA
+    beq t1, zero, C_ADD
+    nop
+    la a1, PRIMB
+C_ADD:
+    lw a0, 20(sp)
+    jal 0x8016924c
+    nop
+    lw ra, 16(sp)
+    addiu sp, sp, 24
+    jr ra
+    nop
+C_OUT:
+    j 0x8016924c
+    nop
+    .align 2
+CFLIP:
+    .word 0
+CRECT:
+    .half VX, VY, CW4, CH
+CLRECT:
+    .half VX, CY, 16, 1
+PRIMA:
+    .word 0x09000000, 0x2c808080
+    .half SX, SY, UV0, CLUTW
+    .half SX2, SY, UV1, TPAGE
+    .half SX, SY2, UV2, 0
+    .half SX2, SY2, UV3, 0
+PRIMB:
+    .word 0x09000000, 0x2c808080
+    .half SX, SY, UV0, CLUTW
+    .half SX2, SY, UV1, TPAGE
+    .half SX, SY2, UV2, 0
+    .half SX2, SY2, UV3, 0
+CPAL:
+    .space 32
+CPIX:
+"""
+
+
+def credit_asm():
+    """assembly + symbols for the title credit (u, v are bytes: UVn = u | v << 8)"""
+    import titlecredit as tc
+    pix, pal, w, h = tc.bitmap()
+    v0 = tc.VY - 256
+    sym = dict(VX=tc.VX, VY=tc.VY, CY=tc.CY, CW4=w // 4, CH=h, CW=w, SX=tc.SX, SY=tc.SY, SX2=tc.SX + w,
+               SY2=tc.SY + h, UV0=v0 << 8, UV1=w | v0 << 8, UV2=(v0 + h) << 8, UV3=w | (v0 + h) << 8, CLUTW=(tc.CY << 6) | (tc.VX >> 4),
+               TPAGE=(tc.VX // 64) | (1 << 4))
+    return CREDIT_ASM, sym, pal, pix
+
+
 def block(jump=None):
     """jump: None (release) or (scn_a01 sector, [(sector, count), ...] for scene numbers 1..n, start number)"""
     from font8 import font_bytes
-    src = ASM
-    ext = {}
+    casm, csym, cpal, cpix = credit_asm()
+    pixrows = "".join("    .byte %s\n" % ", ".join(str(b) for b in cpix[i:i + 16]) for i in range(0, len(cpix), 16))
+    src = ASM.replace("FONT:", casm.replace("CPIX:", "CPIX:\n" + pixrows) + "    .align 2\nFONT:")
+    ext = dict(csym)
     if jump:
         a01, table, start = jump
         rows = "".join("    .half %d, %d\n" % st for st in table)
-        src = ASM.replace("FONT:", JUMP_ASM + "    .align 2\nJTABLE:\n" + rows + "FONT:")
-        ext = {"A01SEC": a01, "JUMPIDX": JUMP_ADDR}
+        src = src.replace("FONT:", JUMP_ASM + "    .align 2\nJTABLE:\n" + rows + "FONT:")
+        ext.update({"A01SEC": a01, "JUMPIDX": JUMP_ADDR})
     code, sym = assemble(src, BASE, ext)
+    o = sym["CPAL"] - BASE
+    code = code[:o] + cpal + code[o + 32:]
     data = code + font_bytes()
     assert len(data) <= RESERVE - 4, len(data)
     data = data + bytes(RESERVE - len(data))
@@ -145,6 +230,8 @@ def build(orig=None, jump=None):
     assert (0xFE800 - RESERVE) >> 16 == 0xF, "lui a1, 0x000f would need changing too"
     # font hook
     put(0x80168A8C, [0x08000000 | (sym["GLYPH"] >> 2) & 0x3FFFFFF, 0], [0x27BDFFE0, 0xAFB10014])
+    # title credit line
+    put(0x80157C08, [0x0C000000 | (sym["CREDHOOK"] >> 2) & 0x3FFFFFF], [0x0C05A493])
     if jump:  # test builds only
         put(0x8011B480, [0x0C000000 | (sym["JUMPHOOK"] >> 2) & 0x3FFFFFF], [0x0C051EA7])
     return bytes(out)
