@@ -122,6 +122,14 @@ Each character is a 16-byte record, little-endian:
   box with its own palette; background/letter indices differ per line (tools/captions.py SHEETS).
 - Checked (test_m5c): title subtitle + credit; all five prologue captions in English, fading as before.
 
+## Glyph cache limit (found 2026-11-27, scene a06)
+- The 144-cell cache only frees a code when the message that uses it is closed. Japanese reuses kana, but a long
+  English message in 2-letter mode can need 150+ different codes: the extra letters came out as garbage.
+- build.py: a message with more than PAIR_LIMIT (60) different pair codes is written one letter per record
+  (code = letter, space; 8 px apart, drawn 8 px wide): under 100 codes possible. 169 messages so far.
+  Checked (test_rvB2): Starsha's 13-wait message in scn_a06 clean to the end.
+- Empty lines get one blank record (keeps the line / wait marker).
+
 ## Room for English (estimate)
 - Text is 2.5 MB of the 8.6 MB of scripts (29%). Each script's last sector has ~1 KB spare on average.
 - With 2 letters per record, English needs about as many records as the Japanese (typical 2-3 English letters

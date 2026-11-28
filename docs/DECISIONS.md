@@ -15,3 +15,7 @@ docs/PLAN.md.
 | 2026-11-27 | Prologue date caption says 2199 (the Japanese caption says 2119) | the game's own English caption in the same shot says 2199 (also the series' year); two different dates on screen would look like our mistake | tools/captions.py line 1 |
 | 2026-11-27 | Title subtitle drawn as two lines "The Faraway Planet" / "ISCANDAR" | the strip is only 120x24 pixels | tools/titlelogo.py LINES |
 | 2026-11-27 | Credit line placed below OPTION (screen rows 207-218) | the only free area on the title; to check on a TV that the bottom rows are visible | SX/SY in tools/titlecredit.py |
+| 2026-11-27 | Long messages (more than 60 different letter pairs) use one letter per record | the game's 144-cell glyph cache overflowed in Starsha's message (garbage letters); 60 leaves room for a second box | PAIR_LIMIT in tools/build.py |
+| 2026-11-27 | Names: Schulz, Gantz, Hiss, Sakezo Sado, Jiro, Aiko, Ota; "Leader Dessler" for デスラー総統; "Reflex Gun/reflex satellites" for 反射衛星砲; "Sea of Megiddo" | Japanese names per decision 3; "Leader"/"Reflex" are the dub's terms | edit script/en/*.json (tools/tm.py helps find them) |
+| 2026-11-27 | Tutorial buttons written as words: Circle, Cross, Triangle, Square, directional buttons, R1/R2/L1/L2 | the font has no button symbols | script/en/scn_b01d, b08*, b15a |
+| 2026-11-27 | Dev leftover note in scn_c15 ("no character models for this scene yet") translated literally | translation only; probably never shown | script/en/scn_c15.json |

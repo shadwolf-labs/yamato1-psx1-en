@@ -1,4 +1,20 @@
 {
   "6d14": "Yes, sir!",
-  "6d48": "Yes, sir!"
+  "6d48": "Yes, sir!",
+  "3104": "...By the way, Captain, there's something I must tell you...",
+  "3270": "What is it?",
+  "32cc": "It's about the Wave-Motion Engine. Some parts seem too weak when made from Earth materials,|and that seems to be where this breakdown started...|The repairs are done, but unless we reinforce it with another material, it may break again.",
+  "39f8": "...And this material?",
+  "3ab4": "A few years ago, an Earth survey ship found a mineral called \"cosmonite\" on a moon of Jupiter or Saturn.|That should give the strength we need. Only...",
+  "3f40": "Only... what?",
+  "3fec": "Most of the records left on Earth were lost in the Gamilas attacks.|It was definitely a moon of Jupiter or Saturn, but we can't tell which one...",
+  "44d8": "I see... If we really need that mineral, we'll have to search Jupiter and Saturn one by one.|Jupiter first, then...",
+  "48a4": "Jupiter's position is confirmed. It lies on our planned route out of the solar system.|We should lose very little time.",
+  "4c70": "Any enemies before Jupiter?",
+  "4d0c": "The cosmo radar shows one enemy contact patrolling between Mars and Jupiter. Nothing else.",
+  "5050": "The cosmo radar shows one enemy contact patrolling between Mars and Jupiter. Nothing else.",
+  "5394": "THE COSMO RADAR SHOWS ONE ENEMY CONTACT PATROLLING BETWEEN MARS AND JUPITER. NOTHING ELSE.",
+  "56e8": "...Hm, just one... But we can't tell whether it's a single ship or a fleet.|Be ready to fight a fleet, just in case!|So far we've only fought single ships, but against several it's a different story.|We must keep their speed and range in mind.|...But frankly, until we actually fight, I don't know what the best tactics are...|After all, the Yamato is the first Earth battleship able to fight them as an equal.|And there is only one Yamato...|Academy theory, encirclement and pincer attacks, assumes many ships. It's useless now.|...How to fight is something I, and all of you, must learn from here on. ...Understood?",
+  "6d80": "But it never hurts to be prepared. ...I'm counting on you.|Now, the Yamato heads first for Jupiter!!|Listen: in the helm menu there is a command called \"Set Destination\"...|It sets the destination for automatic travel at interstellar speed. Use it to set course for Jupiter!|It works much like choosing a warp destination, so you'll manage!",
+  "77ac": "\"Set Destination\"! Understood!!"
 }

@@ -29,6 +29,7 @@ from refs import DISC, ROOT
 CAT = os.path.join(ROOT, "work", "catalog.json")
 EN = os.path.join(ROOT, "script", "en")
 MAXLINES = 4
+PAIR_LIMIT = 60   # more different 2-letter codes than this -> one letter per record
 
 
 def load_en(only=None):
@@ -110,7 +111,9 @@ def records(m, en):
     center = sum(1 for ln in lines if ln.startswith("　")) > len(lines) // 2   # Japanese centred with spaces
     maxlines = MAXLINES if m["dy"] == 16 else 999     # scrolling texts (other line spacing): no waits added
     txt, warn = wrap(en, 36 if m["width"] > 14 else 28, maxlines, center)
-    return entext.records(txt, step=m["dy"]), warn
+    # the game's glyph cache holds 144 codes: long messages go one letter per record (NOTES.md)
+    single = entext.unique(txt, m["dy"]) > PAIR_LIMIT
+    return entext.records(txt, step=m["dy"], single=single), warn
 
 
 def graphics():
