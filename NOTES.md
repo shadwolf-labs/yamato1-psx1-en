@@ -191,3 +191,14 @@ Each character is a 16-byte record, little-endian:
   scn_b01b/b01c/d17/d57/e09/f29/g30/g48 and a table in DATA04, but not seen on screen yet (not in b01b).
 - The bridge menus are not drawn with the BIOS font or font\font0.fnt (16x14 4-bit, 877 glyphs, loaded at
   $80010018; inverting it changed nothing on the bridge). What uses font0 is unknown.
+
+## Movie subtitles (2026-11-28) - tools/moviesubs.py
+- Movie player $80146574: 24-bit MDEC frames (320x224, buffers at VRAM x 0 / 480 units, y 8), decoded in 16-pixel
+  strips; a DMA callback uploads each strip with LoadImage (`jal` at $80146C98, rect at sp+0x10, pixels a1,
+  48 bytes per row). Main loop per frame: ... DrawSync, `jal $8014A61C` at $8014685C, PutDispEnv, VSync.
+  0x234($gp) = file number of the movie (index in the program's 24-byte file table: DATA00..13, A3 = 14 ...
+  C22 = 27, OPEN00 = 58), 0x238($gp) = its frame count, 0x230($gp) = end flag.
+- Text can't be drawn with the GPU (24-bit picture), so it is written into the strip pixels before each upload,
+  from a 320x32 2-bit mask (white letters + black outline) rendered when the subtitle changes.
+- Verified (Redux): test lines on OPEN00 appear/disappear on time, two lines, outline, playback unaffected.
+- Bug met: unaligned word read of the 2nd movie's list (address error -> hang). Lists are now .align 2.

@@ -434,7 +434,7 @@ def data_asm(program):
         src += "    .half %d, %d\n    .word SL_%s\n" % (nums[movie.upper()], len(subs[movie]), movie)
     src += "    .half 0xffff, 0\n    .word 0\n"
     for movie in sorted(subs):
-        src += "SL_%s:\n" % movie
+        src += "    .align 2\nSL_%s:\n" % movie
         for k, (a, b, text) in enumerate(subs[movie]):
             src += "    .half %d, %d\n    .word ST_%s_%d\n" % (frames(a), frames(b), movie, k)
         for k, (a, b, text) in enumerate(subs[movie]):
