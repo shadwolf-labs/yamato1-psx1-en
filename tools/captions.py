@@ -42,13 +42,25 @@ SHEETS = {
     "pro_SC52": (11, 2631, 640, [          # scn_d44: dark letters on a grey box
         (227, 240, 0, 221, 17, 16, "Gamilas Galactic Invasion Supply Base"),   # ガミラス軍・銀河系侵攻作戦補給基地
     ]),
+    # scn_g49: each caption block is cut into vertical slices stored one above the other (left slice first)
+    "pro_sc61b": (11, 3027, 576, [         # 同・32日後 / バラン星宙域: 84x32 block = slices 40 + 44 wide
+        (0, 31, 68, 107, 16, 15, "=sc61b"),
+        (32, 63, 68, 111, 16, 15, "=sc61b"),
+    ]),
+    "pro_sc61d": (11, 3107, 576, [         # 同・36日後 / ウルジア海峡 / マグネトロン・ウェーブ要塞跡: 168x44 = 3 x 56
+        (0, 43, 68, 123, 16, 15, "=sc61d"),
+        (44, 87, 68, 123, 16, 15, "=sc61d"),
+        (88, 131, 68, 123, 16, 15, "=sc61d"),
+    ]),
     "pro_SC52b": (11, 2631, 576, [         # the line above it: バラン星北極点
         (224, 239, 0, 99, 17, 16, "Balan North Pole"),
     ]),
 }
 
 # A caption that runs from one image into the next: rendered once at the total width and cut, in order.
-SPLITS = {"sc32": "Gamilas Galactic Invasion Force"}   # ガミラス軍銀河系侵|攻部隊
+SPLITS = {"sc32": "Gamilas Galactic Invasion Force",   # ガミラス軍銀河系侵|攻部隊
+          "sc61b": "32 days later\nBalan Region",
+          "sc61d": "36 days later\nUrujia Strait\nRuins of the Magnetron Fortress"}
 
 # Scene captions stored below row 224 of a scene background (black box = index 16, letters 0 or 15,
 # drawn as one quad the size of the box). (archive, sector, image VRAM x, English; "\n" = two lines)
