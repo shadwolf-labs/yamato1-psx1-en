@@ -109,6 +109,19 @@ Each character is a 16-byte record, little-endian:
 - R3000 load delay: the instruction right after a load sees the OLD register value (real hardware and Redux).
   tools/mipsasm.py now refuses code that uses a register in the slot after loading it.
 
+## Pictures with Japanese text (milestone 5)
+- .vrm files = chunk lists loaded into video memory (tools/vrm.py: $1B image x,y,w,h,offset; $1C palette
+  row,colours,offset; $16 separator). Images may be 4- or 8-bit; check by decoding both ways.
+- Title (DATA00 sector 1782, menu\TAITORU.vrm): subtitle 遥かなる星イスカンダル = 120x24 at rows 224-247 of the
+  8-bit image at VRAM (2,260), drawn as six 4-row shimmer slices at screen (137,90) (tools/titlelogo.py).
+- Title credit (tools/titlecredit.py, exepatch CREDHOOK): the game's sprite routine adds commands with
+  AddPrim $8016924C (call at $80157C08). When the command is the subtitle's first slice (u4 v228 clut $39D1),
+  we upload a 208x12 4-bit bitmap + palette to VRAM (768,480)/(768,496) with LoadImage $80166094 and add a
+  textured quad at screen (56,207). Two copies of the quad, used in turn (double-buffered lists).
+- Prologue captions (DATA11 sector 241, pro\A01A.vrm, 8-bit 216x224 image at VRAM (640,256)): 5 lines, each a
+  box with its own palette; background/letter indices differ per line (tools/captions.py SHEETS).
+- Checked (test_m5c): title subtitle + credit; all five prologue captions in English, fading as before.
+
 ## Room for English (estimate)
 - Text is 2.5 MB of the 8.6 MB of scripts (29%). Each script's last sector has ~1 KB spare on average.
 - With 2 letters per record, English needs about as many records as the Japanese (typical 2-3 English letters

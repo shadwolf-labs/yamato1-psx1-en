@@ -82,8 +82,9 @@ def records(m, en):
 
 def graphics():
     """[(archive, sector of the file, function(bytes) -> bytes)] picture replacements"""
+    import captions
     import titlelogo
-    return [(0, 1782, titlelogo.patch)]   # TAITORU.vrm (title picture): logo subtitle
+    return [(0, 1782, titlelogo.patch)] + captions.patches()   # TAITORU.vrm: logo subtitle; scene captions
 
 
 def scene_list():

@@ -12,3 +12,6 @@ docs/PLAN.md.
 | 2026-11-27 | English line length: 28 letters (36 in wide boxes); a wait for the button is inserted every 4 lines | matches the boxes seen in the emulator | MAXLINES / widths in tools/build.py |
 | 2026-11-27 | Prologue "バカめ" translated as "Nuts!" | it is the Star Blazers dub's line for this scene | script/en/scn_a01.json |
 | 2026-11-27 | Scene jumps: test discs carry a hook + table; NEW GAME starts the scene given by --start (or a cheat code) | works in DuckStation, Redux and on hardware, survives rebuilds, no per-build save states needed; left out of release builds | build.py --release / remove `jump` in exepatch.build |
+| 2026-11-27 | Prologue date caption says 2199 (the Japanese caption says 2119) | the game's own English caption in the same shot says 2199 (also the series' year); two different dates on screen would look like our mistake | tools/captions.py line 1 |
+| 2026-11-27 | Title subtitle drawn as two lines "The Faraway Planet" / "ISCANDAR" | the strip is only 120x24 pixels | tools/titlelogo.py LINES |
+| 2026-11-27 | Credit line placed below OPTION (screen rows 207-218) | the only free area on the title; to check on a TV that the bottom rows are visible | SX/SY in tools/titlecredit.py |
