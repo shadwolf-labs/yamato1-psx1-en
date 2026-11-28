@@ -162,8 +162,9 @@ outside patcher, README for the release.
 - Code block below the program raised to 24 KB (DECISIONS.md).
 
 **Not yet seen / open**
-- Answering-machine clips (ALL.STR): the title script plays one at random, but I haven't caught it playing yet
-  (likely when the title comes round again after the demo). Their subtitles show automatically if it's on the title.
+- Answering-machine clips (ALL.STR): the title script plays one at random under a condition I haven't found:
+  not on the second or third title loop (checked to 620 s idle), not by holding or pressing START. Possibly after
+  clearing the game (save flag). Subtitles are written and show automatically if one plays on the title.
 - SC98 ground-combat hints "を押しながら" (vertical) and "選択ワク": need the party-selection screen on screen.
 - Weapon list: only 7 names exist as pictures; the other 5 weapons need a late-game battle to check.
 
