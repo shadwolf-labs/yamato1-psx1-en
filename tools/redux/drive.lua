@@ -5,6 +5,7 @@
 --   { frame = N, dump = "name" }                 save main memory (name.ram) and video memory (name.vram)
 --   { frame = N, peek = 0x80123456, len = 16 }   print memory bytes (hex) at that address
 --   { frame = N, state = "name" }                save a PCSX-Redux save state (name.sstate, gzip, loadable in the GUI)
+--   { frame = N, poke = 0x80123456, value = V, size = 2 }  write memory (little-endian)
 --   { frame = N, quit = true }                   stop
 -- YM_LOAD (optional): a save state to load before frame 1. Frames are vertical blanks (60 a second).
 local ffi = require("ffi")
@@ -77,6 +78,12 @@ ym_drive = PCSX.Events.createEventListener("GPU::Vsync", function()
                 end)
                 print(string.format("F%d state %s %s", frame, s.state, ok and "ok" or tostring(err)))
             end
+            if s.poke then
+                local mem = ffi.cast("uint8_t*", PCSX.getMemPtr())
+                local a = bit.band(s.poke, 0x1FFFFF)
+                for i = 0, (s.size or 2) - 1 do mem[a + i] = bit.band(bit.rshift(s.value, 8 * i), 0xFF) end
+                print(string.format("F%d poke %08x = %x", frame, s.poke, s.value))
+            end
             if s.bp then
                 -- breakpoint: print where it was hit (pc, ra, a0-a3, sp) up to s.max times; needs -debugger
                 local hits, max, a = 0, s.max or 10, s.bp
@@ -86,9 +93,10 @@ ym_drive = PCSX.Events.createEventListener("GPU::Vsync", function()
                             hits = hits + 1
                             local r = PCSX.getRegisters()
                             local g = r.GPR.n
-                            print(string.format("HIT %08x F%d pc=%08x ra=%08x a0=%08x a1=%08x a2=%08x a3=%08x sp=%08x",
+                            print(string.format("HIT %08x F%d pc=%08x ra=%08x a0=%08x a1=%08x a2=%08x a3=%08x sp=%08x s0-7=%08x %08x %08x %08x %08x %08x %08x %08x",
                                 a, frame, tonumber(r.pc), tonumber(g.ra), tonumber(g.a0), tonumber(g.a1),
-                                tonumber(g.a2), tonumber(g.a3), tonumber(g.sp)))
+                                tonumber(g.a2), tonumber(g.a3), tonumber(g.sp), tonumber(g.s0), tonumber(g.s1),
+                                tonumber(g.s2), tonumber(g.s3), tonumber(g.s4), tonumber(g.s5), tonumber(g.s6), tonumber(g.s7)))
                         end
                     end)
                     return true

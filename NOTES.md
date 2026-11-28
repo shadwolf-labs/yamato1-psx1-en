@@ -98,6 +98,17 @@ Each character is a 16-byte record, little-endian:
 - A script file = size word + bytecode, then a resource table (archive, sector, count, name); our moved
   messages go after the last non-zero byte.
 
+## Scene jumps (test discs only, milestone 4)
+- Scene scripts are loaded by a script command (function $8011B2BC): malloc(s3 bytes) at $8011B480, then
+  loader $8014C40C(buffer, file-table entry $8018AD70 + s4*24, sector s5, bytes s3). CdIntToPos = $8016BB68.
+- Test builds replace that malloc call with JUMPHOOK: if the 16-bit number at $8010E7FC is not 0 and the scene
+  being loaded is scn_a01 (only NEW GAME loads it), s5/s3 are taken from a table of all 513 scn_* files
+  (sorted by name: docs/scenes.md). build.py --start scn_xxx stores the number on the disc; a Gameshark code
+  `8010E7FC 00NN` can set it in any emulator. Release builds (--release) leave this out.
+- Checked (test_m4b, Redux): NEW GAME goes straight into scn_a03.
+- R3000 load delay: the instruction right after a load sees the OLD register value (real hardware and Redux).
+  tools/mipsasm.py now refuses code that uses a register in the slot after loading it.
+
 ## Room for English (estimate)
 - Text is 2.5 MB of the 8.6 MB of scripts (29%). Each script's last sector has ~1 KB spare on average.
 - With 2 letters per record, English needs about as many records as the Japanese (typical 2-3 English letters

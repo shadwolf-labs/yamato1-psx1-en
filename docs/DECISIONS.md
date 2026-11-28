@@ -11,3 +11,4 @@ docs/PLAN.md.
 | 2026-11-27 | 16 KB reserved for our code/font below the program (heap shortened) | the top ~230 KB of the heap was never used in the scenes measured; to re-check in battles (milestone 11) | RESERVE in tools/exepatch.py |
 | 2026-11-27 | English line length: 28 letters (36 in wide boxes); a wait for the button is inserted every 4 lines | matches the boxes seen in the emulator | MAXLINES / widths in tools/build.py |
 | 2026-11-27 | Prologue "バカめ" translated as "Nuts!" | it is the Star Blazers dub's line for this scene | script/en/scn_a01.json |
+| 2026-11-27 | Scene jumps: test discs carry a hook + table; NEW GAME starts the scene given by --start (or a cheat code) | works in DuckStation, Redux and on hardware, survives rebuilds, no per-build save states needed; left out of release builds | build.py --release / remove `jump` in exepatch.build |

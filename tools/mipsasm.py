@@ -91,8 +91,26 @@ def assemble(src, origin, extern=None):
 
     out = bytearray()
     pc = origin
+    pending = [None]  # register loaded by the previous instruction (R3000 load delay slot)
+
+    def uses(w):
+        op, rs, rt = w >> 26, (w >> 21) & 31, (w >> 16) & 31
+        if w == 0:
+            return set()
+        if op == 0:
+            return {rs, rt}
+        if op in (0x0F,):
+            return set()
+        if op in (0x04, 0x05) or op >= 0x28:  # branches compare rs/rt; stores read rs and rt
+            return {rs, rt}
+        return {rs}
 
     def emit(w):
+        if pending[0] and pending[0] in uses(w & 0xFFFFFFFF):
+            raise ValueError("load delay: instruction at %08x uses register %d loaded by the previous one"
+                             % (origin + len(out), pending[0]))
+        op = (w >> 26) & 63
+        pending[0] = ((w >> 16) & 31) if op in (0x20, 0x21, 0x23, 0x24, 0x25) else None
         out.extend(struct.pack("<I", w & 0xFFFFFFFF))
 
     for op, args in lines:  # pass 2

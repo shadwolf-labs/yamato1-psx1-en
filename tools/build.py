@@ -1,6 +1,10 @@
 """Build a translated test disc from script/en/*.json.
 
-  python -X utf8 -I tools/build.py NAME [--only scn_a01,scn_a03]   -> test_NAME/Yamato_NAME.cue
+  python -X utf8 -I tools/build.py NAME [--only scn_a01,scn_a03] [--start scn_c05] [--release]
+      -> test_NAME/Yamato_NAME.cue
+
+Test builds (not --release) contain the scene-jump hook: scene numbers are listed in docs/scenes.md; with
+--start (or a cheat code writing the number to JUMP_ADDR) NEW GAME starts that scene instead of the prologue.
 
 English files: script/en/<file>.json = {"<offset hex>": "English", ...} (ids as in work/catalog.json).
 In the English: "|" starts a new page (box clears, waits for a button), "\n" forces a new line; lines are
@@ -76,7 +80,17 @@ def records(m, en):
     return entext.records(txt, step=m["dy"]), warn
 
 
-def build(name, only=None, log=print):
+def scene_list():
+    """[(name, old sector, count)] of every scene script file (scn_*) in DATA05, sorted by name"""
+    seen = {}
+    for r in dat05.refs():
+        if r["arc"] == 5 and r["name"].split("\\")[-1].lower().startswith("scn_"):
+            n = r["name"].split("\\")[-1].lower().rsplit(".", 1)[0]
+            seen[n] = (r["sector"], max(r["count"], seen.get(n, (0, 0))[1]))
+    return sorted((n, s, c) for n, (s, c) in seen.items())
+
+
+def build(name, only=None, log=print, start=None, release=False):
     cat = json.load(open(CAT, encoding="utf-8"))
     en = load_en(only)
     bypiece = {}
@@ -115,10 +129,20 @@ def build(name, only=None, log=print):
             continue
         newpiece = bytes(buf[:end]) + bytes(tail) if tail else bytes(buf)
         changed_by_arc.setdefault(arc, {})[sec] = newpiece
+    newpos = {}
     for arc, changed in sorted(changed_by_arc.items()):
-        files, _ = dat05.rebuild(changed, arc, current)
+        files, pos = dat05.rebuild(changed, arc, current)
         current.update(files)
-    current["SLPS_019.00"] = exepatch.build(current.get("SLPS_019.00"))
+        if arc == 5:
+            newpos = pos
+    jump = None
+    if not release:
+        scenes = scene_list()
+        table = [newpos.get(s, (s, c)) for _, s, c in scenes]
+        a01 = newpos.get(18, (18, 0))[0]
+        idx = [n for n, _, _ in scenes].index(start) + 1 if start else 0
+        jump = (a01, table, idx)
+    current["SLPS_019.00"] = exepatch.build(current.get("SLPS_019.00"), jump)
     log(f"{len(en)} English messages, {sum(len(v) for v in bypiece.values())} placed, {nwarn} warnings")
     return build_disc.build(name, current, log=lambda s: None)
 
@@ -126,10 +150,12 @@ def build(name, only=None, log=print):
 def main():
     a = sys.argv[1:]
     name = a.pop(0)
-    only = None
+    only = start = None
     if "--only" in a:
         only = set(a[a.index("--only") + 1].split(","))
-    print(build(name, only))
+    if "--start" in a:
+        start = a[a.index("--start") + 1]
+    print(build(name, only, start=start, release="--release" in a))
 
 
 if __name__ == "__main__":

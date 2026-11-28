@@ -9,7 +9,8 @@ Done the same way as the finished PC Engine Yamato (../Uchuu Senkan Yamato: NOTE
 - Decisions: give the options, what each means for the game, and a recommendation with reasons.
 - Never claim something works without proof: check in the emulator (screenshots, recordings, memory checks),
   say how it was checked, and what is confirmed vs assumed.
-- Ask before deleting or discarding anything.
+- Ask before deleting or discarding anything, except: once a new test disc is confirmed good, delete the older
+  test discs (test_*/) it replaces (user's rule, 2026-11-27).
 
 ## Ground rules
 - Never modify the original .bin/.cue. Every test disc is a new copy.
