@@ -66,21 +66,35 @@ def make(src, tgt, log=print):
     return bytes(out)
 
 
+# Redump sources (checked against Redump's PlayStation DAT, 2026-11-28). The translation is built from the
+# original release; the Rev 1 patch gives exactly the same translated disc.
+SOURCES = [
+    ("Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan)", paths.BIN,
+     "946e26166319fe14db27ac784ebba119"),
+    ("Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1)",
+     os.path.join(paths.ROOT, "work", "redump", "rev1",
+                  "Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin"),
+     "6a90f1721c6176d42c6a3ac35f5d538d"),
+]
+
+
 def main():
     version = sys.argv[1] if len(sys.argv) > 1 else "test"
     cue = build.build("release", release=True)
     tgt = open(cue[:-4] + ".bin", "rb").read()
-    src = open(paths.BIN, "rb").read()
-    patch = make(src, tgt)
-    back = vcdiff.apply(src, patch)
-    assert back == tgt, "patch does not reproduce the disc"
     out = os.path.join(paths.ROOT, "work", "release")
     os.makedirs(out, exist_ok=True)
-    name = "Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English %s].xdelta" % version
-    open(os.path.join(out, name), "wb").write(patch)
-    print("patch %s: %.1f MB; applies and gives the built disc (md5 %s)"
-          % (name, len(patch) / 1e6, hashlib.md5(tgt).hexdigest()))
-    print("original md5", hashlib.md5(src).hexdigest())
+    print("translated disc: %d bytes, md5 %s, sha1 %s"
+          % (len(tgt), hashlib.md5(tgt).hexdigest(), hashlib.sha1(tgt).hexdigest()))
+    for title, path, md5 in SOURCES:
+        src = open(path, "rb").read()
+        assert hashlib.md5(src).hexdigest() == md5, "not the Redump dump: " + path
+        patch = make(src, tgt)
+        assert vcdiff.apply(src, patch) == tgt, "patch does not reproduce the disc"
+        name = "%s [English %s].xdelta" % (title, version)
+        open(os.path.join(out, name), "wb").write(patch)
+        print("patch %s: %.1f MB; applied to the Redump dump it gives the translated disc" % (name, len(patch) / 1e6))
+    shutil.copyfile(cue[:-4] + ".bin", os.path.join(out, "check_target.bin"))   # for testing outside patchers
     shutil.rmtree(os.path.dirname(cue))
 
 

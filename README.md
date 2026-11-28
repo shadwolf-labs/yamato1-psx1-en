@@ -3,16 +3,25 @@
 An English fan translation of *Uchuu Senkan Yamato: Haruka naru Hoshi Iscandar* (宇宙戦艦ヤマト 遥かなる星イスカンダル,
 Bandai, 1999, SLPS-01900) for the Sony PlayStation, by **shadwolf-labs**.
 
-**Status: in testing — not released yet.**
+**Current version: 1.0** (28 November 2026). Download it from [Releases](../../releases/latest).
+
+## Screenshots
+
+![Starsha's message subtitled on the title screen](screenshots/title_starsha.png)
+![A movie with English subtitles](screenshots/movie_subtitles.png)
+
+![In-game dialogue](screenshots/dialogue.png)
+![The auto-fire weapon menu](screenshots/bridge_menu.png)
+![A crew profile card from the attract demo](screenshots/crew_card.png)
 
 ## Translated
 
 - All dialogue in every chapter, the bridge, battle and ground-combat messages, enemy scans and crew lines
 - Menus: options, save/load, sick bay, repairs, damage reports, star-map area messages, tutorials
 - Bridge command menus, weapon list and ground-combat legends (redrawn pictures)
-- Scene captions (dates and places), the crew profile cards in the attract demo
+- Scene captions (dates and places) and the crew profile cards in the attract demo
 - Title subtitle "The Faraway Planet Iscandar" and credit line
-- English subtitles for all 17 voiced movies and Starsha's message on the title screen
+- English subtitles for all 17 voiced movies and for Starsha's message on the title screen
   (songs are not subtitled)
 
 Names follow the Japanese original (Kodai, Okita, Gamilas ...); Dessler and the "Cosmo DNA" follow the
@@ -20,10 +29,42 @@ Star Blazers dub.
 
 ## Patching
 
-Apply the `.xdelta` patch to the **Redump** image `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin`
-(keep the `.cue`), for example with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher). The patch
-checks that the source file is the right one. The patched game runs on a real PlayStation and in emulators
-(tested in PCSX-Redux and DuckStation).
+There is one patch for each Redump dump of the game. Both give exactly the same translated disc.
+
+| Your copy (Redump) | Patch |
+|---|---|
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.0].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.0].xdelta` |
+
+Apply the patch to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) (both patches
+were tested with Delta Patcher 3.1.6) or another xdelta patcher, and keep your `.cue` next to the patched `.bin`.
+The patch refuses a file that is not the right dump.
+
+Checksums of the `.bin` before patching (Redump):
+
+| Dump | Size | CRC32 | MD5 | SHA-1 |
+|---|---|---|---|---|
+| (Japan) | 701,912,064 | A9E15BBB | 946e26166319fe14db27ac784ebba119 | e6fff3ba0b6793239d7bacfd8566d9678afba30c |
+| (Japan) (Rev 1) | 701,606,304 | 1A89BBD5 | 6a90f1721c6176d42c6a3ac35f5d538d | 0a0ab98b2bebad452d69e93dcfbc80a4ad4933c8 |
+
+After patching (both): 701,912,064 bytes, MD5 6422d697c59b7901dc86f909a3c0e89e,
+SHA-1 8cb755f149a764625917962ddee2000a5d97cbf3.
+
+The translation is built on the original release. Rev 1 differs only in a few lines of Japanese text
+(for example the Analyzer's farewell to Yuki), a reworked program file and the removal of duplicate scene
+data; the movies are the same. Patching Rev 1 therefore gives the translated original release.
+
+The patched game is meant to run on a real PlayStation; it was tested in PCSX-Redux and DuckStation.
+
+## Known limitations
+
+- The weapon list on the bridge was checked with the 7 weapons of the tutorial; the full list of a late-game
+  battle has not been seen yet.
+- Two small hints on the ground-combat party-selection screen may still be in Japanese.
+- The game can also play short "answering machine" voice clips on the title screen under a condition not found
+  yet; they have English subtitles ready if they play.
+
+Reports are welcome in [Issues](../../issues).
 
 ## Building from source
 
@@ -36,5 +77,10 @@ formats and the techniques used.
 ## Credits
 
 Translation and hacking: shadwolf-labs.
+Fonts: DejaVu (see `tools/fonts/LICENSE_DEJAVU`).
 *Uchuu Senkan Yamato* © Leiji Matsumoto / Tohokushinsha / Bandai Visual / Bandai 1999. This is an unofficial
 fan project, not affiliated with the rights holders. Please own the original game.
+
+## Version history
+
+- **1.0** (2026-11-28): first release.
