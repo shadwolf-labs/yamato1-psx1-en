@@ -52,6 +52,18 @@ SHEETS = {
         (44, 87, 68, 123, 16, 15, "=sc61d"),
         (88, 131, 68, 123, 16, 15, "=sc61d"),
     ]),
+    # scn_a06: 旧東京地下・地球艦隊司令部 (stored mirrored, over two images) / 作戦司令室 (two slices)
+    "pro_SC17a": (11, 760, 512, [
+        (72, 91, 116, 255, 22, 21, "=sc17l1"),
+        (0, 19, 68, 111, 22, 21, "=sc17l2"),
+        (20, 39, 68, 115, 22, 21, "=sc17l2"),
+    ]),
+    "pro_SC17b": (11, 760, 640, [
+        (236, 255, 0, 95, 22, 21, "=sc17l1"),
+    ]),
+    "pro_a04a": (11, 265, 704, [           # scn_a04: 七日後 (letters 17 on box 18, the whole 72x24 picture)
+        (0, 23, 0, 71, 18, 17, "7 days later"),
+    ]),
     "pro_SC52b": (11, 2631, 576, [         # the line above it: バラン星北極点
         (224, 239, 0, 99, 17, 16, "Balan North Pole"),
     ]),
@@ -60,7 +72,9 @@ SHEETS = {
 # A caption that runs from one image into the next: rendered once at the total width and cut, in order.
 SPLITS = {"sc32": "Gamilas Galactic Invasion Force",   # ガミラス軍銀河系侵|攻部隊
           "sc61b": "32 days later\nBalan Region",
-          "sc61d": "36 days later\nUrujia Strait\nRuins of the Magnetron Fortress"}
+          "sc61d": "36 days later\nUrujia Strait\nRuins of the Magnetron Fortress",
+          "sc17l1": ("Under Old Tokyo: Earth Fleet HQ", [("pro_SC17b", 0, "v"), ("pro_SC17a", 0, True)]),
+          "sc17l2": "Operations Room"}
 
 # Scene captions stored below row 224 of a scene background (black box = index 16, letters 0 or 15,
 # drawn as one quad the size of the box). (archive, sector, image VRAM x, English; "\n" = two lines)
@@ -102,16 +116,28 @@ def _image(vrm, vx):
 
 
 def _split_pixels(key):
-    """pixels of every part of SPLITS[key], in sheet order: {(sheet, line index): rows}"""
-    parts = []
-    for name, (arc, sec, vx, lines) in _sheets_with_strips().items():
-        for k, ln in enumerate(lines):
-            if ln[0] != "auto" and ln[6] == "=" + key:
-                parts.append((name, k, ln[3] - ln[2] + 1, ln[1] - ln[0] + 1))
-    full = render_line(SPLITS[key], sum(p[2] for p in parts), parts[0][3])
+    """pixels of every part of SPLITS[key]: {(sheet, line index): rows}. SPLITS[key] is the text (parts in sheet
+    order, left to right) or (text, [(sheet, line index, mirrored), ...] in screen order, left to right)."""
+    spec = SPLITS[key]
+    sheets = _sheets_with_strips()
+    if isinstance(spec, tuple):
+        text, order = spec
+    else:
+        text, order = spec, [(name, k, False) for name, (arc, sec, vx, lines) in sheets.items()
+                             for k, ln in enumerate(lines) if ln[0] != "auto" and ln[6] == "=" + key]
+    dims = []
+    for name, k, mir in order:
+        ln = sheets[name][3][k]
+        dims.append((name, k, mir, ln[3] - ln[2] + 1, ln[1] - ln[0] + 1))
+    full = render_line(text, sum(d[3] for d in dims), dims[0][4])
     out, x = {}, 0
-    for name, k, w, h in parts:
-        out[(name, k)] = [row[x:x + w] for row in full]
+    for name, k, mir, w, h in dims:
+        part = [row[x:x + w] for row in full]
+        if mir == "v":       # stored upside down (the game flips it vertically when drawing)
+            part = part[::-1]
+        elif mir:            # stored mirrored (flipped left-right when drawing)
+            part = [row[::-1] for row in part]
+        out[(name, k)] = part
         x += w
     return out
 

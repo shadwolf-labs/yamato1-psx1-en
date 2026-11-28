@@ -40,3 +40,6 @@ Test discs are always new copies; the original .bin/.cue is never changed.
    "Translation by shadwolf-labs".
 6. **Songs (OPEN00, END00):** no subtitles over the music and no song-title caption.
 7. **Memory-card save name:** translate (if it fits).
+
+## Release
+- Public repository: https://github.com/shadwolf-labs/yamato1-psx1-en (user, 2026-11-28). Publish only when the user says so.
