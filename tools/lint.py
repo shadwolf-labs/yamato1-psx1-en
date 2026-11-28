@@ -19,7 +19,10 @@ def main():
             n += 1
             continue
         try:
-            _, warn = build.records(cat[k], v)
+            rec, warn = build.records(cat[k], v)
+            m = cat[k]
+            if m["ptr"] is None and len(rec) > m["nrec"] * 16 + 4:
+                warn = warn + ["TOO LONG (no pointer): %d records, %d fit" % ((len(rec) - 4) // 16, m["nrec"])]
         except ValueError as e:
             warn = [str(e)]
         for w in warn:

@@ -6,11 +6,13 @@ exepatch.py), 16 pixels per record. A record holding two spaces is left out (x s
 Single mode: one letter per record (code = letter << 8 | space), 8 pixels apart, drawn 8 pixels wide.
 The game caches at most 144 different codes at a time (NOTES.md), and a long message in pair mode can need more
 (build.py switches such messages to single mode: under 100 different letters exist).
+"{@N}" in a line: the text after it starts at pixel N (keeps a menu's columns).
 An empty line gets one blank record so its line / wait marker is kept.
 
   records(text, step, single) -> bytes (ends with the FFFF 0000 terminator)
   layout(text, step, single)  -> [(flags, code, x, y, w)]
 """
+import re
 import struct
 
 COLOUR = 0x3A67
@@ -19,11 +21,19 @@ LINE = 16
 
 
 def _cells(line, single):
-    if single:
-        return [(k * 8, ch + " ") for k, ch in enumerate(line)]
-    if len(line) % 2:
-        line += " "
-    return [(k * 8, line[k:k + 2]) for k in range(0, len(line), 2)]
+    """[(x, two letters)]. "{@N}" in a line starts the following text at pixel N (menu columns)."""
+    out, x0 = [], 0
+    for i, seg in enumerate(re.split(r"\{@(\d+)\}", line)):
+        if i % 2:
+            x0 = int(seg)
+            continue
+        if single:
+            out += [(x0 + k * 8, ch + " ") for k, ch in enumerate(seg)]
+            continue
+        if len(seg) % 2:
+            seg += " "
+        out += [(x0 + k * 8, seg[k:k + 2]) for k in range(0, len(seg), 2)]
+    return out
 
 
 def layout(text, step=LINE, single=False):
