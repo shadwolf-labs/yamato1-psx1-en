@@ -21,7 +21,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUBS = os.path.join(HERE, "..", "script", "movies.json")
-ENABLED = os.environ.get("YM_MOVIESUBS") == "1"   # off in normal builds until it works on screen
+ENABLED = os.environ.get("YM_MOVIESUBS") != "0"   # YM_MOVIESUBS=0 builds without movie subtitles
 FPS = 15
 BANDY = 184          # first picture row of the subtitle band (picture is 224 rows)
 WIDTH = 38

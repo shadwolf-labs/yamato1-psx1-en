@@ -1,0 +1,166 @@
+{
+ "_note": "English for movie speech, one entry per line of work/audio/movies/NAME.ja.srt (same order; null = no subtitle, e.g. a Whisper hallucination). '|' splits a long line into consecutive subtitles. tools/moviesubs.py makes script/movies.json (timed) from this.",
+ "A8": [
+  null,
+  "Is that the Yamato?",
+  "It's just scrap iron. It can't even move.",
+  "How is that supposed to protect the Earth?"
+ ],
+ "C8_1": [
+  "Energy bypass open!",
+  "Bypass open!",
+  "All hands, brace for shock!",
+  "Target scope, open!",
+  "Safety lock released!",
+  "Ten seconds to firing. Flash protection!",
+  "5, 4, 3, 2, 1... fire!"
+ ],
+ "C22": [
+  "You think you're hidden, but our Pluto Base's Reflex Gun has no blind spots!",
+  "First shot, fire!"
+ ],
+ "E8": [
+  "Now then, our next move.",
+  "Wh-what is this?!",
+  "Look.",
+  "A gas life-form that grows by feeding on the energy of matter.",
+  "Well, Hiss? Don't you think the Yamato is the perfect food for it?"
+ ],
+ "E19": [
+  "So this is Balan. Not bad."
+ ],
+ "F13": [
+  "Order! Order!",
+  "I will now pass sentence."
+ ],
+ "F5F": [
+  "Mr. Sanada! Mr. Sanadaaa!",
+  "Damn it!",
+  "Weren't you going to bring science to its knees?!",
+  "If you die here, science will have beaten you again!",
+  "You idiot!",
+  "I can't let that pass!",
+  "Mr. Sanada!",
+  "Mr. Sanada!",
+  "Who's a big idiot?",
+  "There's no bigger idiot than you!",
+  "Come on, let's go home!",
+  "This is Kodai! The fortress is destroyed! Returning to the ship!"
+ ],
+ "G10": [
+  "Everyone, this is Okita.",
+  "We have finally reached Iscandar.",
+  "Look at this beautiful planet.",
+  "Iscandar is right before your eyes.",
+  "On this occasion, as captain, I want to say just one thing to you all.",
+  "Thank you. That is all."
+ ],
+ "G11_2": [
+  "Brother!",
+  "Why, if it isn't Susumu!",
+  "Brother!",
+  "Susumu!",
+  "You were alive, Brother!",
+  "Brother!"
+ ],
+ "G11_3": [
+  "So this is the Yamato...",
+  "Captain Okita!",
+  "Kodai... Thank goodness. You're alive.",
+  "I was taken prisoner by the Gamilas, shipwrecked, wounded...|So much happened, more than words can say.",
+  "But at those times I always remembered|what you told me when we parted, Captain: \"Don't die.\"",
+  "And so I was rescued by Starsha, and I've lived to this day.",
+  "Just knowing you're alive makes me happy.",
+  "Mamoru Kodai is alive?!|Oh, Captain, excuse me.",
+  "No, it's all right. You two were classmates. You must be glad.",
+  "Sanada!",
+  "Kodai!",
+  "Kodai!",
+  "Honestly, you sure are a tough one.",
+  "Look who's talking.",
+  "Kodai's brother is alive?!",
+  "Kodai's alive?!"
+ ],
+ "G11_4": [
+  "Mamoru...",
+  "Starsha, goodbye...",
+  "I love you, Mamoru!",
+  "Starsha! Brother!",
+  "Susumu! Forgive me!",
+  "Brother! Take care!",
+  "You hang in there too!",
+  "Goodbye! Starsha! Mamoru!",
+  "It's strange...",
+  "What is?",
+  "I'll probably never see my brother again... but it's strange...",
+  "Strangely, I'm not sad.|If anything, I'd like to celebrate them in a big way.",
+  "Even if Iscandar's life is nearing its end,",
+  "it will be tens of thousands of years before the planet dies.",
+  "My brother and Starsha will be|the Adam and Eve of a new Iscandar. I'm sure of it...",
+  "Come on, let's go home! To Earth!"
+ ],
+ "G15": [
+  "Prepare to fire the Dessler Gun!",
+  "By now you must think that I, Dessler,|sank into the acid sea with the ceiling of Gamilas.",
+  "But that carelessness will be your undoing, men of the Yamato...",
+  "Dessler Gun ready to fire!",
+  "Yamato, behold. This is the light of Gamilas's victory.",
+  "Listen. This is the sound of Earth's despair.",
+  "Dessler Gun, fire!",
+  "Hm? What happened?",
+  "It seems the Yamato warped away at the last instant.",
+  "You! Warp after it at once!",
+  "But to calculate the Yamato's course...",
+  "Warp first! Calculations later!",
+  "Y-yes! Starting!"
+ ],
+ "G16B": [
+  "Yuki!",
+  "Yuki!"
+ ],
+ "G18": [
+  "Hey! Look at that!",
+  "It's Earth!",
+  "Earth! It's Earth!",
+  "Earth..."
+ ],
+ "G19": [
+  "Yamato acquired. It's coming within range again.",
+  "Good! Prepare to fire the Dessler Gun!",
+  "Prepare to fire the Dessler Gun!",
+  "Yamato, this time it's the end.|Turn to space dust within sight of your home!",
+  "Energy 120%, ready to fire!",
+  "Farewell, Yamato!",
+  "Final targeting confirmed.",
+  "Dessler Gun, fire!",
+  "Dessler Gun, fire!",
+  "Energy 130%, ready to fire!",
+  "Heh. Inspired by the Gamilas Reflex Gun we saw at Pluto,",
+  "I secretly developed this space magnetic coating.",
+  "It only works once, but it came in handy.",
+  "Mr. Sanada! So it was you!",
+  "I wondered what on earth had happened!",
+  "Just what we'd expect, Chief!",
+  "Yuki, can you see it? That light.",
+  "That is the light that promises Earth eternal peace."
+ ],
+ "G20": [
+  "It's over...",
+  "Earth... How I long for it all..."
+ ],
+ "G23_1": [
+  "Come, Yuki. Let's rest somewhere quiet.",
+  "It can't be!",
+  "Kodai? Kodai, what happened to me?",
+  "Yuki!",
+  "Kodai, you're safe.",
+  "Of course. I don't die that easily.",
+  "Kodai...",
+  "Yuki! Yuki's come back to life!",
+  "Hooray!",
+  "Hooray!",
+  "Yuki, look.",
+  "It's Earth! Is it really Earth?",
+  "Yes. We're home."
+ ]
+}
