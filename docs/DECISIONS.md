@@ -7,3 +7,7 @@ docs/PLAN.md.
 |---|---|---|---|
 | 2026-11-27 | Emulators, BIOS, ffmpeg and Ghidra are used from ../Space Griffon/tools/ext, not copied | saves ~2 GB; the user allowed either | copy that folder to tools/ext and set YM_EXT (tools/paths.py) |
 | 2026-11-27 | PCSX-Redux runs use the US BIOS (SCPH1001) | Redux hangs on the Sony logo with SCPH1000; the kanji font is the same | `--bios` option of tools/redux.py |
+| 2026-11-27 | The script spreadsheet and work/catalog.json stay out of git; the English is kept in script/en/<file>.json (keyed by offset) | they contain the game's Japanese text (extracted from the disc); the PC Engine repo did the same | remove `/script/*.xlsx` from .gitignore |
+| 2026-11-27 | 16 KB reserved for our code/font below the program (heap shortened) | the top ~230 KB of the heap was never used in the scenes measured; to re-check in battles (milestone 11) | RESERVE in tools/exepatch.py |
+| 2026-11-27 | English line length: 28 letters (36 in wide boxes); a wait for the button is inserted every 4 lines | matches the boxes seen in the emulator | MAXLINES / widths in tools/build.py |
+| 2026-11-27 | Prologue "バカめ" translated as "Nuts!" | it is the Star Blazers dub's line for this scene | script/en/scn_a01.json |

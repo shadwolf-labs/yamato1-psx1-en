@@ -17,9 +17,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from refs import DISC, refs, scan
 
 
-def rebuild(changed, arc=5):
+def rebuild(changed, arc=5, current=None):
+    """current: {disc file name: bytes} to use instead of the original files (earlier changes)."""
+    current = current or {}
+    load = lambda f: current[f] if f in current else open(os.path.join(DISC, f), "rb").read()
     name = "DATA%02d.DAT" % arc
-    old = open(os.path.join(DISC, name), "rb").read()
+    old = load(name)
     total = len(old) // 2048
     all_refs = refs()
     pieces = {}
@@ -71,9 +74,9 @@ def rebuild(changed, arc=5):
         if r["arc"] == arc:
             files[r["file"]] = True
     for fname in files:
-        data = out if fname == name else open(os.path.join(DISC, fname), "rb").read()
+        data = out if fname == name else load(fname)
         new = fix(data, fname)
-        if fname == name or new != open(os.path.join(DISC, fname), "rb").read():
+        if fname == name or new != load(fname):
             result[fname] = new
     result.setdefault(name, bytes(out))
     return result, newpos

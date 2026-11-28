@@ -20,7 +20,7 @@ def _pairs(line):
     return [line[i:i + 2] for i in range(0, len(line), 2)]
 
 
-def layout(text):
+def layout(text, step=LINE):
     """[(flags, code, x, y)]"""
     out = []
     y = 0
@@ -38,13 +38,13 @@ def layout(text):
                 out.append((flag, code, k * 16, y))
                 flag = 0x01
                 first = False
-            y += LINE
+            y += step
     return out
 
 
-def records(text):
+def records(text, step=LINE):
     b = bytearray()
-    for flag, code, x, y in layout(text):
+    for flag, code, x, y in layout(text, step):
         b += struct.pack("<HHhhHHHH", flag, code, x, y, 0, COLOUR, W, H)
     return bytes(b + b"\xff\xff\x00\x00")
 

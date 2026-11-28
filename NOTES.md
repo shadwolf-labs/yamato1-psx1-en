@@ -37,8 +37,8 @@ md5 of .bin: 946e26166319fe14db27ac784ebba119. Game is © Bandai 1999 (title scr
 ## Text records (corrected 2026-11-27; the old notes had the fields shifted by 2)
 Each character is a 16-byte record, little-endian:
 
-    +0 u16 flags   $01 character, $11 character starting a new line, $31 character starting a new PAGE
-                   (box clears / waits for a button), $FFFF = end of message (record is 4 bytes: FFFF 0000)
+    +0 u16 flags   $01 character, $11 character starting a new line, $31 new line after a WAIT (the game
+                   waits for a button; it does NOT clear the box), $FFFF = end of message (4 bytes: FFFF 0000)
     +2 u16 Shift-JIS code
     +4 s16 x, +6 s16 y   pixel position inside the box (16 px steps; 24 px line spacing in the prologue crawl)
     +8 u8 u, +9 u8 v     filled in AT RUN TIME with the glyph's cell in the font cache (0 on disc)
@@ -48,7 +48,8 @@ Each character is a 16-byte record, little-endian:
 - tools/msgscan.py: 4,949 messages / 172,766 character records; 4,167 different messages with 158,514 characters.
   DATA05 4,193 messages (story, bridge, battle talk), DATA00 690 (menus/system/battle), DATA03 27, DATA02 26,
   DATA12 13. Longest message 569 records (Starsha's message, 31 lines).
-- Lines are up to 18 characters (x 0..272). A box with a portrait shows 4 lines of ~14 characters.
+- Lines are up to 18 characters (x 0..272). A box with a portrait shows 4 lines of ~14 characters; the box is a
+  4-line window that scrolls up as lines are added (checked in the emulator).
 - "Many lines have a katakana twin": NOT confirmed. Only 26 different messages are katakana-only (the Analyzer's
   robot voice, e.g. ジツニ、キレイデス。). The old line-based count double-counted.
 - Location/date captions in scenes (西暦2119年8月21日, 冥王星宙域S−16, 地球連合第32日本艦隊) are PICTURES, not text.
@@ -78,6 +79,24 @@ Each character is a 16-byte record, little-endian:
 - Heap ($80147A9C allocates; globals $80194860 limit, $80194868 top, $8019486C first block; block header 12 bytes:
   next, previous, size in words with bit 31 = in use). It grows upwards from $80010000; the limit is $8010E740.
   In the first scenes the top is at $8004C000-$8006C000, i.e. ~650 KB never used. Battles not measured yet.
+
+## Building a translated disc (milestones 1-3, checked 2026-11-27)
+    python -X utf8 -I tools/catalog.py        # work/catalog.json: every message (id = file:offset)
+    python -X utf8 -I tools/build.py NAME     # script/en/*.json -> test_NAME/Yamato_NAME.cue (~40 s)
+    python -X utf8 tools/export_script.py     # script/Yamato_script.xlsx (not in git: holds the Japanese)
+- build.py: word-wraps English (28 letters per line, 36 in wide boxes; "|" = wait for button, "
+" = new line,
+  a wait is added every 4 lines), places each message in place or after the end of its file with its pointer
+  changed (all 4,193 DATA05 messages, DATA02 and DATA12 have exactly one pointer; 321 menu messages in
+  DATA00/DATA03 have none and must fit in place), rebuilds the archives (dat05.py: pieces re-laid out, every
+  (archive, sector, count) reference in every file updated), patches the program (exepatch.py) and writes the
+  disc (build_disc.py: files that grew go into the ZZZZ3MIN.BIN padding, directory updated, EDC/ECC rebuilt).
+- Program patch: 16 KB loaded at $8010A800 (EXE header base lowered, heap shortened to end there);
+  $80168A8C (Krom2RawAdd wrapper) jumps to our GLYPH: codes below $8140 = two ASCII letters drawn from the
+  8x15 font (tools/font8.py, DejaVu Sans Mono Bold).
+- DATA05 map (tools/refs.py): 524 referenced pieces, no overlaps, 3 unreferenced sectors.
+- A script file = size word + bytecode, then a resource table (archive, sector, count, name); our moved
+  messages go after the last non-zero byte.
 
 ## Room for English (estimate)
 - Text is 2.5 MB of the 8.6 MB of scripts (29%). Each script's last sector has ~1 KB spare on average.

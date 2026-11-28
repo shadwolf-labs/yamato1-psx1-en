@@ -18,3 +18,5 @@
 scph*.bin
 # Python caches
 __pycache__/
+# The script spreadsheet holds the game's Japanese text (the English is in script/en/*.json)
+/script/*.xlsx
