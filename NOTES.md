@@ -211,3 +211,22 @@ Each character is a 16-byte record, little-endian:
   project) and checks it by applying it to the original. 16-sector windows; a window whose data moved takes its
   source from where that data was on the original; blanked areas copy from an all-zero area. 8.2 MB.
 - Original .bin md5 946e26166319fe14db27ac784ebba119 (the file in this folder; compare with Redump before release).
+- Crew profile cards (attract demo, ~200-330 s after boot with no input): pmap\H00-H11 (DATA01), one per crew
+  member; bio = two blocks shown by two sprites (line starts / line endings). tools/cards.py redraws block 1 in
+  English and erases the rest. H12X holds Sado's and the Analyzer's cards (whole lines, left-aligned).
+  Card palette: grey ramp drawn additively, 15 = black (nothing), 14 = brightest.
+- Starsha's message (XA\STAR.STR) plays over the title screen by itself (title.dat command 45 00 1D); the attract
+  demo starts when it ends. title.dat also plays a random ALL.STR clip (channel 0-7, lengths table at 0x1E0).
+
+## Title-screen voice subtitles (2026-11-28) - tools/moviesubs.py
+- Script command 0x45 = play XA voice (handler $8014C0E4; command table at $8018B3B0, entry 0x45 at $8018B4C4):
+  45 00 FILE LEN CH (mode 0 = start; bytes >= $80 are variables). title.dat: 45 00 1D (STAR.STR, Starsha) when
+  the title appears; 45 00 1E a6 a7 = ALL.STR random channel a7 (0-7) with length a6 from the table at +0x1E0.
+- VOICEHOOK (pointer swapped in the command table) picks the subtitle list (key 29 = STAR, 100 + n = ALL.STR
+  channel n) and switches TITLEON on; TITLESUB (called from the title credit hook, once per title frame; the title
+  runs at 30 frames a second, so a subtitle tick every 2 frames) renders with the movie renderer (centre 128),
+  converts the 2-bit mask to a 4-bit 256x32 texture at video memory (832,480), palette (768,497), and adds a sprite
+  at screen (32,4) in the title's front drawing-list entry (credit hook entry + 4; -4 is the back).
+- The code block below the program is now 24 KB (heap 8 KB smaller).
+- Weapon menu: only 7 names exist as pictures (SC00c); the other weapons of the 12 must be drawn another way
+  (font0.fnt?). Needs a late-game battle to check.

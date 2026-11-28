@@ -15,7 +15,11 @@ EN = os.path.join(ROOT, "script", "movies_en.json")
 
 
 def srt(name):
-    t = open(os.path.join(ROOT, "work", "audio", "movies", name + ".ja.srt"), encoding="utf-8").read()
+    if name == "STAR" or name.startswith("ALL"):
+        f = os.path.join(ROOT, "work", "audio", "xa", ("STAR_ch0" if name == "STAR" else "ALL_ch" + name[3:]) + ".ja.srt")
+    else:
+        f = os.path.join(ROOT, "work", "audio", "movies", name + ".ja.srt")
+    t = open(f, encoding="utf-8").read()
     out = []
     for a, b in re.findall(r"(\d+:\d+:\d+,\d+) --> (\d+:\d+:\d+,\d+)", t):
         f = lambda s: (lambda h, m, x: int(h) * 3600 + int(m) * 60 + float(x.replace(",", ".")))(*s.split(":"))
@@ -50,7 +54,7 @@ def main():
                 end = min(end, subs[k + 1][0] - 0.2)
             end = max(end, start + 0.6)
             try:
-                moviesubs.wrap(p)
+                moviesubs.wrap(p, moviesubs.TITLE_WIDTH if name == "STAR" or name.startswith("ALL") else moviesubs.WIDTH)
             except ValueError:
                 print("TOO LONG", name, repr(p))
                 bad.append(p)

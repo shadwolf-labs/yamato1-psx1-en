@@ -120,8 +120,9 @@ def graphics():
     """[(archive, sector of the file, function(bytes) -> bytes)] picture replacements"""
     import captions
     import uitext
+    import cards
     import titlelogo
-    return [(0, 1782, titlelogo.patch)] + captions.patches() + uitext.patches()   # logo subtitle; captions; menu labels
+    return [(0, 1782, titlelogo.patch)] + captions.patches() + uitext.patches() + cards.patches()   # logo; captions; menus; crew cards
 
 
 def scene_list():

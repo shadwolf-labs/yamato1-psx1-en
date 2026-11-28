@@ -19,3 +19,4 @@ docs/PLAN.md.
 | 2026-11-27 | Names: Schulz, Gantz, Hiss, Sakezo Sado, Jiro, Aiko, Ota; "Leader Dessler" for デスラー総統; "Reflex Gun/reflex satellites" for 反射衛星砲; "Sea of Megiddo" | Japanese names per decision 3; "Leader"/"Reflex" are the dub's terms | edit script/en/*.json (tools/tm.py helps find them) |
 | 2026-11-27 | Tutorial buttons written as words: Circle, Cross, Triangle, Square, directional buttons, R1/R2/L1/L2 | the font has no button symbols | script/en/scn_b01d, b08*, b15a |
 | 2026-11-27 | Dev leftover note in scn_c15 ("no character models for this scene yet") translated literally | translation only; probably never shown | script/en/scn_c15.json |
+| 2026-11-28 | Code reserve below the program raised from 16 KB to 24 KB (heap 8 KB smaller; ~209 KB at the top of the heap was never used) | tools/exepatch.py RESERVE back to 0x4000 (then drop the title voice subtitles) |

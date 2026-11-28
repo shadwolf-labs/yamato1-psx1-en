@@ -25,6 +25,11 @@ ENABLED = os.environ.get("YM_MOVIESUBS") != "0"   # YM_MOVIESUBS=0 builds withou
 FPS = 15
 BANDY = 184          # first picture row of the subtitle band (picture is 224 rows)
 WIDTH = 38
+TITLE_WIDTH = 31     # title-screen voice subtitles: 256-pixel texture
+TDIV = 2             # title frames per subtitle tick (the title runs at 30 a second; ticks are 15 a second)
+TVX, TVY = 832, 480  # title subtitle texture (4-bit, 64 x 32 halfwords) and palette in video memory
+TCX, TCY = 768, 497
+TSX, TSY = 32, 4     # on screen
 
 HOOKS = {  # address: (original word, our label)
     0x801465F4: (0x0C05312F, "MOVSTART"),
@@ -34,6 +39,11 @@ HOOKS = {  # address: (original word, our label)
 
 ASM = r"""
 MOVSTART:                   # a0-a2 belong to $8014C4BC: keep them
+    la t0, RCENTER
+    addiu t1, zero, 160
+    sw t1, 0(t0)
+    la t0, TITLEON
+    sw zero, 0(t0)
     la t0, FRAMEN
     sw zero, 0(t0)
     la t0, CURIDX
@@ -68,6 +78,18 @@ MS_DONE:
     nop
 
 MOVFRAME:
+    addiu sp, sp, -24
+    sw ra, 16(sp)
+    jal 0x8014a61c          # what we replaced
+    nop
+    jal SUBTICK
+    nop
+    lw ra, 16(sp)
+    nop
+    jr ra
+    addiu sp, sp, 24
+
+SUBTICK:                    # next subtitle tick: count, find the subtitle, render it into MASK if it changed
     addiu sp, sp, -48
     sw ra, 44(sp)
     sw s0, 8(sp)
@@ -78,8 +100,6 @@ MOVFRAME:
     sw s5, 28(sp)
     sw s6, 32(sp)
     sw s7, 36(sp)
-    jal 0x8014a61c          # what we replaced
-    nop
     la s0, FRAMEN
     lw t0, 0(s0)
     nop
@@ -157,8 +177,10 @@ MF_LEN:
     addiu t4, t4, 1
 MF_LDONE:
     sll t7, t7, 2
-    addiu s4, zero, 160
-    subu s4, s4, t7         # x of the first letter (centred)
+    la s4, RCENTER
+    lw s4, 0(s4)
+    nop
+    subu s4, s4, t7         # x of the first letter (centred on RCENTER)
 MF_CHAR:
     lbu t5, 0(s2)
     nop
@@ -376,6 +398,195 @@ SS_GO:
     j 0x80166094
     nop
 
+VOICEHOOK:                  # replaces the script command 0x45 (play XA voice) in the command table
+    lbu t0, 1(a1)           # mode 0 = start
+    lbu t1, 2(a1)           # file number (29 STAR.STR, 30 ALL.STR)
+    bne t0, zero, VH_GO
+    addiu t2, zero, 29
+    beq t1, t2, VH_SET
+    addiu t2, zero, 30
+    bne t1, t2, VH_GO
+    nop
+    lb t3, 4(a1)            # channel: a number, or a variable (negative byte)
+    lbu t4, 4(a1)
+    bgez t3, VH_LIT
+    nop
+    sll t4, t4, 1
+    addu t4, t4, a2
+    lh t4, 0(t4)
+    nop
+VH_LIT:
+    addiu t1, t4, 100       # ALL.STR channel n: subtitle key 100 + n
+VH_SET:
+    la t0, FRAMEN
+    sw zero, 0(t0)
+    la t0, CURIDX
+    addiu t2, zero, -1
+    sw t2, 0(t0)
+    la t0, CONVIDX
+    sw t2, 0(t0)
+    la t0, MASKON
+    sw zero, 0(t0)
+    la t0, TDIVC
+    sw zero, 0(t0)
+    la t0, RCENTER
+    addiu t2, zero, 128
+    sw t2, 0(t0)
+    la t5, CURCNT
+    sw zero, 0(t5)
+    la t2, SUBDIR
+    ori t4, zero, 0xffff
+VH_L:
+    lhu t3, 0(t2)
+    nop
+    beq t3, t4, VH_ON
+    nop
+    bne t3, t1, VH_N
+    nop
+    lhu t3, 2(t2)
+    lw t6, 4(t2)
+    sw t3, 0(t5)
+    la t7, CURLIST
+    sw t6, 0(t7)
+    b VH_ON
+    nop
+VH_N:
+    b VH_L
+    addiu t2, t2, 8
+VH_ON:
+    la t0, TITLEON
+    addiu t2, zero, 1
+    sw t2, 0(t0)
+VH_GO:
+    j 0x8014c0e4
+    nop
+
+TITLESUB:                   # called by CREDHOOK once per title frame, after the credit; 44(sp) = list entry
+    addiu sp, sp, -24
+    sw ra, 16(sp)
+    la t0, TICKS
+    lw t1, 0(t0)
+    nop
+    addiu t1, t1, 1
+    sw t1, 0(t0)
+    la t0, TITLEON
+    lw t1, 0(t0)
+    nop
+    beq t1, zero, TS_RET
+    nop
+    la t0, TDIVC
+    lw t1, 0(t0)
+    nop
+    addiu t1, t1, 1
+    sltiu t2, t1, TDIV
+    bne t2, zero, TS_NOTICK
+    sw t1, 0(t0)
+    sw zero, 0(t0)
+    jal SUBTICK
+    nop
+TS_NOTICK:
+    la t0, MASKON
+    lw t1, 0(t0)
+    nop
+    beq t1, zero, TS_RET
+    nop
+    la t0, CURIDX
+    lw t1, 0(t0)
+    la t2, CONVIDX
+    lw t3, 0(t2)
+    nop
+    beq t1, t3, TS_DRAW
+    nop
+    sw t1, 0(t2)
+    la t4, MASK             # 2-bit mask (80 bytes a row) -> 4-bit texture (128 bytes a row), 32 rows
+    la t5, TBUF
+    addiu t6, zero, 32
+TS_ROW:
+    move t7, zero
+TS_COL:
+    srl t8, t7, 1
+    addu t8, t8, t4
+    lbu t8, 0(t8)
+    andi t9, t7, 1
+    sll t9, t9, 2
+    srlv t8, t8, t9
+    andi t9, t8, 3
+    srl t8, t8, 2
+    andi t8, t8, 3
+    sll t8, t8, 4
+    or t8, t8, t9
+    sb t8, 0(t5)
+    addiu t5, t5, 1
+    addiu t7, t7, 1
+    sltiu t9, t7, 128
+    bne t9, zero, TS_COL
+    nop
+    addiu t6, t6, -1
+    bne t6, zero, TS_ROW
+    addiu t4, t4, 80
+TS_DRAW:
+    la a0, STRECT
+    la a1, TBUF
+    jal 0x80166094
+    nop
+    la a0, STCRECT
+    la a1, STPAL
+    jal 0x80166094
+    nop
+    la t0, SFLIP
+    lw t1, 0(t0)
+    nop
+    xori t1, t1, 1
+    sw t1, 0(t0)
+    la a1, SPRA
+    beq t1, zero, TS_ADD
+    nop
+    la a1, SPRB
+TS_ADD:
+    lw a0, 44(sp)
+    nop
+    addiu a0, a0, 4         # the entry drawn last (in front of the logo)
+    jal 0x8016924c
+    nop
+TS_RET:
+    lw ra, 16(sp)
+    nop
+    jr ra
+    addiu sp, sp, 24
+
+    .align 2
+TITLEON:
+    .word 0
+TDIVC:
+    .word 0
+TICKS:
+    .word 0
+CONVIDX:
+    .word -1
+RCENTER:
+    .word 160
+SFLIP:
+    .word 0
+STRECT:
+    .half TVX, TVY, 64, 32
+STCRECT:
+    .half TCX, TCY, 16, 1
+STPAL:
+    .half 0, 0x8000, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+SPRA:
+    .word 0x09000000, 0x2c808080
+    .half TSX, TSY, TUV0, TCLUT
+    .half TSX2, TSY, TUV1, TTPAGE
+    .half TSX, TSY2, TUV2, 0
+    .half TSX2, TSY2, TUV3, 0
+SPRB:
+    .word 0x09000000, 0x2c808080
+    .half TSX, TSY, TUV0, TCLUT
+    .half TSX2, TSY, TUV1, TTPAGE
+    .half TSX, TSY2, TUV2, 0
+    .half TSX2, TSY2, TUV3, 0
+TBUF:
+    .space 4096
     .align 2
 FRAMEN:
     .word 0
@@ -399,18 +610,26 @@ def frames(t):
     return int(round((int(m.group(1) or 0) * 60 + float(m.group(2))) * FPS))
 
 
-def wrap(text):
+def key_of(name, nums):
+    if name == "STAR":
+        return 29
+    if name.startswith("ALL"):
+        return 100 + int(name[3:])
+    return nums[name.upper()]
+
+
+def wrap(text, width=WIDTH):
     out = []
     for para in text.split("\n"):
         cur = ""
         for w in para.split():
-            if cur and len(cur) + 1 + len(w) > WIDTH:
+            if cur and len(cur) + 1 + len(w) > width:
                 out.append(cur)
                 cur = w
             else:
                 cur = (cur + " " + w).strip()
         out.append(cur)
-    if len(out) > 2 or any(len(x) > 40 for x in out):
+    if len(out) > 2 or any(len(x) > (40 if width == WIDTH else width) for x in out):
         raise ValueError("subtitle too long: %r" % text)
     return "\n".join(out)
 
@@ -431,17 +650,24 @@ def data_asm(program):
     nums = file_numbers(program)
     src = "    .align 2\nSUBDIR:\n"
     for movie in sorted(subs):
-        src += "    .half %d, %d\n    .word SL_%s\n" % (nums[movie.upper()], len(subs[movie]), movie)
+        src += "    .half %d, %d\n    .word SL_%s\n" % (key_of(movie, nums), len(subs[movie]), movie)
     src += "    .half 0xffff, 0\n    .word 0\n"
     for movie in sorted(subs):
         src += "    .align 2\nSL_%s:\n" % movie
         for k, (a, b, text) in enumerate(subs[movie]):
             src += "    .half %d, %d\n    .word ST_%s_%d\n" % (frames(a), frames(b), movie, k)
         for k, (a, b, text) in enumerate(subs[movie]):
-            t = wrap(text)
+            t = wrap(text, TITLE_WIDTH if movie == "STAR" or movie.startswith("ALL") else WIDTH)
             src += "ST_%s_%d:\n    .byte %s, 0\n" % (movie, k, ", ".join(str(ord(c)) for c in t))
     return src
 
 
 def asm(program):
-    return ASM.replace("BANDOFF", str(BANDY * 48)) + data_asm(program)
+    v0 = TVY - 256
+    c = dict(BANDOFF=BANDY * 48, TDIV=TDIV, TVX=TVX, TVY=TVY, TCX=TCX, TCY=TCY, TSX=TSX, TSY=TSY, TSX2=TSX + 256,
+             TSY2=TSY + 31, TUV0=v0 << 8, TUV1=255 | v0 << 8, TUV2=(v0 + 31) << 8, TUV3=255 | (v0 + 31) << 8,
+             TCLUT=(TCY << 6) | (TCX >> 4), TTPAGE=(TVX // 64) | (1 << 4))
+    src = ASM
+    for k in sorted(c, key=len, reverse=True):
+        src = re.sub(r"\b%s\b" % k, str(c[k]), src)
+    return src + data_asm(program)

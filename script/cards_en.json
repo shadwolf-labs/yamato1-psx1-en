@@ -1,0 +1,167 @@
+{
+ "_note": "Crew profile cards in the attract demo (pmap\\H*.vrm). Japanese as read from the cards; English one line per Japanese line, right-aligned like the original.",
+ "H00": {
+  "who": "Okita",
+  "ja": [
+   "ヤマト艦長：五十二歳",
+   "歴戦の勇士にして物理学者",
+   "多くを語らぬ孤高の男"
+  ],
+  "en": [
+   "Captain of the Yamato, 52",
+   "Veteran warrior and physicist",
+   "A solitary man of few words"
+  ]
+ },
+ "H01": {
+  "who": "Kodai",
+  "ja": [
+   "戦闘班長：十八歳",
+   "ヤマトの攻撃系統を管理する",
+   "血気盛んな正義漢"
+  ],
+  "en": [
+   "Combat Chief, 18",
+   "Runs the Yamato's weapons",
+   "Hot-blooded and righteous"
+  ]
+ },
+ "H02": {
+  "who": "Shima",
+  "ja": [
+   "航行班長：十八歳",
+   "冷静で理知的な操舵士",
+   "古代とは親友であり",
+   "ライバル同士でもある"
+  ],
+  "en": [
+   "Navigation Chief, 18",
+   "A calm, rational helmsman",
+   "Kodai's best friend",
+   "and his rival"
+  ]
+ },
+ "H03": {
+  "who": "Yuki",
+  "ja": [
+   "生活・分析班長：十八歳",
+   "やさしさと行動力を併せ持つ",
+   "紅一点の女性クルー"
+  ],
+  "en": [
+   "Life & Analysis Chief, 18",
+   "Kind, and a woman of action",
+   "The only woman in the crew"
+  ]
+ },
+ "H04": {
+  "who": "Sanada",
+  "ja": [
+   "工場班長：二十八歳",
+   "常にクールで",
+   "天才的な科学技師",
+   "古代の兄とは同期生"
+  ],
+  "en": [
+   "Workshop Chief, 28",
+   "Always cool-headed,",
+   "a genius scientist-engineer",
+   "Classmate of Kodai's brother"
+  ]
+ },
+ "H05": {
+  "who": "Ota",
+  "ja": [
+   "航行班副班長：十八歳",
+   "気合と根性の実行派",
+   "自他共に認める",
+   "艦内一の大食漢"
+  ],
+  "en": [
+   "Deputy Navigation Chief, 18",
+   "All guts and drive",
+   "By everyone's account,",
+   "the ship's biggest eater"
+  ]
+ },
+ "H06": {
+  "who": "Nambu",
+  "ja": [
+   "戦闘班副班長：十八歳",
+   "大企業・南部重工の御曹司",
+   "慎重で知的な砲術家"
+  ],
+  "en": [
+   "Deputy Combat Chief, 18",
+   "Heir to Nambu Heavy Ind.",
+   "A careful, clever gunner"
+  ]
+ },
+ "H07": {
+  "who": "Aihara",
+  "ja": [
+   "通信班長：十八歳",
+   "人一倍家族の事を思う",
+   "繊細で几帳面な通信士"
+  ],
+  "en": [
+   "Comms Chief, 18",
+   "Devoted to his family",
+   "A meticulous radioman"
+  ]
+ },
+ "H09": {
+  "who": "Tokugawa",
+  "ja": [
+   "機関長：五十七歳",
+   "若手のよき相談役となる",
+   "最年長クルー"
+  ],
+  "en": [
+   "Chief Engineer, 57",
+   "Mentor to the young crew",
+   "The oldest crew member"
+  ]
+ },
+ "H11": {
+  "who": "Kato",
+  "ja": [
+   "艦載機隊隊長：十八歳",
+   "艦載機ブラックタイガー隊を駆る",
+   "若手エースパイロット"
+  ],
+  "en": [
+   "Squadron Leader, 18",
+   "Leads the Black Tigers",
+   "A young ace pilot"
+  ]
+ },
+ "H12X_sado": {
+  "who": "Sado",
+  "ja": [
+   "ヤマト艦医：五十七歳",
+   "大酒飲みでおどけてはいるが",
+   "腕は優秀な医者",
+   "しかし、実は元獣医である"
+  ],
+  "en": [
+   "Ship's Doctor, 57",
+   "A heavy drinker and a joker,",
+   "but a skilled doctor",
+   "Though actually a former vet"
+  ]
+ },
+ "H12X_analyzer": {
+  "who": "Analyzer",
+  "ja": [
+   "万能分析ロボット",
+   "佐渡とはなぜか師弟関係",
+   "やたらと人間的な面を持つ"
+  ],
+  "en": [
+   "Analysis robot",
+   "Somehow Sado's pupil",
+   "Oddly human at times"
+  ]
+ }
+}

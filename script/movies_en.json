@@ -162,5 +162,50 @@
   "Yuki, look.",
   "It's Earth! Is it really Earth?",
   "Yes. We're home."
+ ],
+ "STAR": [
+  "Dear people of Earth,|I am Starsha of Iscandar.",
+  "In just one year, the Gamilas'|radiation will wipe out|all life on Earth.",
+  "That is what they are waiting for.",
+  "The Gamilas cannot live|in an Earth-like atmosphere.",
+  "But on our planet we have|the Cosmo DNA, which|removes radiation.",
+  "There is no other way|to save the Earth.",
+  "I have sent my sister Sasha|with the plans for a|faster-than-light wave motion engine.",
+  "If by good fortune this message|reaches you, build this engine|and come to Iscandar.",
+  "Our planet lies 148,000|light-years away, beyond the galaxy,|in the Magellanic Cloud.",
+  "I am Starsha of Iscandar."
+ ],
+ "ALL0": [
+  "THIS IS THE ANALYZER.|I AM OUT ANALYZING.",
+  "IF YOU NEED ME, LEAVE A MESSAGE|AFTER THE TONE."
+ ],
+ "ALL1": [
+  "Men of the Yamato,|I'm afraid I'm out at the moment.",
+  "If you have business with me,|leave a message.",
+  "Farewell."
+ ],
+ "ALL2": [
+  "Hi, this is Mamoru Kodai.|I'm on Iscandar now,|with Starsha.",
+  "If you need me, leave a message."
+ ],
+ "ALL3": [
+  "Hi, this is Yuki.|We're sailing through|the Large Magellanic Cloud.",
+  "We'll be back on Earth soon,|so leave a message."
+ ],
+ "ALL4": [
+  "This is Okita.|I am out at the moment.",
+  "If you have business,|leave a message after the tone.",
+  "That is all."
+ ],
+ "ALL5": [
+  "Hi. Sorry, I'm out.|Leave a message if you like.|See you."
+ ],
+ "ALL6": [
+  "Hello, this is the Yamato.|All's well on our voyage.|Please leave a message."
+ ],
+ "ALL7": [
+  "I am Starsha of Iscandar.",
+  "People of Earth, if you have|business, please leave|a message after the tone.",
+  "I am Starsha of Iscandar."
  ]
 }

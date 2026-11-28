@@ -21,7 +21,7 @@ import paths
 from mipsasm import assemble
 
 ORIG_BASE = 0x8010E800
-RESERVE = 0x4000
+RESERVE = 0x6000   # 24 KB (was 16 KB; movie + title voice subtitles need the room)
 BASE = ORIG_BASE - RESERVE
 
 ASM = r"""
@@ -143,6 +143,7 @@ C_ADD:
     lw a0, 20(sp)
     jal 0x8016924c
     nop
+TITLESUBCALL
     lw ra, 16(sp)
     addiu sp, sp, 24
     jr ra
@@ -193,6 +194,7 @@ def block(jump=None):
     pixrows = "".join("    .byte %s\n" % ", ".join(str(b) for b in cpix[i:i + 16]) for i in range(0, len(cpix), 16))
     src = ASM.replace("FONT:", casm.replace("CPIX:", "CPIX:\n" + pixrows) + "    .align 2\nFONT:")
     import moviesubs
+    src = src.replace("TITLESUBCALL", "    jal TITLESUB\n    nop" if moviesubs.ENABLED else "")
     if moviesubs.ENABLED:
         prog = open(os.path.join(paths.ROOT, "work", "disc", "SLPS_019.00"), "rb").read()
         src = src.replace("FONT:", moviesubs.asm(prog) + "    .align 2\nFONT:")
@@ -240,6 +242,8 @@ def build(orig=None, jump=None):
     import moviesubs
     for addr, (orig_word, label) in (moviesubs.HOOKS.items() if moviesubs.ENABLED else []):
         put(addr, [0x0C000000 | (sym[label] >> 2) & 0x3FFFFFF], [orig_word])
+    if moviesubs.ENABLED:   # script command 0x45 (XA voice) -> VOICEHOOK, for the title-screen voice subtitles
+        put(0x8018B4C4, [sym["VOICEHOOK"]], [0x8014C0E4])
     if jump:  # test builds only
         put(0x8011B480, [0x0C000000 | (sym["JUMPHOOK"] >> 2) & 0x3FFFFFF], [0x0C051EA7])
     return bytes(out)
