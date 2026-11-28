@@ -37,7 +37,7 @@
 - M4 scene jumps on test discs (--start / cheat 8010E7FC 00NN), docs/scenes.md.
 - M5 title subtitle "The Faraway Planet / ISCANDAR", credit line, prologue + Mars picture captions.
 - Chapter A translated (scn_a01-a07, a09: 127 messages); checked in Redux up to the Mars scene.
-- Review disc for group 1 (a01 + a03): test_review1.
+- Review disc for group 1 (a01 + a02; game order is a01 -> a02 -> ... -> a03): test_review1.
 
 **Learned**
 - Wait flag $31 = wait for a button, the 4-line box scrolls (does not clear).
