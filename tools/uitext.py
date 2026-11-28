@@ -67,6 +67,24 @@ LABELS = {
         (217, 60, 246, 74, "Select"),
         (217, 76, 246, 90, "OK"),
     ]),
+    # ground combat legends: the game cuts these into pieces (measured with a ruler test disc):
+    # [選択][・][解除] = x 99-128 / 129-142 / 143-170 and [全] alone; "select/deselect" = 選択+・+解除,
+    # "select all / deselect all" = 全+選択+・+全+選択+解除.  "^" at the start = centred.
+    "sc98": (11, 3221, 576, [
+        (99, 112, 128, 124, "Select"),
+        (129, 112, 142, 124, "^/"),
+        (143, 112, 170, 124, "Clear"),
+        (156, 192, 171, 203, "^All"),
+        (171, 112, 231, 126, "^Up/Down"),
+    ]),
+    # ground combat soldier classes (menu\menu01.vrm)
+    "menu01": (0, 1641, 320, [
+        (66, 123, 149, 135, "Cosmo Gunner"),
+        (150, 123, 223, 135, "Rifleman"),
+        (66, 137, 149, 151, "Machine Gunner"),
+        (150, 137, 191, 151, "Engineer"),
+        (192, 137, 235, 151, "Medic"),
+    ]),
 }
 
 
@@ -77,8 +95,10 @@ def _image(vrm, vx):
 
 
 def render(text, width, height):
-    """-> rows of 0/1 (1 = letter), width x height"""
+    """-> rows of 0/1 (1 = letter), width x height ("^text" = centred)"""
     from PIL import Image, ImageDraw, ImageFont
+    centre = text.startswith("^")
+    text = text.lstrip("^")
     size = 12
     while True:
         f = ImageFont.truetype(TTF, size * 4)
@@ -95,11 +115,12 @@ def render(text, width, height):
     m = m.resize((w2, h2), Image.LANCZOS)
     out = [[0] * width for _ in range(height)]
     oy = (height - h2) // 2 + 1
+    ox = max(0, (width - w2) // 2) if centre else 0
     p = m.load()
     for y in range(h2):
         for x in range(w2):
-            if p[x, y] >= 110 and 0 <= y + oy < height and x < width:
-                out[y + oy][x] = 1
+            if p[x, y] >= 110 and 0 <= y + oy < height and x + ox < width:
+                out[y + oy][x + ox] = 1
     return out
 
 

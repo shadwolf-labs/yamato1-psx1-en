@@ -16,5 +16,11 @@ for i = 1, presses do
     p[#p + 1] = { frame = f, press = "CIRCLE" }
     f = f + 120
 end
+-- YM_THEN = comma-separated presses after the Circle presses (one shot after each), e.g. "DOWN,DOWN,CROSS"
+for k in string.gmatch(os.getenv("YM_THEN") or "", "[^,]+") do
+    p[#p + 1] = { frame = f, press = k }
+    p[#p + 1] = { frame = f + 40, shot = string.format("t%03d", f) }
+    f = f + 60
+end
 p[#p + 1] = { frame = f, quit = true }
 return p
