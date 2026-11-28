@@ -95,3 +95,29 @@ captions (list from tools/capscan.py), movie-subtitle prototype (C22), chapter B
 **Needs the user** - nothing yet.
 
 **Next step** - survey all .vrm pictures for Japanese text, then redraw them in English (bridge menus first).
+
+## 2026-11-28 early morning (unattended, continued) - text inside pictures
+
+**Finished** (test disc test_rvH7, checked in Redux)
+- Bridge menus in English: weapon list / auto fire (SC00c), steering (sc00d), warp (SC00e) - tools/uitext.py.
+  Seen on screen in the auto-fire and warp tutorials.
+- Ground combat legends (Select / Clear / All, Up/Down) and soldier classes (menu01) in English; the legend
+  pieces were measured with a ruler test disc. Not yet seen on screen in English.
+- More scene captions: Next day / Earth Command Medical Center, Central Underground Garden, Days later: Earth
+  Command HQ, Pluto, Pluto Front Base + Gamilas Galactic Invasion Force (split over two images), Planet Balan,
+  Balan North Pole, Gamilas Galactic Invasion Supply Base, 12 days after leaving Iscandar / Rainbow Star Cluster,
+  76 days later / Octopus Star Cluster, ring-menu hint. Seen on screen: b06, g49, d44.
+- Survey tools: tools/vrmsurvey.py (all pictures), tools/capfind.py (caption boxes), tools/fitcheck.py.
+
+**Decisions** - SC98 legend word order is forced by the game's pieces: "All Select / All Select Clear".
+
+**Still Japanese / open**
+- scn_g49 captions "同・32日後 / バラン星宙域" and "同・36日後 / ウルジア海峡 / マグネトロン・ウェーブ要塞跡": the
+  caption sheet is assembled in video memory from several files (sc61a/b/d, x 610-640 at y 256+); work out which
+  file supplies which part (VRAM dump captures/g49d/d017.vram, state st017).
+- SC98: vertical "を押しながら" and "選択ワク" (need the party-selection screen to see them).
+- Crew profile cards pmap\H00-H14 (not yet seen on screen); scn_a06 caption; a04a.
+- Full 12-weapon list in a real battle (tutorial shows only 7; only 7 names in the texture).
+- Movie subtitles (M8/M9) and XA voice messages (M10) not started.
+
+**Next step** - finish the g49 captions, then the movie subtitle prototype (C22).
