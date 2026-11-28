@@ -1,0 +1,111 @@
+# Uchuu Senkan Yamato: Haruka naru Hoshi Iscandar (PS1, Japan, SLPS-01900) - English translation notes
+
+Translation only (not a port), done the same way as the PC Engine Yamato (../Uchuu Senkan Yamato).
+Original disc: `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin/.cue` - one MODE2 track, read-only, never modified.
+md5 of .bin: 946e26166319fe14db27ac784ebba119. Game is © Bandai 1999 (title screen).
+
+## Test tools (checked 2026-11-27)
+- PCSX-Redux, headless: `python -I tools/redux.py PLAN.lua captures/NAME [--state X.sstate] [--disc X.cue] [--bios us]`.
+  Plans (tools/redux/plans/*.lua, format in tools/redux/drive.lua): press buttons, `shot` (PNG), `dump` (RAM + VRAM),
+  `peek` (print memory), `state` (save state, gzip, loads in the Redux GUI), `bp` (breakpoint log; set
+  `YM_REDUX_ARGS="-interpreter -debugger"`). About 4x real time.
+  - Redux + Japanese BIOS SCPH1000 hangs on the Sony logo. Use `--bios us` (SCPH1001) in Redux; the font is the
+    same in every BIOS. DuckStation uses SCPH1000 and boots fine.
+  - Checked: boot to title (180 s), NEW GAME into the first scene, save state at 30 s reloaded with identical
+    memory at $8016919C, breakpoints fire (exec and read).
+  - States: captures/newgame/title.sstate (title screen), n08 (prologue captions), n20, n40 (first bridge scene).
+- DuckStation (GUI, window opens): `powershell -File tools\ds_run.ps1 -Out captures\X -Steps "wait:50","shot:t50"`
+  (copied from Space Griffon; keys in tools\ds_keys.ps1). Checked: boots with SCPH1000, opening movie plays.
+- Shared installs in ../Space Griffon/tools/ext (pcsx-redux, duckstation + BIOS, ffmpeg, ghidra_12.1.4 with
+  ghidra_psx_ldr, JDK). Paths in tools/paths.py.
+- Whisper: ../SubtitleEdit-Windows-x64/SpeechToText/Purfview-Faster-Whisper-XXL/faster-whisper-xxl.exe, model
+  large-v2, `--language Japanese --vad_filter False --compute_type float32` (float16 crashes on this GPU).
+- Python: tools run with `python -X utf8 -I` (Japanese output). Pillow is only visible without -I (tools/sheet.py).
+
+## Disc
+- SYSTEM.CNF boots SLPS_019.00 (PS-X EXE, loads at $8010E800, entry $8017C70C).
+- The program opens every file BY NAME (`\DATA00.DAT` .. `\DATA13.DAT`, `\A\A3.STR` ..., table at program
+  offset $7CD72), so a rebuilt disc may move files.
+- Files inside the DATxx archives are addressed as (archive number u32, sector u16, sector count u16) followed by
+  the developer's file name (`j:\sound\se_a01.vb`). These entries sit in tables in DATA00/02/03/05/12, the program
+  and inside scene scripts. tools/msgscan.py and the snippets in docs/progress.md list them.
+- 45 STR movies (not 60): A3 A8 B2 B3 B6 B7_1 B12 B14 B16 C2 C8_1 C8_2 C21 C22 C24D E8 E12 E19 F5F F9 F10 F13 F17
+  F18C F22 G3 G5 G10 G11_1-4 G15 G16 G16B G18 G19 G20 G23_1-3, OPEN00, END00, WARP, LOGO. 320x224, 15 fps, MDEC +
+  XA 37.8 kHz mono. LOGO.STR is plain 2048-byte sectors (no sound). ZZZZ3MIN.BIN = 27 MB padding at the end.
+- work/disc = every file extracted (STR/XA as raw 2352-byte sectors, ffmpeg's psxstr reads them).
+
+## Text records (corrected 2026-11-27; the old notes had the fields shifted by 2)
+Each character is a 16-byte record, little-endian:
+
+    +0 u16 flags   $01 character, $11 character starting a new line, $31 character starting a new PAGE
+                   (box clears / waits for a button), $FFFF = end of message (record is 4 bytes: FFFF 0000)
+    +2 u16 Shift-JIS code
+    +4 s16 x, +6 s16 y   pixel position inside the box (16 px steps; 24 px line spacing in the prologue crawl)
+    +8 u8 u, +9 u8 v     filled in AT RUN TIME with the glyph's cell in the font cache (0 on disc)
+    +10 u16 $3A67        always (CLUT/texture page; $3A66 in 20 records)
+    +12 u16 w, +14 u16 h always 15, 15
+
+- tools/msgscan.py: 4,949 messages / 172,766 character records; 4,167 different messages with 158,514 characters.
+  DATA05 4,193 messages (story, bridge, battle talk), DATA00 690 (menus/system/battle), DATA03 27, DATA02 26,
+  DATA12 13. Longest message 569 records (Starsha's message, 31 lines).
+- Lines are up to 18 characters (x 0..272). A box with a portrait shows 4 lines of ~14 characters.
+- "Many lines have a katakana twin": NOT confirmed. Only 26 different messages are katakana-only (the Analyzer's
+  robot voice, e.g. ジツニ、キレイデス。). The old line-based count double-counted.
+- Location/date captions in scenes (西暦2119年8月21日, 冥王星宙域S−16, 地球連合第32日本艦隊) are PICTURES, not text.
+  The title menu (NEW GAME/LOAD GAME/OPTION) and Yes/No are already English pictures.
+
+## How a message is drawn
+- $80123xxx reads the message (breakpoint on a read of the record); $80124514 walks the records;
+  $80124BF0(sjis, &record+8) draws one character:
+  - Font cache: 144 cells (16 x 9 grid) of 16x15 pixels, 4-bit, in VRAM at x=960.. (halfword units), y=row*15.
+    Table at $801F8D28: per cell {u16 sjis, u16 use count}. A code already in the cache is reused (count+1).
+  - New code: $80168A8C -> BIOS Krom2RawAdd ($8016919C, B(51h)) gives the 16x15 1-bit glyph, $80124960 makes it
+    4-bit, LoadImage to the cell. u/v of the cell are written into the record (+8/+9).
+- So the font is keyed by a 16-bit code. Plan: codes below $8140 are never valid Shift-JIS; an English code
+  = two ASCII letters (e.g. $4865 "He"), and a small hook in front of Krom2RawAdd builds that 16x15 cell from
+  an 8-pixel-wide font. Same idea as the PC Engine narrow font (2 letters per 16-px cell): about 36 letters per
+  full line, ~28 with a portrait. Spaces at pair boundaries cost nothing (records carry their own x).
+  Cache size (144) vs. two boxes on screen: watch it when testing.
+
+## Where the text is in memory
+- Scene scripts (`scn_a01.dat` ...): 254 of them start at sector boundaries in DATA05 (first word = size, then
+  bytecode $0B09 ...). They are listed by name in a master table (DATA03 $15BCC) and referenced from other scripts.
+- The script is loaded whole into a heap block and messages are read in place: scn_a01 (DATA05 $9000, $D048
+  bytes) sits at $8003283C during the prologue; message 1 at $8003C8F8 = script + $A0BC.
+- Messages are found through a table of offsets (relative to the script start) placed before them
+  (e.g. 22 entries at DATA05 $13074). 2,696 of DATA05's messages were matched to such a table; the other 1,497
+  are in scripts whose header my scanner does not recognise yet (to map in milestone 2).
+- Heap ($80147A9C allocates; globals $80194860 limit, $80194868 top, $8019486C first block; block header 12 bytes:
+  next, previous, size in words with bit 31 = in use). It grows upwards from $80010000; the limit is $8010E740.
+  In the first scenes the top is at $8004C000-$8006C000, i.e. ~650 KB never used. Battles not measured yet.
+
+## Room for English (estimate)
+- Text is 2.5 MB of the 8.6 MB of scripts (29%). Each script's last sector has ~1 KB spare on average.
+- With 2 letters per record, English needs about as many records as the Japanese (typical 2-3 English letters
+  per Japanese character), perhaps +10-40% in places.
+- Memory: fine in the scenes measured (650 KB free). Disc: longer scripts can be appended at the end of their
+  script (repointing the message table) and DATA05 rebuilt with all (archive, sector, count) references updated;
+  the disc can be rebuilt because files are found by name. To confirm in milestones 2-3.
+
+## Voices (survey in work/audio/SUMMARY.md, Japanese transcripts work/audio/*/NAME.ja.srt)
+- 17 movies have speech, 5.6 min in all: A8 C8_1 C22 E8 E19 F5F F13 G10 G11_2 G11_3 G11_4 G15 G16B G18 G19 G20
+  G23_1 (G15, G19, G11_3, G11_4, G23_1 are the long ones, 36-50 s of speech each). B14 has only a shout ("Wow!").
+- Songs (no lyric subtitles): OPEN00 (opening theme), END00 (ending "Makka na Scarf").
+- No Japanese captions burned into the movies (sampled one frame per 5 s).
+- XA/ALL.STR: 8 channels, one 5-15 s voice clip each = character voice messages (Analyzer, Mamoru, Yuki, Okita,
+  Starsha ...). XA/STAR.STR: 1 channel, 67 s, Starsha's message to Earth (1 audio sector in 16; the rest is data,
+  probably the game's own text/animation stream). 1.9 min of in-game voice in all. Where they play: to find.
+- Whisper mishears names (五代=古代, サラダ=真田, 起きた=沖田, 進む=進); transcripts need checking by ear.
+
+## Subtitling movies: options
+1. Draw subtitles during playback (recommended): hook the game's movie player and draw our text, timed by the
+   movie's own frame counter (no drift). Sharp text, video untouched. Needs the player code found (next step)
+   and CPU/VRAM room checked during playback.
+2. Re-encode the movie frames with the text burned in (e.g. jPSXdec's frame replace). No code, but every changed
+   frame must fit the same disc space, so text and picture get blurrier; 17 movies to re-encode.
+3. Mix: 1 for all, 2 only for a movie where 1 proves impossible.
+
+## Open questions
+- Script header variants (the 1,497 unmatched DATA05 messages), DATA00 menu text layout and where it is loaded.
+- Peak heap use in battles / the movie player; how STAR.STR and ALL.STR are played and whether the game shows text.
+- The movie player code and its spare CPU time.
