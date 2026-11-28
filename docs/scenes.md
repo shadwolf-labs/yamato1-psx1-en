@@ -6,13 +6,13 @@ makes NEW GAME start that scene. Or set the number with a cheat code: `8010E7FC 
 | # | File | Messages | Translated |
 |---|---|---|---|
 | 1 | scn_a01 | 17 | 17 |
-| 2 | scn_a02 | 0 | 0 |
-| 3 | scn_a03 | 16 | 0 |
-| 4 | scn_a04 | 9 | 0 |
-| 5 | scn_a05 | 6 | 0 |
-| 6 | scn_a06 | 10 | 0 |
-| 7 | scn_a07 | 27 | 0 |
-| 8 | scn_a09 | 20 | 0 |
+| 2 | scn_a02 | 22 | 22 |
+| 3 | scn_a03 | 16 | 16 |
+| 4 | scn_a04 | 9 | 9 |
+| 5 | scn_a05 | 6 | 6 |
+| 6 | scn_a06 | 10 | 10 |
+| 7 | scn_a07 | 27 | 27 |
+| 8 | scn_a09 | 20 | 20 |
 | 9 | scn_b01 | 9 | 0 |
 | 10 | scn_b01b | 0 | 0 |
 | 11 | scn_b01c | 0 | 0 |

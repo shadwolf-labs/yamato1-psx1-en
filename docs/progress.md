@@ -26,3 +26,29 @@
 **Needs the user** - nothing (the 7 decisions were answered the same day; see docs/PLAN.md).
 
 **Next step** - Milestone 1: disc rebuild tool, checked to play identically to the original.
+
+## 2026-11-27 (later) - Milestones 1-5 and chapter A
+
+**Finished**
+- M1 disc builder (moved files go into the padding file; EDC/ECC rebuilt); identical rebuild = original md5.
+- M2 English font (2 letters per cell, hook at the BIOS font call, 16 KB reserved below the program).
+- M3 catalogue of all 4,949 messages, build pipeline (messages moved + repointed, archives repacked, every
+  reference fixed), spreadsheet export, lint tool.
+- M4 scene jumps on test discs (--start / cheat 8010E7FC 00NN), docs/scenes.md.
+- M5 title subtitle "The Faraway Planet / ISCANDAR", credit line, prologue + Mars picture captions.
+- Chapter A translated (scn_a01-a07, a09: 127 messages); checked in Redux up to the Mars scene.
+- Review disc for group 1 (a01 + a03): test_review1.
+
+**Learned**
+- Wait flag $31 = wait for a button, the 4-line box scrolls (does not clear).
+- R3000 load delay slot bit us once; the assembler now refuses such code.
+- Some scene files are referenced under two names (scn_a02 = viewface.dat); catalogue prefers scn_ names.
+- Scene captions sit below row 224 of the scene backgrounds (pro/sc*.vrm), one quad per caption.
+
+**Didn't work**
+- First jump hook (load delay), first caption attempt (sprites only as wide as the Japanese; line 5 inverted).
+
+**Needs the user** - review group 1 (REVIEW_LOG.md). Check the credit line isn't cut off at the bottom on a TV.
+
+**Next step** - Check chapter A scenes a04-a09 in the emulator (jump discs), then the remaining picture
+captions (list from tools/capscan.py), movie-subtitle prototype (C22), chapter B translation.

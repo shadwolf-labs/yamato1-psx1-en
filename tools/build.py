@@ -44,7 +44,32 @@ def load_en(only=None):
     return out
 
 
-def wrap(text, width):
+def split_pages(lines, maxlines):
+    """Split lines into chunks of at most maxlines (the game waits for a button between chunks).
+    Uses as few chunks as possible; among those, prefers breaks after a line ending a sentence and even sizes."""
+    n = len(lines)
+    if n <= maxlines:
+        return [lines]
+    k = -(-n // maxlines)
+    best = None
+
+    def search(start, left, cuts):
+        nonlocal best
+        if left == 1:
+            if n - start <= maxlines:
+                sizes = [b - a for a, b in zip([0] + cuts, cuts + [n])]
+                score = sum(0 if lines[c - 1].rstrip()[-1:] in ".!?\"" else 10 for c in cuts) + max(sizes) - min(sizes)
+                if best is None or score < best[0]:
+                    best = (score, list(cuts))
+            return
+        for c in range(start + 1, min(start + maxlines, n - 1) + 1):
+            search(c, left - 1, cuts + [c])
+    search(0, k, [])
+    cuts = best[1]
+    return [lines[a:b] for a, b in zip([0] + cuts, cuts + [n])]
+
+
+def wrap(text, width, maxlines=MAXLINES, center=False):
     """English -> text with '\n' and '\f' for entext; returns (text, warnings)."""
     warn = []
     pages = []
@@ -63,8 +88,13 @@ def wrap(text, width):
                     lines.append(cur)
                     cur = w
             lines.append(cur)
-        for i in range(0, len(lines), MAXLINES):
-            pages.append("\n".join(lines[i:i + MAXLINES]))
+        if center:
+            lines = [" " * ((width - len(ln)) // 2) + ln for ln in lines]
+        chunks = split_pages(lines, maxlines)
+        if len(chunks) > 1:
+            warn.append("NOTE split into %d waits: %s" % (len(chunks), " / ".join(lines)))
+        for chunk in chunks:
+            pages.append("\n".join(chunk))
     return "\f".join(pages), warn
 
 
@@ -76,7 +106,10 @@ def script_end(s):
 
 
 def records(m, en):
-    txt, warn = wrap(en, 36 if m["width"] > 14 else 28)
+    lines = m["text"].replace("|", "/").split("/")
+    center = sum(1 for ln in lines if ln.startswith("　")) > len(lines) // 2   # Japanese centred with spaces
+    maxlines = MAXLINES if m["dy"] == 16 else 999     # scrolling texts (other line spacing): no waits added
+    txt, warn = wrap(en, 36 if m["width"] > 14 else 28, maxlines, center)
     return entext.records(txt, step=m["dy"]), warn
 
 

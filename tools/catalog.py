@@ -40,8 +40,12 @@ def build():
         for r in R:
             if r["arc"] == arc:
                 key = r["sector"]
-                if key not in pcs or r["count"] > pcs[key][0]:
-                    pcs[key] = (r["count"], r["name"].split("\\")[-1].lower())
+                fname = r["name"].split("\\")[-1].lower()
+                cnt, old = pcs.get(key, (0, None))
+                # one file can be referenced under several names: prefer a scene name (scn_*)
+                if old is None or (fname.startswith("scn_") and not old.startswith("scn_")):
+                    old = fname
+                pcs[key] = (max(cnt, r["count"]), old)
         starts = sorted(pcs)
         for off, recs, end in messages(d):
             i = bisect.bisect_right(starts, off // 2048) - 1

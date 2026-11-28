@@ -30,6 +30,31 @@ SHEETS = {
     ]),
 }
 
+# Scene captions stored below row 224 of a scene background (black box = index 16, letters 0 or 15,
+# drawn as one quad the size of the box). (archive, sector, image VRAM x, English; "\n" = two lines)
+STRIPS = [
+    (11, 272, 512, "Mars"),                               # pro/sc02.vrm 火星
+    (11, 311, 512, "Mars\nObservation Base"),             # pro/sc03.vrm 同・観測基地
+    (11, 370, 512, "Near the Martian\nPolar Cap"),        # pro/sc04.vrm 火星極冠付近
+]
+
+
+def strip_box(vrm, vx):
+    """(row0, row1, col0, col1, bg, fg) of the caption box below row 224"""
+    off, W, H = _image(vrm, vx)
+    pts = [(r, c) for r in range(224, H) for c in range(W) if vrm[off + r * W + c] == 16]
+    r0, r1 = min(r for r, _ in pts), max(r for r, _ in pts)
+    c0, c1 = min(c for _, c in pts), max(c for _, c in pts)
+    zero = any(vrm[off + r * W + c] == 0 for r in range(r0, r1 + 1) for c in range(c0, c1 + 1))
+    return r0, r1, c0, c1, 16, 0 if zero else 15
+
+
+def _sheets_with_strips():
+    out = dict(SHEETS)
+    for arc, sec, vx, text in STRIPS:
+        out["strip_%d_%d" % (arc, sec)] = (arc, sec, vx, [("auto", text)])
+    return out
+
 
 def _image(vrm, vx):
     img = [c for c in chunks(vrm) if c[0] == "img" and c[1] == vx][0]
@@ -44,12 +69,13 @@ def render_line(text, width, height):
     while True:
         m = Image.new("L", (width * 3, height * 3), 0)
         d = ImageDraw.Draw(m)
-        bb = d.textbbox((0, 0), text, font=ImageFont.truetype(TTF, size * 3))
+        bb = d.multiline_textbbox((0, 0), text, font=ImageFont.truetype(TTF, size * 3), align="center", spacing=0)
         if bb[2] - bb[0] <= (width - 6) * 3 and bb[3] - bb[1] <= (height - 5) * 3:
             break
         size -= 1
     f3 = ImageFont.truetype(TTF, size * 3)
-    d.text((6 - bb[0], (height * 3 - (bb[3] - bb[1])) // 2 - bb[1]), text, font=f3, fill=255)
+    d.multiline_text(((width * 3 - (bb[2] - bb[0])) // 2 - bb[0] if "\n" in text else 6 - bb[0],
+                      (height * 3 - (bb[3] - bb[1])) // 2 - bb[1]), text, font=f3, fill=255, align="center", spacing=0)
     m = m.resize((width, height), Image.LANCZOS)
     p = m.load()
     ink = [[p[x, y] for x in range(width)] for y in range(height)]
@@ -63,14 +89,24 @@ def rendered():
     return json.load(open(BIN)) if os.path.exists(BIN) else None
 
 
+def _lines(vrm, vx, lines):
+    out = []
+    for ln in lines:
+        if ln[0] == "auto":
+            out.append(strip_box(vrm, vx) + (ln[1],))
+        else:
+            out.append(ln)
+    return out
+
+
 def patch_sheet(name):
-    arc, sec, vx, lines = SHEETS[name]
+    arc, sec, vx, lines = _sheets_with_strips()[name]
     cache = rendered() or {}
 
     def fn(vrm):
         b = bytearray(vrm)
         off, W, H = _image(vrm, vx)
-        for k, (r0, r1, c0, c1, bg, fg, text) in enumerate(lines):
+        for k, (r0, r1, c0, c1, bg, fg, text) in enumerate(_lines(vrm, vx, lines)):
             key = "%s/%d" % (name, k)
             px = cache.get(key) or render_line(text, c1 - c0 + 1, r1 - r0 + 1)
             for i, r in enumerate(range(r0, r1 + 1)):
@@ -82,16 +118,17 @@ def patch_sheet(name):
 
 
 def patches():
-    return [patch_sheet(n) for n in SHEETS]
+    return [patch_sheet(n) for n in _sheets_with_strips()]
 
 
 if __name__ == "__main__":
     from PIL import Image
     cache = {}
     os.makedirs(os.path.join(HERE, "..", "captures", "captions"), exist_ok=True)
-    for name, (arc, sec, vx, lines) in SHEETS.items():
+    for name, (arc, sec, vx, lines) in _sheets_with_strips().items():
         d = open(os.path.join(HERE, "..", "work", "disc", "DATA%02d.DAT" % arc), "rb").read()
-        for k, (r0, r1, c0, c1, bg, fg, text) in enumerate(lines):
+        vrm = d[sec * 2048:(sec + 64) * 2048]
+        for k, (r0, r1, c0, c1, bg, fg, text) in enumerate(_lines(vrm, vx, lines)):
             px = render_line(text, c1 - c0 + 1, r1 - r0 + 1)
             cache["%s/%d" % (name, k)] = px
             im = Image.new("RGB", (len(px[0]), len(px)))
