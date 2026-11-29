@@ -39,6 +39,11 @@ def main():
         for (s, e), text in zip(times, lines):
             if not text:
                 continue
+            if isinstance(text, list):          # explicitly timed parts: [[start seconds, text], ...] (countdowns)
+                for k, (t, part) in enumerate(text):
+                    end = text[k + 1][0] - 0.05 if k + 1 < len(text) else max(e, t + 1.3)
+                    subs.append([t, end, part])
+                continue
             parts = text.split("|")
             total = sum(len(p) for p in parts)
             t = s

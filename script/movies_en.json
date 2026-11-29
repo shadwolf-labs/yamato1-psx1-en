@@ -13,7 +13,32 @@
   "Target scope, open!",
   "Safety lock released!",
   "Ten seconds to firing. Flash protection!",
-  "5, 4, 3, 2, 1... fire!"
+  [
+   [
+    25.5,
+    "5..."
+   ],
+   [
+    26.84,
+    "4..."
+   ],
+   [
+    27.82,
+    "3..."
+   ],
+   [
+    28.86,
+    "2..."
+   ],
+   [
+    29.8,
+    "1..."
+   ],
+   [
+    31.28,
+    "Fire!"
+   ]
+  ]
  ],
  "C22": [
   "You think you're hidden, but our Pluto Base's Reflex Gun has no blind spots!",
