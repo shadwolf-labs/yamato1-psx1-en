@@ -94,5 +94,5 @@ fan project, not affiliated with the rights holders. Please own the original gam
   Raineck, Aluminart, Vela; tutorials quote the menu names exactly as they appear).
 - **1.0.2** (2026-11-29): the ground-combat party list (crew names and soldier types) is in English; the
   rifleman soldier type is now "Sniper", as in the game's own English label; "Cosmo Gunner" no longer cut off.
-- **1.0.1** (2026-11-28): the wave motion gun countdown in the C8_1 movie shows each number as it is spoken.
+- **1.0.1** (2026-11-28): the Wave-Motion Gun countdown in the C8_1 movie shows each number as it is spoken.
 - **1.0** (2026-11-28): first release.

@@ -245,4 +245,7 @@ outside patcher, README for the release.
 - Not seen (greyed out in the first battle): Move Crew, production, treatment, fighter orders/formations;
   translated and sized from the measured limits.
 - Didn't work: growing the battle files (black screen); a first star-map layout put "Planets" under the picture.
-- Next: Rev 1 check, release builds + Delta Patcher checks, then publish 1.1 when the user says so.
+- Rev 1 checked on screen too (test_r1bt2: crew ring, Pick Weapon list). Release patches 1.1 made for both
+  versions; both pass Delta Patcher (patched md5 rev0 81b5d972..., Rev 1 64fd82f8..., identical to the builds).
+  work/release/README.txt updated. Old test discs removed (gc5, rvH17, r1a).
+- Next: publish 1.1 on GitHub when the user says so (README already says 1.1).
