@@ -78,3 +78,10 @@ Balan (バラン), Elder 1-4 (エルダー), Tentacle (テンタクル), Octopus
 Proxima (プロキシマ), Alpha Centauri (ケンタウロス座アルファ), Orion Omega (オリオン座Ω), Betelgeuse,
 Sanzar (サンザー), Iscandar, Rainbow Star Cluster (七色星団; "Rainbow Cluster" on the star map),
 factory fortress (工場要塞), asteroid belt (アステロイド).
+
+## Forms of address (kept as the speaker says them)
+How one character addresses another follows the Japanese and is not made uniform across speakers:
+-さん → "Mr." (Mr. Sanada, Mr. Tokugawa); -君 → the plain name (Kodai, Yuki, Sanada); 先生 for Sado →
+"Dr. Sado"; 艦長 → "Captain"; 兄さん → "brother"; デスラー総統 → "Leader Dessler". Where Japanese uses a
+name in place of "you", the English may say "you". The Japanese script has no nicknames for the crew; any
+added later in a fix should be kept only if the Japanese has them.
