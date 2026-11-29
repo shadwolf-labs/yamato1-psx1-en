@@ -99,6 +99,11 @@ JUMPHOOK:                   # replaces 'jal malloc' at $8011B480 in the scene lo
     lhu s5, 0(t0)           # sector of the wanted scene file
     lhu t4, 2(t0)
     nop                     # load delay slot
+    srl t5, t4, 12          # count | archive << 12: a file in another archive (test jumps to battles etc.)
+    beq t5, zero, J_SIZE
+    andi t4, t4, 0xfff
+    move s4, t5
+J_SIZE:
     sll s3, t4, 11          # its size in bytes (sectors * 2048)
     move a0, s3
 J_GO:

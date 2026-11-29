@@ -243,3 +243,24 @@ Each character is a 16-byte record, little-endian:
   all other lines take the English of the same Japanese text (tools/build.py load_en_rev1).
 - Pictures: all identical to rev0 except A01A.vrm (prologue caption, 2119 -> 2199); tools address pictures by
   original-release position, translated with refs.locate().
+
+## Open items researched (2026-11-29)
+- Answering-machine clips (ALL.STR): title.dat (DATA00 sector 0) +0x144 `09 01 03 00 00000800 -> 0x1F0` = call
+  Starsha's block if flag group 3 bit 0x80000 is clear, +0x150 the same with 01 = call the random ALL.STR block
+  (0x204) if set. Script command 09 MODE GROUP POLARITY MASK TARGET tests the global flags at $80194AE0 + 4*group
+  (MODE 0 jump, 1 call; POLARITY 0 = bit clear); command 07 OP GROUP 00 VALUE: OP 3 OR / 4 AND / 5 XOR on the same
+  table (OP 0-2 per object at $801E1568, 6-8 at $801E1548). The only script setting group 3 bit 0x80000 is
+  lm08scn.dat (DATA03 sector 70, +0x298C), the chapter G controller, in its last block after the final scenes =
+  game cleared. So after the ending the title plays a random crew message instead of Starsha's. Verified: with the
+  bit forced on, the title played ALL channel 2 (Mamoru) with its English subtitles.
+- Weapon list: pro\SC00c.vrm (7 names as pictures) is loaded only by scn_b01d (bridge tutorial). Real battles:
+  main.dat -> sail.dat -> m01.dat -> fire_at.dat / fire_mn.dat, whose weapon list is ordinary text records
+  (12 weapons + 全砲門 "All guns"), all in the catalogue and translated. Not seen on screen in a real battle yet.
+- Ground-combat party screen (hbc_sel.dat, DATA03 sector 0): the crew/class list is 17 record lists drawn with
+  fontont0.fnt (records with flags 0: code = font0 byte offset / 4, glyph = code / 28, loaded at $80010018;
+  routine $80124514, glyph upload $801247FC). Table of 17 file offsets at +0x3DB4 (Rev 1 +0x3E78). Not in the text
+  catalogue. tools/hbcnames.py rewrites them as English pair records (flags 1, the font hook draws them) in the
+  same space. Verified on screen (scrolling list, all 17 entries).
+- Test discs: YM_EXTRAJUMP="arc:sector:count,..." adds jump targets in other archives after the 513 scenes
+  (514 = hbc_sel with "3:0:9"). Entering the party screen this way shows it but party members cannot be chosen,
+  so the SC98 hints (を押しながら, 選択ワク) on the following map screen still need a real playthrough.

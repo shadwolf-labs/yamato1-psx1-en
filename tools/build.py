@@ -159,8 +159,9 @@ def graphics():
     import uitext
     import cards
     import titlelogo
+    import hbcnames
     from refs import locate
-    pics = [(0, 1782, titlelogo.patch)] + captions.patches() + uitext.patches() + cards.patches()   # logo; captions; menus; crew cards
+    pics = [(0, 1782, titlelogo.patch)] + captions.patches() + uitext.patches() + cards.patches() + hbcnames.patches()   # logo; captions; menus; crew cards
     return [locate(a, s)[:2] + (fn,) for a, s, fn in pics]     # tables use original-release positions
 
 
@@ -259,6 +260,10 @@ def build(name, only=None, log=print, start=None, release=False):
     if not release:
         scenes = scene_list()
         table = [newpos.get(s, (s, c)) for _, s, c in scenes]
+        # extra jump targets in other archives (YM_EXTRAJUMP="arc:sector:count,..."), numbered after the scenes
+        for e in filter(None, os.environ.get("YM_EXTRAJUMP", "").split(",")):
+            a, s_, c_ = (int(v) for v in e.split(":"))
+            table.append((s_, c_ | a << 12))
         s01 = [s for n, s, c in scenes if n == "scn_a01"][0]   # the prologue scene (NEW GAME loads it)
         a01 = newpos.get(s01, (s01, 0))[0]
         idx = [n for n, _, _ in scenes].index(start) + 1 if start else 0
