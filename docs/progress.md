@@ -192,3 +192,15 @@ outside patcher, README for the release.
   start a movie only after the game's CD-ready check and buffer setup. A read-only .bin makes Delta Patcher
   write "<name>PATCHED.bin" (the test script now clears read-only).
 - Next: nothing pending; known limitations are in README.md.
+
+## 2026-11-29: research on the three open items
+- Answering-machine clips: they play on the title instead of Starsha's message once the game has been finished
+  (flag set by the chapter G controller after the last scenes). Seen working with subtitles (Mamoru's clip).
+- Weapon list: the 7-name picture is only the tutorial's; real battles list all 12 weapons + "All guns" as
+  ordinary text, already translated. Not yet seen on screen in a real battle.
+- New find: the ground-combat party screen's crew/class list was still Japanese (a second font, not in the
+  text catalogue). Now English (tools/hbcnames.py), checked on screen in test_hbc2. "Cosmo Gunner" label no longer
+  clipped. Not released yet: needs 1.0.2 (both versions) when the user agrees.
+- SC98 hints (を押しながら, 選択ワク): on the screen after the party screen; can't be reached by a jump (party can't
+  be picked out of context). Needs a real playthrough to a ground battle, or a save from the user.
+- Next: user decides on 1.0.2; SC98 hints wording once seen.
