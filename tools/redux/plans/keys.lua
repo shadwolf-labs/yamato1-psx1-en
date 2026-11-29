@@ -1,0 +1,38 @@
+-- Press a sequence of buttons (from a save state with --state, or after a test-disc jump like scene.lua).
+-- YM_KEYS = comma-separated steps: a button name (pressed, screenshot 40 frames later, next step 60 frames on),
+--   "w N" (wait N frames), "state NAME" (save state), "shot NAME". Screenshots are named k001, k002 ...
+-- Without --state: YM_SCENE / YM_T0 / YM_JUMPADDR as scene.lua, then YM_KEYS start at (T0 + 4) seconds.
+local p = {}
+local f
+if os.getenv("YM_LOAD") then
+    f = 30
+else
+    local n = tonumber(os.getenv("YM_SCENE") or "1")
+    local T0 = tonumber(os.getenv("YM_T0") or "129")
+    p[#p + 1] = { frame = (T0 - 1) * 60, poke = tonumber(os.getenv("YM_JUMPADDR") or "0x8010E7FC"), value = n, size = 2 }
+    p[#p + 1] = { frame = T0 * 60, press = "UP" }
+    p[#p + 1] = { frame = (T0 + 1) * 60, press = "CIRCLE" }
+    f = (T0 + 4) * 60
+end
+local k = 0
+for step in string.gmatch(os.getenv("YM_KEYS") or "", "[^,]+") do
+    local w = step:match("^w (%d+)$")
+    local st = step:match("^state (.+)$")
+    local sh = step:match("^shot (.+)$")
+    if w then
+        f = f + tonumber(w)
+    elseif st then
+        p[#p + 1] = { frame = f, state = st }
+        f = f + 2
+    elseif sh then
+        p[#p + 1] = { frame = f, shot = sh }
+        f = f + 2
+    else
+        k = k + 1
+        p[#p + 1] = { frame = f, press = step }
+        p[#p + 1] = { frame = f + 40, shot = string.format("k%03d", k) }
+        f = f + 60
+    end
+end
+p[#p + 1] = { frame = f + 2, quit = true }
+return p

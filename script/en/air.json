@@ -1,6 +1,6 @@
 {
-  "2444": "* Captain's seat empty *|Without Okita there, you can't warp or fire the wave motion gun.",
-  "2708": "* The battle command seat is empty *|Without crew in the battle command seat, you can't order gunfire.",
+  "2444": "* Captain's seat empty *|Without Okita there, you can't warp or fire the Wave-Motion Gun.",
+  "2708": "* The combat command seat is empty *|Without crew in the combat command seat, you can't order gunfire.",
   "29cc": "* The helm seat is empty *|Without crew at the helm, you can't steer the Yamato or set an autopilot destination.",
   "2d40": "* The radar seat is empty *|Without crew in the radar seat, the main radar and cosmo radar show nothing.",
   "3104": "* Ship management seat empty *|Without Sanada there, you can't order repairs, and set repairs won't happen.",
@@ -8,7 +8,7 @@
   "361c": "* Gunnery assistant seat empty *|Without crew there, tags marking distant enemies aren't shown.",
   "39a0": "* The communications seat is empty *|Without crew in the communications seat, the Black Tigers and Cosmo Zero have a smaller range.",
   "3d34": "* Engine control seat empty *|Without Tokugawa there, you can't boost output, so you can't warp either.",
-  "41d8": "* The engine room is empty *\nWithout Tokugawa in the engine room, you can't use the wave motion gun.",
+  "41d8": "* The engine room is empty *\nWithout Tokugawa in the engine room, you can't use the Wave-Motion Gun.",
   "448c": "* The machine shop is empty *|Without Sanada in the machine shop, you can't order production, and set production won't be carried out.",
   "48b0": "Without Kato in the pilots' room, the Black Tigers can't launch.",
   "4ad4": "Without Sado in sick bay, intensive care isn't possible.|But treatment itself is possible if Yuki or the Analyzer is in sick bay.",

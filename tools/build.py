@@ -160,8 +160,9 @@ def graphics():
     import cards
     import titlelogo
     import hbcnames
+    import battleui
     from refs import locate
-    pics = [(0, 1782, titlelogo.patch)] + captions.patches() + uitext.patches() + cards.patches() + hbcnames.patches()   # logo; captions; menus; crew cards
+    pics = [(0, 1782, titlelogo.patch)] + captions.patches() + uitext.patches() + cards.patches() + hbcnames.patches() + battleui.patches()   # logo; captions; menus; crew cards; battle screens
     if os.environ.get("YM_BATTLE"):     # test discs only: NEW GAME runs this battle (lm00scn entry offset, hex)
         pics.append((3, 35, _battle_start))
     return [locate(a, s)[:2] + (fn,) for a, s, fn in pics]     # tables use original-release positions
