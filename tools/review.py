@@ -10,11 +10,12 @@ import os
 ENABLED = os.environ.get("YM_REVIEW") == "1"
 SITE, TARGET = 0x80110FB4, 0x80146574          # 'jal movie player' in the main loop (original release)
 
-# (name, file number in the program's file table, frames at 15 a second)
-MOVIES = [("A8", 15, 212), ("C8_1", 24, 513), ("C22", 27, 373), ("E8", 31, 674), ("E19", 33, 359),
-          ("F13", 37, 216), ("F5F", 34, 966), ("G10", 43, 512), ("G11_2", 45, 342), ("G11_3", 46, 1109),
-          ("G11_4", 47, 1350), ("G15", 48, 1560), ("G16B", 50, 126), ("G18", 52, 155), ("G19", 53, 1499),
-          ("G20", 54, 800), ("G23_1", 55, 1191)]
+# (name, file number in the program's file table, frames: the last frame number in the movie file; a larger
+# count makes the player wait past the end and the movie plays again)
+MOVIES = [("A8", 15, 210), ("C8_1", 24, 513), ("C22", 27, 372), ("E8", 31, 673), ("E19", 33, 357),
+          ("F13", 37, 215), ("F5F", 34, 966), ("G10", 43, 512), ("G11_2", 45, 342), ("G11_3", 46, 1108),
+          ("G11_4", 47, 1349), ("G15", 48, 1560), ("G16B", 50, 125), ("G18", 52, 155), ("G19", 53, 1499),
+          ("G20", 54, 799), ("G23_1", 55, 1190)]
 
 ASM = r"""
 REVIEWHOOK:
