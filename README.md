@@ -36,8 +36,8 @@ There is one patch for each Redump dump of the game; each translates that versio
 | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.0].xdelta` |
 | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.0].xdelta` |
 
-Apply the patch to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) (both patches
-were tested with Delta Patcher 3.1.6) or another xdelta patcher, and keep your `.cue` next to the patched `.bin`.
+Apply the patch to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another
+xdelta patcher, and keep your `.cue` next to the patched `.bin`.
 The patch refuses a file that is not the right dump.
 
 Checksums of the `.bin` before patching (Redump):
@@ -47,7 +47,8 @@ Checksums of the `.bin` before patching (Redump):
 | (Japan) | 701,912,064 | A9E15BBB | 946e26166319fe14db27ac784ebba119 | e6fff3ba0b6793239d7bacfd8566d9678afba30c |
 | (Japan) (Rev 1) | 701,606,304 | 1A89BBD5 | 6a90f1721c6176d42c6a3ac35f5d538d | 0a0ab98b2bebad452d69e93dcfbc80a4ad4933c8 |
 
-After patching: see the release's `README.txt` for the checksums of each patched `.bin`.
+After patching: see the release's `README.txt` for the checksums of each patched `.bin`. Both patches were
+tested with Delta Patcher 3.1.6.
 
 Rev 1 corrects a few lines of the Japanese script (and the year in the prologue caption) and drops some unused
 data; the English is the same in both versions, plus Rev 1's added lines (a ground-combat tip, one extra order

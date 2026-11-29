@@ -169,3 +169,12 @@ outside patcher, README for the release.
 - Weapon list: only 7 names exist as pictures; the other 5 weapons need a late-game battle to check.
 
 **Next step** - catch an ALL.STR clip (idle through two title loops with the breakpoint), SC98 hints, release.
+
+## 2026-11-28 evening - v1.0 for both versions
+
+- Rev 1 translated properly (not via the original): build with YM_VER=rev1; checked on screen (title, Starsha,
+  prologue captions, a06/g49 captions, weapon menu, f15/f20 changed lines, Korsak, G10 movie, crew cards).
+- A Rev 1 demo run once dropped back to the title after Ota's card; not reproducible (same disc ran fully twice,
+  and with each subtitle hook switched off). It happened with 4 emulators + a build running at once.
+- Release 1.0: tools/release.py per version; both patches tested in Delta Patcher 3.1.6 (patched discs identical
+  to the builds). Original-release build unchanged by the Rev 1 work (same MD5).

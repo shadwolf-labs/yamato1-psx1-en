@@ -256,9 +256,10 @@ def build(orig=None, jump=None):
     put(0x80157C08, [jal(sym["CREDHOOK"])], [jal(reloc.R(0x8016924C))])
     # movie subtitles (tools/moviesubs.py)
     import moviesubs
-    for addr, (orig_word, label) in (moviesubs.HOOKS.items() if moviesubs.ENABLED else []):
+    nohook = os.environ.get("YM_NOHOOK", "").split(",")     # test switch: movie, voice, title
+    for addr, (orig_word, label) in (moviesubs.HOOKS.items() if moviesubs.ENABLED and "movie" not in nohook else []):
         put(addr, [jal(sym[label])], [jal(reloc.R((orig_word & 0x3FFFFFF) << 2 | 0x80000000))])
-    if moviesubs.ENABLED:   # script command 0x45 (XA voice) -> VOICEHOOK, for the title-screen voice subtitles
+    if moviesubs.ENABLED and "voice" not in nohook:   # script command 0x45 (XA voice) -> VOICEHOOK, for the title-screen voice subtitles
         tab = [a for a in reloc.find_word(reloc.R(0x8014C0E4)) if a >= 0x80180000]   # command table entry 0x45
         assert len(tab) == 1, tab
         put(tab[0], [sym["VOICEHOOK"]], [reloc.R(0x8014C0E4)], raw=True)
