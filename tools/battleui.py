@@ -128,7 +128,7 @@ def newlist(d, s, e, en):
         if starpanel and p["x"] == 117 and p["y"] in nums:
             x = PANEL_RIGHT - w
         elif starpanel and p["x"] == 73 and p["t"] in LABELS:
-            x = PANEL_RIGHT - nums.get(p["y"], 8) - 2 - w
+            x = PANEL_RIGHT - nums.get(p["y"], 8) - 4 - w
             if x < PICTURE_RIGHT + 2:
                 raise ValueError("star-map label too long: %r" % txt)
         elif re.fullmatch(r"[0-9]+", txt) or p["x"] == 0:

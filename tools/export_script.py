@@ -52,6 +52,18 @@ def main():
         for c in row:
             c.alignment = Alignment(wrap_text=True, vertical="top")
     ws.freeze_panes = "A2"
+    # battle / bridge screens (font0 lists, tools/battleui.py): one row per distinct piece of text
+    import battleui
+    b = wb.create_sheet("Battle screens")
+    b.append(["Japanese", "English", "Where"])
+    for c in b[1]:
+        c.font = Font(bold=True)
+        c.fill = PatternFill("solid", fgColor="DDDDDD")
+    for jp, e in battleui.load().items():
+        b.append([jp, e, "battle / bridge screens"])
+    for col, w in zip("ABC", (30, 30, 24)):
+        b.column_dimensions[col].width = w
+    b.freeze_panes = "A2"
     s = wb.create_sheet("Summary")
     s.append(["Messages", len(cat)])
     s.append(["Translated", done])

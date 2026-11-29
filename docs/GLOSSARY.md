@@ -43,31 +43,31 @@ The seat tab holds 12 letters, so the panel uses short forms; dialogue uses the 
 | 機械工作室 | Machine Shop | machine shop |
 | パイロット室 | Pilots' Room | pilots' room |
 | 医務室 | Sick Bay | sick bay |
-| 艦長室 | Captain's Room | captain's room |
+| 艦長室 | Capt.'s Room | captain's room |
 | 個室 | Quarters | quarters |
-| 居住区 | Living Quarters | living quarters |
-| 艦載機射出口 | Fighter Launch Bay | fighter launch bay |
+| 居住区 | Living Quarters (repair list: Living Qtrs) | living quarters |
+| 艦載機射出口 | Fighter Launch Bay (repair list: Launch Bay) | fighter launch bay |
 
 ## Commands
 Move Crew (クルー移動), Manual Fire (手動砲撃), Auto Fire (自動砲撃), Steer Ship (ヤマト操縦),
 Destination (目的地設定), Warp Prep (ワープ準備), Warp (ワープ航法), Cancel Warp (ワープ解除),
 Full Stop (強制停止), Route Map (航路図確認), Repairs (修理指示), Boost Output (出力強制UP),
-Production (生産), Launch (出撃), Intensive Care (集中治療), Rally Crew (全クルー激励), Wait a Day (一日待機).
+Production (生産), Launch (出撃), Treatment (集中治療; dialogue: intensive care), Rally Crew (全クルー激励), Wait a Day (一日待機).
 
 ## Weapons and ship systems
 | Japanese | English |
 |---|---|
 | 第一/第二/第三主砲 | Main Gun 1/2/3 |
 | 第一/第二副砲 | Sub Gun 1/2 (dialogue: sub guns) |
-| 左舷/右舷対空機銃 | Port/Stbd AA Guns |
+| 左舷/右舷対空機銃 | Port/Stbd AA Guns (lists: Port/Stbd AA Gun) |
 | 煙突ミサイル | Smokestack Missiles (lists: Missiles) |
-| 底部魚雷 | keel torpedoes (lists: Port/Stbd Torpedo) |
+| 底部魚雷 | keel torpedoes; 左舷/右舷底部魚雷 Port/Stbd Torpedo (lists: Port/Stbd Torp.) |
 | 艦首宇宙魚雷 | Bow Torpedo |
 | 波動砲 | Wave-Motion Gun (menus: Wave-Motion) |
 | 全砲門 | All Guns |
 | 衝撃波砲 | Shock Gun |
 | 対空機銃 | AA Guns (dialogue may spell out anti-aircraft guns) |
-| 波動エンジン | Wave-Motion Engine |
+| 波動エンジン | Wave-Motion Engine (repair list: W-M Engine) |
 | ブラックタイガー | Black Tiger |
 | コスモゼロ | Cosmo Zero |
 | ガミラス | Gamilas |
