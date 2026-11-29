@@ -178,3 +178,17 @@ outside patcher, README for the release.
   and with each subtitle hook switched off). It happened with 4 emulators + a build running at once.
 - Release 1.0: tools/release.py per version; both patches tested in Delta Patcher 3.1.6 (patched discs identical
   to the builds). Original-release build unchanged by the Rev 1 work (same MD5).
+
+
+## 2026-11-28: release 1.0.1
+- Finished: the C8_1 countdown is now six timed subtitles ("5..." to "Fire!", timed from word timestamps);
+  movies_en.json accepts [[seconds, text], ...] for lines that must be split at exact times. No other countdowns
+  exist in the movies. Published 1.0.1 for both dumps; both patches applied in Delta Patcher 3.1.6 give the
+  tested discs.
+- Review discs: YM_REVIEW=1 tools/build.py NAME plays all 17 subtitled movies in a row in place of the opening
+  (tools/review.py; works in any emulator). The user reviewed every movie this way and approved them.
+  work/duckstation is a project copy of DuckStation with rewind (Backspace), fast-forward (Tab), pause (Space).
+- Learned: the movie player needs the exact frame count of the file (one more and it plays the movie again);
+  start a movie only after the game's CD-ready check and buffer setup. A read-only .bin makes Delta Patcher
+  write "<name>PATCHED.bin" (the test script now clears read-only).
+- Next: nothing pending; known limitations are in README.md.
