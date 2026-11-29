@@ -263,4 +263,5 @@ Each character is a 16-byte record, little-endian:
   same space. Verified on screen (scrolling list, all 17 entries).
 - Test discs: YM_EXTRAJUMP="arc:sector:count,..." adds jump targets in other archives after the 513 scenes
   (514 = hbc_sel with "3:0:9"). Entering the party screen this way shows it but party members cannot be chosen,
-  so the SC98 hints (を押しながら, 選択ワク) on the following map screen still need a real playthrough.
+  the party itself can't be picked. The SC98 hints are in the ground-combat tutorial scn_b15a (jump 33):
+  を押しながら = three vertical pieces laid side by side (overlapping ~4 px), 選択ワク before "Up/Down".

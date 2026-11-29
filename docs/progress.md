@@ -213,3 +213,11 @@ outside patcher, README for the release.
 - Learned: the Delta Patcher test script can miss Delta Patcher's result message; the patched file itself is the
   proof (hash it). A background check was once stopped by Claude Code for low memory.
 - Next: SC98 map-screen hints need a real playthrough to a ground battle (or a user save).
+
+## 2026-11-29: SC98 hints done (not released yet)
+- Both hints are in the ground-combat tutorial scene scn_b15a (jump 33): を押しながら in the mini-map lesson
+  ([Square] ... [D-pad], ~press 47-52) and 選択ワク before "Up/Down" in the face-icon lesson (~press 60-62).
+  English: "hold and push" (three pieces) and "Frame" ("[L1][L2] Frame Up/Down"). Checked on screen (test_gc5).
+- Learned: the game overlaps the three vertical pieces by a few pixels; uitext "<text" keeps the last 5 px empty,
+  ">text" right-aligns. The earlier "needs a playthrough" note was wrong: SC98 belongs to the tutorial scene.
+- Next: user decides on 1.0.3.

@@ -72,13 +72,19 @@ LABELS = {
     ]),
     # ground combat legends: the game cuts these into pieces (measured with a ruler test disc):
     # [選択][・][解除] = x 99-128 / 129-142 / 143-170 and [全] alone; "select/deselect" = 選択+・+解除,
-    # "select all / deselect all" = 全+選択+・+全+選択+解除.  "^" at the start = centred.
+    # "select all / deselect all" = 全+選択+・+全+選択+解除.  "^" at the start = centred, ">" = right-aligned.
     "sc98": (11, 3221, 576, [
         (99, 112, 128, 124, "Select"),
         (129, 112, 142, 124, "^/"),
         (143, 112, 170, 124, "Clear"),
         (156, 192, 171, 203, "^All"),
         (171, 112, 231, 126, "^Up/Down"),
+        # [Square] を押しながら [D-pad] (mini-map) = "hold and push": three vertical pieces the game lays side by side, slightly overlapped
+        (224, 148, 251, 161, "<hold"),
+        (224, 164, 251, 177, "^and"),
+        (224, 180, 251, 193, "^push"),
+        # [L1][L2] 選択ワク + "Up/Down" (face icons): "Frame Up/Down"
+        (0, 236, 55, 251, ">Frame"),
     ]),
     # ground combat soldier classes (menu\menu01.vrm)
     "menu01": (0, 1641, 320, [
@@ -101,7 +107,10 @@ def render(text, width, height):
     """-> rows of 0/1 (1 = letter), width x height ("^text" = centred)"""
     from PIL import Image, ImageDraw, ImageFont
     centre = text.startswith("^")
-    text = text.lstrip("^")
+    right = text.startswith(">")      # ">text" = right-aligned (runs on into the next piece)
+    gap = 5 if text.startswith("<") else 0   # "<text" = left-aligned, last 5 px kept empty (the game overlaps pieces)
+    text = text.lstrip("^><")
+    full, width = width, width - gap
     size = 12
     while True:
         f = ImageFont.truetype(TTF, size * 4)
@@ -116,9 +125,9 @@ def render(text, width, height):
     w2 = max(1, int(round(m.width / 4.0 * sx)))
     h2 = max(1, int(round(m.height / 4.0)))
     m = m.resize((w2, h2), Image.LANCZOS)
-    out = [[0] * width for _ in range(height)]
+    out = [[0] * full for _ in range(height)]
     oy = (height - h2) // 2 + 1
-    ox = max(0, (width - w2) // 2) if centre else 0
+    ox = max(0, (width - w2) // 2) if centre else (max(0, width - w2 - 5) if right else 0)
     p = m.load()
     for y in range(h2):
         for x in range(w2):
