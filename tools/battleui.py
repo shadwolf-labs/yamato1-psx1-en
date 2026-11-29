@@ -60,8 +60,10 @@ def pieces(d, s, e):
     return split
 
 
-def english(p, en, starpanel):
+def english(p, en, starpanel, solo=False):
     t = p["t"]
+    if solo and t + "|solo" in en:      # a list holding only this text (e.g. a narrow list column)
+        return en[t + "|solo"]
     if re.fullmatch(r"[0-9]+", t):
         return t
     if starpanel and t == "恒星" and p["y"] == 0:
@@ -114,16 +116,21 @@ def encode(items):
     return bytes(b + b"\xff\xff\x00\x00")
 
 
-def newlist(d, s, e, en):
+POSTED = "が配置中"    # change.dat: "<name>" + "is posted", placed one 16-px record after the name's last record
+
+
+def newlist(d, s, e, en, padname=False):
     ps = pieces(d, s, e)
-    starpanel = any(p["x"] == 73 and p["y"] == 40 for p in ps) or any(p["y"] == 80 for p in ps)
+    starpanel = any(p["x"] == 73 and p["y"] in (40, 56) for p in ps)   # star-map panel: its count column
     items = []
     # star-map panel: "label number" right-aligned to the panel edge (x 134); the picture ends at x 64
     nums = {p["y"]: width(p["t"]) for p in ps if starpanel and p["x"] == 117 and re.fullmatch(r"[0-9]+", p["t"])}
     for p in ps:
-        txt = english(p, en, starpanel)
+        txt = english(p, en, starpanel, solo=len(ps) == 1)
         if txt == "":
             continue
+        if padname and len(ps) == 1 and len(txt) % 2 == 0:
+            txt = " " + txt     # even-length name: the space goes in front, so one space before "is posted"
         w, jw = width(txt), p["xe"] - p["x"]
         if starpanel and p["x"] == 117 and p["y"] in nums:
             x = PANEL_RIGHT - w
@@ -139,6 +146,14 @@ def newlist(d, s, e, en):
             x = p["x"]
         items.append((x, p["y"], txt))
     return encode(items)
+
+
+NAMES_JP = ("古代進", "島大介", "森雪", "沖田十三", "真田志朗", "アナライザー", "徳川彦左衛門", "相原義一", "南部康雄",
+            "太田健二郎", "加藤三郎", "佐渡酒造")
+
+
+def text_of(g):
+    return "".join(GLYPHS.get(x, "?") for x in g)
 
 
 def end_of(d):
@@ -167,8 +182,9 @@ def patch(old, en=None, log=None, cap=None):
         if v in starts:
             where.setdefault(v, []).append(i * 4)
     moves, holes = [], []
+    names = any(text_of(g) == POSTED for _, _, g in ls)
     for s, e, g in ls:
-        rec = newlist(bytes(old), s, e, en)
+        rec = newlist(bytes(old), s, e, en, padname=names and text_of(g) in NAMES_JP)
         ptrs = [i for i in where.get(s, ()) if not inlist[i]]
         if len(ptrs) > 1:   # keep the ones in a table of list pointers (product.dat: a lone match in picture data)
             ptrs = [i for i in ptrs if any(struct.unpack_from("<I", old, j)[0] in starts

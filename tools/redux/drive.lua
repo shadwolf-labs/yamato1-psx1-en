@@ -5,7 +5,7 @@
 --   { frame = N, dump = "name" }                 save main memory (name.ram) and video memory (name.vram)
 --   { frame = N, peek = 0x80123456, len = 16 }   print memory bytes (hex) at that address
 --   { frame = N, state = "name" }                save a PCSX-Redux save state (name.sstate, gzip, loadable in the GUI)
---   { frame = N, poke = 0x80123456, value = V, size = 2 }  write memory (little-endian)
+--   { frame = N, poke = 0x80123456, value = V, size = 2 }  write memory (little-endian); ormask = M: OR M into the word
 --   { frame = N, quit = true }                   stop
 -- YM_LOAD (optional): a save state to load before frame 1. Frames are vertical blanks (60 a second).
 local ffi = require("ffi")
@@ -81,7 +81,11 @@ ym_drive = PCSX.Events.createEventListener("GPU::Vsync", function()
             if s.poke then
                 local mem = ffi.cast("uint8_t*", PCSX.getMemPtr())
                 local a = bit.band(s.poke, 0x1FFFFF)
-                for i = 0, (s.size or 2) - 1 do mem[a + i] = bit.band(bit.rshift(s.value, 8 * i), 0xFF) end
+                local v = s.value
+                if s.ormask then          -- OR bits into the current word (4 bytes)
+                    v = bit.bor(mem[a] + mem[a + 1] * 256 + mem[a + 2] * 65536 + mem[a + 3] * 16777216, s.ormask)
+                end
+                for i = 0, (s.size or 2) - 1 do mem[a + i] = bit.band(bit.rshift(v, 8 * i), 0xFF) end
                 print(string.format("F%d poke %08x = %x", frame, s.poke, s.value))
             end
             if s.bp then

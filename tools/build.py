@@ -163,10 +163,30 @@ def graphics():
     import battleui
     from refs import locate
     pics = [(0, 1782, titlelogo.patch)] + captions.patches() + uitext.patches() + cards.patches() + hbcnames.patches()   # logo; captions; menus; crew cards
+    if os.environ.get("YM_SWAP"):       # test discs only: Kodai's menu opens other screens (see _swap)
+        pics.append((0, 364, _swap))
     if os.environ.get("YM_BATTLE"):     # test discs only: NEW GAME runs this battle (lm00scn entry offset, hex)
         pics.append((3, 35, _battle_start))
     # tables use original-release positions; battleui finds its files on the version being built
     return [locate(a, s)[:2] + (fn,) for a, s, fn in pics] + battleui.patches()
+
+
+def _swap(old):
+    """m01.dat (Kodai's battle menu) holds the file entries its commands open (change = Move Crew, fire_mn =
+    Manual Fire, fire_at = Auto Fire, wave_dir). YM_SWAP="fire_mn=icu,fire_at=bt_sally" points an entry at
+    another battle screen file (same table format, DATA00) so screens that are greyed out early can be opened."""
+    import re as _re
+    d = bytearray(old)
+    whole = open(os.path.join(DISC, "DATA00.DAT"), "rb").read()
+    def entry(name):
+        m = _re.search(b"i:" + _re.escape(bytes([92])) + name.encode() + b"[.]dat", whole)
+        return whole[m.start() - 8:m.start()]
+    for pair in os.environ["YM_SWAP"].split(","):
+        a, b = pair.split("=")
+        i = d.find(b"i:" + bytes([92]) + a.encode() + b".dat")
+        assert i > 0, a
+        d[i - 8:i] = entry(b)
+    return bytes(d)
 
 
 def _battle_start(old):

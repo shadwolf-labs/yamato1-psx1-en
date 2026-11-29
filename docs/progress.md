@@ -254,3 +254,12 @@ outside patcher, README for the release.
 - scn_h06a "Mr. Tokugawa", scn_d17 "Dr. Sado" are in 1.1. Patched md5: rev0 c1f997a9..., Rev 1 68e007c4...
 - Published: https://github.com/shadwolf-labs/yamato1-psx1-en/releases/tag/v1.1 (2026-11-29); downloads match the
   checked patches (md5 compared). Next: nothing open except the later-game battle screens not seen on screen.
+
+## Pending for the next revision (found after 1.1 was published)
+- Move Crew screen: "Nambu  is posted" had two spaces (odd-length names): "is posted" now has no leading space and
+  even-length names get one in front (battleui POSTED/NAMES_JP).
+- Production panel: item names were centred because a line at y 80 made the list look like a star-map panel;
+  star panels are now recognised by their count column (x 73, y 40/56). Build List column: "Keel Torp."
+  ("左右両舷底部魚雷|solo"), the full "Port & Stbd Torpedo" stays in the main panel.
+- How later screens were reached: test-only YM_SWAP="fire_mn=change,fire_at=product" (build.py _swap) makes
+  Kodai's Manual/Auto Fire open another battle screen file in the first battle.
