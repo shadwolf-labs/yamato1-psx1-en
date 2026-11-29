@@ -162,7 +162,23 @@ def graphics():
     import hbcnames
     from refs import locate
     pics = [(0, 1782, titlelogo.patch)] + captions.patches() + uitext.patches() + cards.patches() + hbcnames.patches()   # logo; captions; menus; crew cards
+    if os.environ.get("YM_BATTLE"):     # test discs only: NEW GAME runs this battle (lm00scn entry offset, hex)
+        pics.append((3, 35, _battle_start))
     return [locate(a, s)[:2] + (fn,) for a, s, fn in pics]     # tables use original-release positions
+
+
+def _battle_start(old):
+    """lm00scn (chapter A/B controller), test discs: its first command becomes the controller's own
+    'run battle' block for st_b08 ('10 00 9e 00 ENTRY' + '1d 02 9e 00' + '0e 00 00 00 02' = mode 2, battle),
+    with ENTRY = YM_BATTLE (hex offset of the setup file's entry in lm00scn, st_b08 = 42e8). Start it with
+    YM_EXTRAJUMP="3:35:10" (jump 514 = lm00scn run from its first command)."""
+    d = bytearray(old)
+    blk = bytes(d[0x624:0x648])
+    assert blk[:4] == bytes.fromhex("10009e00") and blk[12] == 0x0e and blk[16] == 2
+    blk = bytearray(blk)
+    struct.pack_into("<I", blk, 4, int(os.environ["YM_BATTLE"], 16))
+    d[4:4 + len(blk)] = blk
+    return bytes(d)
 
 
 def scene_list():

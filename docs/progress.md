@@ -221,3 +221,15 @@ outside patcher, README for the release.
 - Learned: the game overlaps the three vertical pieces by a few pixels; uitext "<text" keeps the last 5 px empty,
   ">text" right-aligns. The earlier "needs a playthrough" note was wrong: SC98 belongs to the tutorial scene.
 - Next: user decides on 1.0.3.
+
+## 2026-11-29: real space battle reached on a test disc - battle menus are still Japanese
+- Done: a test disc can now start the first real space battle (st_b08) from NEW GAME (build.py YM_BATTLE +
+  YM_EXTRAJUMP, see NOTES.md). Seen in the emulator (test_bt4, captures/bt5): the battle runs.
+- Found: the battle screens' menus and labels are drawn from hidden font0 lists that our tools never saw:
+  seat panels (戦闘指揮席 / 古代進), sub-menus (クルー移動 / 手動砲撃 / 自動砲撃), the full 12-weapon list, repair,
+  production, crew move, star-map info, fighter formations. 258 distinct strings (work/font0_lists.txt via
+  tools/font0.py). All Japanese in 1.0.2. The "12-weapon menu" open item is part of this.
+- Didn't work: jumping straight into main.dat (code, crashes); running st_b08 as a scene (only the intro).
+- Next: translate the 258 strings and rewrite the lists as English pair records (as tools/hbcnames.py does),
+  which needs each list's pointer and room for longer English; check each screen in the battle. Needs the
+  user's go-ahead (scope: a 1.0.3/1.1 release).

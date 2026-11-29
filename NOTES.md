@@ -265,3 +265,18 @@ Each character is a 16-byte record, little-endian:
   (514 = hbc_sel with "3:0:9"). Entering the party screen this way shows it but party members cannot be chosen,
   the party itself can't be picked. The SC98 hints are in the ground-combat tutorial scn_b15a (jump 33):
   を押しながら = three vertical pieces laid side by side (overlapping ~4 px), 選択ワク before "Up/Down".
+
+## Real space battles and the font0 lists (2026-11-29)
+- Reaching a battle on a test disc: lm00scn.dat (DATA03 sector 35, chapter A/B controller) runs each step as
+  `10 00 9e 00 ENTRY` (ENTRY = offset of an (arc, sector, count, name) entry in lm00scn), `1d 02 9e 00` (load),
+  `0e 00 00 00 MODE` (run): MODE 0 = scene (scn_*), 2 = battle (st_* = battle setup script), 1 = after-battle
+  (end_*). st_b08 = the first real battle (after scn_b08; entry 42e8). build.py YM_BATTLE=42e8 copies that block
+  to the start of lm00scn; YM_EXTRAJUMP="3:35:10" makes jump 514 run lm00scn, i.e. NEW GAME -> the battle.
+  It asks "Starting the steering tutorial? Yes/No" first (UP + CIRCLE = No). Running st_b08 as a scene only plays
+  the battle's intro. main.dat is code (an overlay), not a script: jumping to it crashes.
+- In a real battle the bridge menus are NOT the tutorial's pictures (SC00c etc.): seat panels, ring sub-menus,
+  weapon list, repair, production, crew move, star-map info and fighter formations are font0 record lists
+  (flags 0, code = font0 offset / 4) inside the battle overlays in DATA00 (fire_mn/at, repair, change, cm,
+  navi_at0-8 / navi_wp0-8, icu, bt_sally, product, cmove, unlock, op_fire, m00-m17 ...): 981 lists, 258 distinct
+  strings. Not in the catalogue, so all still Japanese in release 1.0.2. tools/font0.py decodes them (glyph table
+  transcribed from font0.fnt; glyph 555 = "cm") -> work/font0_lists.txt. hbc_sel's 17 lists (DATA03) are done.
