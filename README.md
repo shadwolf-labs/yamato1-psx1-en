@@ -3,7 +3,7 @@
 An English fan translation of *Uchuu Senkan Yamato: Haruka naru Hoshi Iscandar* (宇宙戦艦ヤマト 遥かなる星イスカンダル,
 Bandai, 1999, SLPS-01900) for the Sony PlayStation, by **shadwolf-labs**.
 
-**Current version: 1.0.2** (29 November 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.1** (29 November 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -18,15 +18,18 @@ Bandai, 1999, SLPS-01900) for the Sony PlayStation, by **shadwolf-labs**.
 
 - All dialogue in every chapter, the bridge, battle and ground-combat messages, enemy scans and crew lines
 - Menus: options, save/load, sick bay, repairs, damage reports, star-map area messages, tutorials
-- Bridge command menus, weapon list and ground-combat legends (redrawn pictures), the ground-combat
-  party list (crew names and soldier types)
+- Battle and bridge screens: crew ring and seat panels, all command menus, the 12-weapon list with ammo and
+  damage, repairs, production, crew moves, fighter orders and formations, and the star-map data panels
+- Tutorial menu pictures and ground-combat legends (redrawn pictures), the ground-combat party list
+  (crew names and soldier types)
 - Scene captions (dates and places) and the crew profile cards in the attract demo
 - Title subtitle "The Faraway Planet Iscandar" and credit line
 - English subtitles for all 17 voiced movies and for Starsha's message on the title screen
   (songs are not subtitled)
 
 Names follow the Japanese original (Kodai, Okita, Gamilas ...); Dessler and the "Cosmo DNA" follow the
-Star Blazers dub.
+Star Blazers dub. Every name is the same wherever it appears (dialogue, menus, battle screens); the list is
+in [`docs/GLOSSARY.md`](docs/GLOSSARY.md). Small screens use short forms of a few names (e.g. "Combat Cmd.").
 
 ## Patching
 
@@ -34,8 +37,8 @@ There is one patch for each Redump dump of the game; each translates that versio
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.0.2].xdelta` |
-| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.0.2].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.1].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.1].xdelta` |
 
 Apply the patch to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another
 xdelta patcher, and keep your `.cue` next to the patched `.bin`.
@@ -59,9 +62,9 @@ The patched game is meant to run on a real PlayStation; it was tested in PCSX-Re
 
 ## Known limitations
 
-- Two small hints on the ground-combat map screen ("while holding", "selection frame") may still be in Japanese.
-- The weapon menu of the late-game battles (all 12 weapons) has not been seen on screen yet; its names are
-  translated.
+- Some battle screens only open later in the game (moving crew, production, sick bay treatment, fighter
+  launches and formations). Their text is translated and sized to fit the boxes measured on the screens
+  that were checked, but they have not been seen in the emulator yet.
 - After you finish the game, the title screen plays a random crew "answering machine" message instead of
   Starsha's; one of the eight was checked on screen, the others use the same subtitles system.
 
@@ -84,6 +87,11 @@ fan project, not affiliated with the rights holders. Please own the original gam
 
 ## Version history
 
+- **1.1** (2026-11-29): the battle and bridge screens are in English (crew ring, seat panels, command menus,
+  the full weapon list, repairs, production, crew moves, fighter orders, star-map panels: 258 pieces of text
+  the earlier versions missed). The two ground-combat map hints are in English ("hold and push",
+  "Frame Up/Down"). Names made consistent everywhere (e.g. Wave-Motion Gun, Sub Gun, smokestack missiles,
+  Raineck, Aluminart, Vela; tutorials quote the menu names exactly as they appear).
 - **1.0.2** (2026-11-29): the ground-combat party list (crew names and soldier types) is in English; the
   rifleman soldier type is now "Sniper", as in the game's own English label; "Cosmo Gunner" no longer cut off.
 - **1.0.1** (2026-11-28): the wave motion gun countdown in the C8_1 movie shows each number as it is spoken.

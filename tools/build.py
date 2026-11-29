@@ -178,7 +178,8 @@ def _battle_start(old):
     blk = bytes(d[0x624:0x648])
     assert blk[:4] == bytes.fromhex("10009e00") and blk[12] == 0x0e and blk[16] == 2
     blk = bytearray(blk)
-    struct.pack_into("<I", blk, 4, int(os.environ["YM_BATTLE"], 16))
+    if os.environ["YM_BATTLE"] != "b08":     # "b08" = the block's own entry (st_b08; 42e8 / Rev 1 4330)
+        struct.pack_into("<I", blk, 4, int(os.environ["YM_BATTLE"], 16))
     d[4:4 + len(blk)] = blk
     return bytes(d)
 

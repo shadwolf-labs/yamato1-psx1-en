@@ -280,3 +280,24 @@ Each character is a 16-byte record, little-endian:
   navi_at0-8 / navi_wp0-8, icu, bt_sally, product, cmove, unlock, op_fire, m00-m17 ...): 981 lists, 258 distinct
   strings. Not in the catalogue, so all still Japanese in release 1.0.2. tools/font0.py decodes them (glyph table
   transcribed from font0.fnt; glyph 555 = "cm") -> work/font0_lists.txt. hbc_sel's 17 lists (DATA03) are done.
+
+## Battle screens in English (2026-11-29) - tools/battleui.py, script/battleui_en.json
+- Each font0 list is split into pieces (runs on one line); each piece is looked up in battleui_en.json and
+  written as English pair records (flags 1/0x11, like hbcnames). Letters the 8-px font lacks (▶ ∞ α Ω β, the
+  two button icons) stay font0 records. Pair records (16 px per 2 letters) work with the game's own centring
+  of seat labels and name plates.
+- Lists are reached through u32 file offsets in tables next to them (one pointer each; product.dat has one
+  stray match in picture data, ignored). Lists with no pointer (repair/product counters, all of unlock.dat,
+  a stale copy) must fit in place.
+- Files must not change size: a test with grown navi files sat on a black screen after "Now Loading". All
+  movable lists are repacked into their own old space + the zero tail up to the file's sector count, identical
+  lists stored once (the 280 copies of the empty star-map panel). Every file now fits.
+- Widths measured on screen: seat tab 12 letters, crew plate (name/title) ~21, ring sub-menu 12, weapon /
+  repair list 11 (the cursor arrow covers a 12th), weapon description 20, "Ammo/ Dmg/ Cond/" labels 5,
+  star-map panel 17 centred; its "label number" rows are right-aligned to x 134 (panel edge), the picture
+  ends at x 64.
+- Test discs: YM_BATTLE=b08 + YM_EXTRAJUMP="3:35:10", jump 514, title menu YM_T0=145 (Rev 1: 150 and
+  YM_JUMPADDR=0x8010DEFC), then UP + CIRCLE ("No" to the steering tutorial); the battle appears ~15 s later.
+  tools/redux/plans/keys.lua drives menus from a save state (YM_KEYS). The ring remembers the last crew member.
+- The steering tutorial's prompt and Steer Ship's MOVE / ABOVE / BELOW / NAVIGATION are English pictures already.
+- Not reachable in the first battle (greyed out): Move Crew, production, sick-bay treatment, fighter orders.

@@ -20,3 +20,13 @@ docs/PLAN.md.
 | 2026-11-27 | Tutorial buttons written as words: Circle, Cross, Triangle, Square, directional buttons, R1/R2/L1/L2 | the font has no button symbols | script/en/scn_b01d, b08*, b15a |
 | 2026-11-27 | Dev leftover note in scn_c15 ("no character models for this scene yet") translated literally | translation only; probably never shown | script/en/scn_c15.json |
 | 2026-11-28 | Code reserve below the program raised from 16 KB to 24 KB (heap 8 KB smaller; ~209 KB at the top of the heap was never used) | tools/exepatch.py RESERVE back to 0x4000 (then drop the title voice subtitles) |
+
+## 2026-11-29: one name per thing (user: "things named in one spot are named the same at another")
+- docs/GLOSSARY.md is the list. Dialogue fixed to it with tools/consistency_fix.py (90 messages): Wave-Motion
+  Gun/Engine, Sub gun (was Secondary gun / Sec.), Bow torpedo (was Bow space torpedo / Fore torps), smokestack
+  missiles + keel torpedoes (were funnel missiles / bottom torpedoes), combat command seat, Raineck (was also
+  Rynec), Aluminart (was also Alminate), Vela (was also Vera); tutorials quote menu names as shown ("Steer Ship",
+  "Main Gun 1", "Boost Output", "Warp", "Destination", "Wave-Motion"). Battle menus name the crew by surname.
+  Spelling choice Raineck/Aluminart: closer to the katakana; reverse by swapping the FIX lines.
+- Short forms only where a box is too small (seat tab, lists), listed in the glossary. unlock.dat (an unused
+  stale copy of the weapon screen) keeps its old short names where English could not fit.

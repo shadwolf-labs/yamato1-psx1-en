@@ -233,3 +233,16 @@ outside patcher, README for the release.
 - Next: translate the 258 strings and rewrite the lists as English pair records (as tools/hbcnames.py does),
   which needs each list's pointer and room for longer English; check each screen in the battle. Needs the
   user's go-ahead (scope: a 1.0.3/1.1 release).
+
+## 2026-11-29: battle screens translated (towards 1.1)
+- Done: all 258 font0 strings in English (tools/battleui.py), sizes fitted to what the screens show; glossary
+  (docs/GLOSSARY.md) and dialogue made consistent (tools/termcheck.py reports differences); movie subtitle
+  "Wave-Motion Engine"; script workbook has a "Battle screens" sheet.
+- Checked on screen (Redux, test_bt18): crew ring for all 12 crew (seat tab + name/title plate), every crew
+  member's sub-menu, Manual Fire and Auto Fire 12-weapon lists with descriptions and Ammo/Dmg/Cond, Repairs
+  (counters, Repair Now/Cancel, repair list), Destination with star-map panels (Earth, Mars orbit, Asteroid
+  Belt, Open Space), Steer Ship.
+- Not seen (greyed out in the first battle): Move Crew, production, treatment, fighter orders/formations;
+  translated and sized from the measured limits.
+- Didn't work: growing the battle files (black screen); a first star-map layout put "Planets" under the picture.
+- Next: Rev 1 check, release builds + Delta Patcher checks, then publish 1.1 when the user says so.
