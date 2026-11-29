@@ -206,6 +206,10 @@ def block(jump=None):
     pixrows = "".join("    .byte %s\n" % ", ".join(str(b) for b in cpix[i:i + 16]) for i in range(0, len(cpix), 16))
     src = ASM.replace("FONT:", casm.replace("CPIX:", "CPIX:\n" + pixrows) + "    .align 2\nFONT:")
     import moviesubs
+    import review
+    if review.ENABLED and jump:        # review discs are test builds only
+        gpm = reloc.word_at(reloc.R(0x801465C8)) & 0xFFFF
+        src = src.replace("FONT:", review.asm(gpm) + "    .align 2\nFONT:")
     src = src.replace("TITLESUBCALL", "    jal TITLESUB\n    nop" if moviesubs.ENABLED else "")
     if moviesubs.ENABLED:
         prog = open(os.path.join(paths.DISCDIR, "SLPS_019.00"), "rb").read()
@@ -263,6 +267,9 @@ def build(orig=None, jump=None):
         tab = [a for a in reloc.find_word(reloc.R(0x8014C0E4)) if a >= 0x80180000]   # command table entry 0x45
         assert len(tab) == 1, tab
         put(tab[0], [sym["VOICEHOOK"]], [reloc.R(0x8014C0E4)], raw=True)
+    import review
+    if review.ENABLED and jump:
+        put(review.SITE, [jal(sym["REVIEWHOOK"])], [jal(reloc.R(review.TARGET))])
     if jump:  # test builds only
         site = reloc.R(0x8011B2BC) + (0x8011B480 - 0x8011B2BC)    # 'jal malloc' in the scene loader
         put(site, [jal(sym["JUMPHOOK"])], [jal(reloc.R(0x80147A9C))], raw=True)
