@@ -3,7 +3,7 @@
 An English fan translation of *Uchuu Senkan Yamato: Haruka naru Hoshi Iscandar* (宇宙戦艦ヤマト 遥かなる星イスカンダル,
 Bandai, 1999, SLPS-01900) for the Sony PlayStation, by **shadwolf-labs**.
 
-**Current version: 1.0.1** (28 November 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.0.2** (29 November 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -18,7 +18,8 @@ Bandai, 1999, SLPS-01900) for the Sony PlayStation, by **shadwolf-labs**.
 
 - All dialogue in every chapter, the bridge, battle and ground-combat messages, enemy scans and crew lines
 - Menus: options, save/load, sick bay, repairs, damage reports, star-map area messages, tutorials
-- Bridge command menus, weapon list and ground-combat legends (redrawn pictures)
+- Bridge command menus, weapon list and ground-combat legends (redrawn pictures), the ground-combat
+  party list (crew names and soldier types)
 - Scene captions (dates and places) and the crew profile cards in the attract demo
 - Title subtitle "The Faraway Planet Iscandar" and credit line
 - English subtitles for all 17 voiced movies and for Starsha's message on the title screen
@@ -33,8 +34,8 @@ There is one patch for each Redump dump of the game; each translates that versio
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.0.1].xdelta` |
-| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.0.1].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.0.2].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.0.2].xdelta` |
 
 Apply the patch to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another
 xdelta patcher, and keep your `.cue` next to the patched `.bin`.
@@ -58,11 +59,11 @@ The patched game is meant to run on a real PlayStation; it was tested in PCSX-Re
 
 ## Known limitations
 
-- The weapon list on the bridge was checked with the 7 weapons of the tutorial; the full list of a late-game
-  battle has not been seen yet.
-- Two small hints on the ground-combat party-selection screen may still be in Japanese.
-- The game can also play short "answering machine" voice clips on the title screen under a condition not found
-  yet; they have English subtitles ready if they play.
+- Two small hints on the ground-combat map screen ("while holding", "selection frame") may still be in Japanese.
+- The weapon menu of the late-game battles (all 12 weapons) has not been seen on screen yet; its names are
+  translated.
+- After you finish the game, the title screen plays a random crew "answering machine" message instead of
+  Starsha's; one of the eight was checked on screen, the others use the same subtitles system.
 
 Reports are welcome in [Issues](../../issues).
 
@@ -83,5 +84,7 @@ fan project, not affiliated with the rights holders. Please own the original gam
 
 ## Version history
 
+- **1.0.2** (2026-11-29): the ground-combat party list (crew names and soldier types) is in English; the
+  rifleman soldier type is now "Sniper", as in the game's own English label; "Cosmo Gunner" no longer cut off.
 - **1.0.1** (2026-11-28): the wave motion gun countdown in the C8_1 movie shows each number as it is spoken.
 - **1.0** (2026-11-28): first release.
