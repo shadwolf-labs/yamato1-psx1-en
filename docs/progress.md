@@ -250,8 +250,5 @@ outside patcher, README for the release.
   work/release/README.txt updated. Old test discs removed (gc5, rvH17, r1a).
 - Next: publish 1.1 on GitHub when the user says so (README already says 1.1).
 
-## Pending for the next revision (not in 1.1; user 2026-11-29: small fixes wait for the next release)
-- In script/en already (commit after 1.1's build), go into the next release automatically:
-  - scn_h06a:46e0 "Captain, Tokugawa" -> "Captain, Mr. Tokugawa" (徳川さん)
-  - scn_d17:9c50 "Doctor Sado" -> "Dr. Sado" (佐渡先生)
-- 1.1 patches = the build of commit f362d81 (checked with Delta Patcher); tag v1.1 there, not at a later commit.
+## 1.1 rebuilt with the two address fixes (user: include them and publish)
+- scn_h06a "Mr. Tokugawa", scn_d17 "Dr. Sado" are in 1.1. Patched md5: rev0 c1f997a9..., Rev 1 68e007c4...
