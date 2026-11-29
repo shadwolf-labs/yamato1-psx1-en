@@ -15,7 +15,7 @@ import entext
 # in the game's order: 古代進 島大介 森雪 沖田十三 真田志朗 アナライザー 徳川彦左衛門 相原義一 南部康雄 太田健二郎
 # 加藤三郎 佐渡酒造, then the soldier classes コスモガン兵 ライフル兵 マシンガン兵 工作兵 衛生兵
 NAMES = ["Kodai", "Shima", "Yuki", "Okita", "Sanada", "Analyzer", "Tokugawa", "Aihara", "Nambu", "Ota", "Kato",
-         "Sado", "C. Gunner", "Rifleman", "M. Gunner", "Engineer", "Medic"]
+         "Sado", "C. Gunner", "Sniper", "M. Gunner", "Engineer", "Medic"]
 SECTOR = 0          # hbc_sel.dat in DATA03 (original release)
 
 

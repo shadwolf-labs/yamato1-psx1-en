@@ -83,7 +83,7 @@ LABELS = {
     # ground combat soldier classes (menu\menu01.vrm)
     "menu01": (0, 1641, 320, [
         (66, 123, 146, 135, "Cosmo Gunner"),   # the game shows ~3 px less than 149
-        (150, 123, 223, 135, "Rifleman"),
+        (150, 123, 223, 135, "Sniper"),
         (66, 137, 146, 151, "Machine Gunner"),
         (150, 137, 191, 151, "Engineer"),
         (192, 137, 235, 151, "Medic"),

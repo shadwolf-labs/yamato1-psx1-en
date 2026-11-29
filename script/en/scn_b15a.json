@@ -21,9 +21,9 @@
   "d8c0": "On the mini-map, the area now on screen is shown brighter.|Hold Square and press the directional buttons to choose which area to show.|Release Square with another area chosen and the screen switches to it.",
   "e0b4": "When you switch screens like this, crew not on screen may not be selectable with the guide cursor.|Then use the crew icons along the side of the screen to select them.|They show the face and HP of every crew member in the ground battle.",
   "e9d8": "Move the frame over the face icons up and down with L1 and L2, and select a crew member with Triangle.|This way you can select crew even when they are not on screen.",
-  "f04c": "Next, the kinds of soldier. There are three: cosmo gunners, riflemen and machine gunners.",
+  "f04c": "Next, the kinds of soldier. There are three: cosmo gunners, snipers and machine gunners.",
   "f430": "Cosmo gunners move fast and can close in on the enemy quickly.",
-  "f664": "Riflemen fire slowly and don't move very fast either.|But they have long range, so they can attack the enemy from far away.",
-  "fb18": "Machine gunners move slowly like riflemen, and their range is only as long as a cosmo gunner's.|But they fire rapidly, and once they open fire their power can overwhelm the enemy.",
-  "101fc": "Cosmo gunners use their speed to close in while riflemen are slow to react, so they beat riflemen.|Riflemen have long range, so they can take down slow machine gunners before they get close.|And machine gunners' rapid fire, which no other soldier has, beats cosmo gunners.|So cosmo gunners suit charges, riflemen support from behind, and machine gunners holding points such as map exits.|The enemy may have riflemen and machine gunners too. Think about each crew member's strengths before giving orders."
+  "f664": "Snipers fire slowly and don't move very fast either.|But they have long range, so they can attack the enemy from far away.",
+  "fb18": "Machine gunners move slowly like snipers, and their range is only as long as a cosmo gunner's.|But they fire rapidly, and once they open fire their power can overwhelm the enemy.",
+  "101fc": "Cosmo gunners use their speed to close in while snipers are slow to react, so they beat snipers.|Snipers have long range, so they can take down slow machine gunners before they get close.|And machine gunners' rapid fire, which no other soldier has, beats cosmo gunners.|So cosmo gunners suit charges, snipers support from behind, and machine gunners holding points such as map exits.|The enemy may have snipers and machine gunners too. Think about each crew member's strengths before giving orders."
 }
