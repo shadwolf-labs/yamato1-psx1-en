@@ -204,3 +204,12 @@ outside patcher, README for the release.
 - SC98 hints (を押しながら, 選択ワク): on the screen after the party screen; can't be reached by a jump (party can't
   be picked out of context). Needs a real playthrough to a ground battle, or a save from the user.
 - Next: user decides on 1.0.2; SC98 hints wording once seen.
+
+## 2026-11-29: release 1.0.2
+- "Rifleman" -> "Sniper" (the game's own English label says SNIPER): party list, class label, 7 lines in
+  scn_b15a / scn_h01b ("rifle" as a weapon unchanged). Party list English in both versions.
+- Published 1.0.2 for both dumps; both patches applied in Delta Patcher 3.1.6 give the tested discs
+  (rev0 md5 92d07337..., Rev 1 edf35f68...).
+- Learned: the Delta Patcher test script can miss Delta Patcher's result message; the patched file itself is the
+  proof (hash it). A background check was once stopped by Claude Code for low memory.
+- Next: SC98 map-screen hints need a real playthrough to a ground battle (or a user save).
