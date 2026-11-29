@@ -252,3 +252,5 @@ outside patcher, README for the release.
 
 ## 1.1 rebuilt with the two address fixes (user: include them and publish)
 - scn_h06a "Mr. Tokugawa", scn_d17 "Dr. Sado" are in 1.1. Patched md5: rev0 c1f997a9..., Rev 1 68e007c4...
+- Published: https://github.com/shadwolf-labs/yamato1-psx1-en/releases/tag/v1.1 (2026-11-29); downloads match the
+  checked patches (md5 compared). Next: nothing open except the later-game battle screens not seen on screen.
