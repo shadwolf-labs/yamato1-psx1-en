@@ -70,7 +70,17 @@ SHEETS = {
     "pro_SC52b": (11, 2631, 576, [         # the line above it: バラン星北極点
         (224, 239, 0, 99, 17, 16, "Balan North Pole"),
     ]),
+    # Found by the Eiyuu no Kiseki project (Game 3/docs/note_iscandar_captions.md): boxes inside the picture, above
+    # row 224, so capfind never listed them. scn_a07, shown together: rendered at one size (SAMESIZE).
+    "pro_sc18": (11, 841, 640, [
+        (36, 55, 160, 235, 16, 0, "Officer Academy"),          # 士官学校
+        (60, 79, 72, 227, 16, 0, "Earth Fleet Command"),       # 同・地球艦隊司令部 (同 dropped, as elsewhere)
+    ]),
+    "pro_sc00ze": (11, 4495, 576, [        # scn_g49: 同・144日後 / 銀河系・オリオン
+        (200, 227, 152, 247, 16, 15, "144 days later\nMilky Way, Orion"),
+    ]),
 }
+SAMESIZE = {"pro_sc18"}     # sheets whose lines are rendered at the size of the smallest fit
 
 # A caption that runs from one image into the next: rendered once at the total width and cut, in order.
 SPLITS = {"sc32": "Gamilas Galactic Invasion Force",   # ガミラス軍銀河系侵|攻部隊
@@ -148,20 +158,30 @@ def _split_pixels(key):
 def line_pixels(name, k, text, width, height):
     if text.startswith("="):
         return _split_pixels(text[1:])[(name, k)]
+    if name in SAMESIZE:
+        size = min(fit_size(ln[6], ln[3] - ln[2] + 1, ln[1] - ln[0] + 1) for ln in SHEETS[name][3])
+        return render_line(text, width, height, size)
     return render_line(text, width, height)
 
 
-def render_line(text, width, height):
-    """-> rows of levels: 0 = background, 1/2/3 = grey steps, 4 = letter"""
+def fit_size(text, width, height):
     from PIL import Image, ImageDraw, ImageFont
+    d = ImageDraw.Draw(Image.new("L", (8, 8)))
     size = height
     while True:
-        m = Image.new("L", (width * 3, height * 3), 0)
-        d = ImageDraw.Draw(m)
         bb = d.multiline_textbbox((0, 0), text, font=ImageFont.truetype(TTF, size * 3), align="center", spacing=0)
         if bb[2] - bb[0] <= (width - 6) * 3 and bb[3] - bb[1] <= (height - 5) * 3:
-            break
+            return size
         size -= 1
+
+
+def render_line(text, width, height, size=None):
+    """-> rows of levels: 0 = background, 1/2/3 = grey steps, 4 = letter"""
+    from PIL import Image, ImageDraw, ImageFont
+    size = size or fit_size(text, width, height)
+    m = Image.new("L", (width * 3, height * 3), 0)
+    d = ImageDraw.Draw(m)
+    bb = d.multiline_textbbox((0, 0), text, font=ImageFont.truetype(TTF, size * 3), align="center", spacing=0)
     f3 = ImageFont.truetype(TTF, size * 3)
     d.multiline_text(((width * 3 - (bb[2] - bb[0])) // 2 - bb[0] if "\n" in text else 6 - bb[0],
                       (height * 3 - (bb[3] - bb[1])) // 2 - bb[1]), text, font=f3, fill=255, align="center", spacing=0)
