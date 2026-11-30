@@ -280,3 +280,15 @@ outside patcher, README for the release.
 - Clean-up (user OK): test discs, captures (kept the two summary sheets), Rev 1 check disc, old patches (on GitHub)
   and logs deleted (~4 GB). Play/Yamato (English 1.1.1).bin/.cue = the released disc for playing (md5 8516976f...,
   boots to the title in Redux). Kept: originals, work/redump, work/disc*, work/audio, work/movies, work/duckstation.
+
+## 1.1.2 published (2026-11-30)
+- Finished: three place captions the caption finder missed (boxes above row 224 of the picture), reported by the
+  Game 3 project: pro/sc18.vrm (DATA11 841) "Officer Academy" + "Earth Fleet Command" (scn_a07, same size),
+  pro/sc00ze.vrm (DATA11 4495) "144 days later / Milky Way, Orion" (scn_g49). Seen on screen in both scenes.
+  A whole-picture scan of every .vrm (box of index 16 with letters 0/15) finds no other untranslated box
+  (menu/smap02 "UNKNOWN AREA" is English in the original).
+- 1.1.2 both versions: Delta Patcher gives identical discs (rev0 md5 dea2b58a..., Rev 1 aa5454c2...); downloads
+  verified. https://github.com/shadwolf-labs/yamato1-psx1-en/releases/tag/v1.1.2. Play/ now holds 1.1.2.
+- Learned: captions can sit anywhere in a picture, not only in the hidden rows below 224.
+- Not acted on: the Game 2 voice-clip note (for Saraba only).
+- Next: nothing pending.
