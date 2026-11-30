@@ -272,3 +272,8 @@ outside patcher, README for the release.
 - 2026-11-29: all 8 title-screen crew messages (ALL.STR, played after the game is cleared) seen with every subtitle
   line in order (tools/redux/plans/allclip.lua: forces the cleared bit and the message number; YM_CLIP, YM_STEP).
   README's other known limitation can go too in the next release.
+
+## 1.1.1 published (2026-11-29)
+- Built from main (pending fixes + steering tutorial names), both versions pass Delta Patcher (patched md5 rev0
+  8516976f..., Rev 1 f365a590...). https://github.com/shadwolf-labs/yamato1-psx1-en/releases/tag/v1.1.1
+- README: no known limitations. Nothing outstanding; next step only if the user reports something.
