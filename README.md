@@ -86,8 +86,8 @@ fan project, not affiliated with the rights holders. Please own the original gam
 - **1.1.1** (2026-11-29): small fixes found while checking the battle screens that open later in the game: fighter
   formations "Abreast" / "Astern", "To ▶" in the Move Crew title, spacing in "<name> is posted", Production list
   alignment and "Keel Torp." in its build list; the steering tutorials name the modes as the icons do ("Move",
-  "Rotate", "Shift"); "Mr. Tokugawa" and "Dr. Sado" in two lines. All later battle screens and all 8 title-screen
-  crew messages have now been checked on screen.
+  "Rotate", "Shift"). All later battle screens and all 8 title-screen crew messages have now been checked on
+  screen.
 - **1.1** (2026-11-29): the battle and bridge screens are in English (crew ring, seat panels, command menus,
   the full weapon list, repairs, production, crew moves, fighter orders, star-map panels: 258 pieces of text
   the earlier versions missed). The two ground-combat map hints are in English ("hold and push",
