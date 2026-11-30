@@ -261,5 +261,9 @@ outside patcher, README for the release.
 - Production panel: item names were centred because a line at y 80 made the list look like a star-map panel;
   star panels are now recognised by their count column (x 73, y 40/56). Build List column: "Keel Torp."
   ("左右両舷底部魚雷|solo"), the full "Port & Stbd Torpedo" stays in the main panel.
+- Fighter formations: "Line Abreast" (12 letters) is partly covered by the cursor arrow: now "Abreast" /
+  "Astern". Move Crew title box: "Move ▶ Pilots' Room" touched the box edge: "To ▶".
 - How later screens were reached: test-only YM_SWAP="fire_mn=change,fire_at=product" (build.py _swap) makes
   Kodai's Manual/Auto Fire open another battle screen file in the first battle.
+- 2026-11-29: every later battle screen now seen for real in the emulator (debugger method, NOTES.md
+  "Reaching the later battle screens"); README's known limitation about them can be removed in the next release.

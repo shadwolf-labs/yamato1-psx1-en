@@ -101,6 +101,13 @@ ym_drive = PCSX.Events.createEventListener("GPU::Vsync", function()
                                 a, frame, tonumber(r.pc), tonumber(g.ra), tonumber(g.a0), tonumber(g.a1),
                                 tonumber(g.a2), tonumber(g.a3), tonumber(g.sp), tonumber(g.s0), tonumber(g.s1),
                                 tonumber(g.s2), tonumber(g.s3), tonumber(g.s4), tonumber(g.s5), tonumber(g.s6), tonumber(g.s7)))
+                            if s.memreg then    -- also print 16 bytes at that register's address (e.g. a script command)
+                                local mem = ffi.cast("uint8_t*", PCSX.getMemPtr())
+                                local p = bit.band(tonumber(g[s.memreg]), 0x1FFFFF)
+                                local t = {}
+                                for i = 0, 15 do t[#t + 1] = string.format("%02x", mem[p + i]) end
+                                print("MEM " .. s.memreg .. " " .. table.concat(t, " "))
+                            end
                         end
                     end)
                     return true

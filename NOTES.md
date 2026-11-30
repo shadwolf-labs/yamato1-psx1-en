@@ -301,3 +301,23 @@ Each character is a 16-byte record, little-endian:
   tools/redux/plans/keys.lua drives menus from a save state (YM_KEYS). The ring remembers the last crew member.
 - The steering tutorial's prompt and Steer Ship's MOVE / ABOVE / BELOW / NAVIGATION are English pictures already.
 - Not reachable in the first battle (greyed out): Move Crew, production, sick-bay treatment, fighter orders.
+
+## Reaching the later battle screens for real (2026-11-29, debugger)
+- Method: Redux with -debugger, breakpoint on the script dispatcher $801110A0 (a0 = script object, a1 = command)
+  while a menu opens, then keep only the commands inside the menu file (found in a RAM dump by its bytes). This
+  shows exactly which test greys an item. keys.lua: "bp ADDR MAX [reg]", "poke", "or", "dump".
+- Script tests: cmd 09 = global flags $80194AE0+4*g; cmd 28 = table $801E1548+4*g; cmd 08 = per-object table
+  $801E1568+4*(g + object index at object+4); cmd 0d = game variable $80196EF0+2*n; cmd 0c = script variable.
+- $801E1548 word 0 in the first (tutorial) battle = 0x87FFF000: bit 31 hides Kato's "Launch", bits 0x1000..
+  0x4000000 (one per crew, Okita 0x1000, Kodai 0x2000 ... Kato 0x800000, Sado 0x1000000) grey that person's
+  Move Crew. Writing 0 unlocks both.
+- Crew table $801E4CA0, 16 bytes each (Kodai first): +0 seat, +2 state, +4 HP, +6 max HP. Seats 0-14 are the
+  posts in cm.dat order; 0x0F Ground Team, 0x10 Launched, 0x11 In Treatment, 0x12 Event (the ring shows the word).
+- Treatment (m12) is enabled when game variable 3 ($80196EF6, patients) != 0; the patient list (icu.dat, cmd
+  0x54 mode 1) reads a bit mask per crew at $801E8376.
+- Fighter orders: "Attack" needs bit 0x2000 in the fighter group's object flags (Black Tigers $801E1644, Cosmo
+  Zero $801E16E4 in this state). L1/L2 switch between fighter view and Yamato view.
+- op_fire.dat = the weapon name under the aiming display of Manual Fire.
+- Seen on screen this way: Launch, Black Tiger launch lines, fighter orders, all formation names, Nearest Foe /
+  Pick Target (both fighter files), Cosmo Zero launch and orders, the four status words, Move Crew with "Move ▶"
+  titles, Treatment patient list and its question, the aiming label. (Production was seen earlier via YM_SWAP.)
