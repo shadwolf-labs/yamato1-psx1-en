@@ -3,7 +3,7 @@
 An English fan translation of *Uchuu Senkan Yamato: Haruka naru Hoshi Iscandar* (宇宙戦艦ヤマト 遥かなる星イスカンダル,
 Bandai, 1999, SLPS-01900) for the Sony PlayStation, by **shadwolf-labs**.
 
-**Current version: 1.1.1** (29 November 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.1.2** (30 November 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -37,8 +37,8 @@ There is one patch for each Redump dump of the game; each translates that versio
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.1.1].xdelta` |
-| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.1.1].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.1.2].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.1.2].xdelta` |
 
 Apply the patch to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another
 xdelta patcher, and keep your `.cue` next to the patched `.bin`.
@@ -83,6 +83,10 @@ fan project, not affiliated with the rights holders. Please own the original gam
 
 ## Version history
 
+- **1.1.2** (2026-11-30): three place captions inside scene pictures were still in Japanese and are now in English:
+  "Officer Academy" and "Earth Fleet Command" (the corridor outside the meeting room, start of the game) and
+  "144 days later / Milky Way, Orion" (return voyage). Found by the Eiyuu no Kiseki translation, which reuses
+  these pictures.
 - **1.1.1** (2026-11-29): small fixes found while checking the battle screens that open later in the game: fighter
   formations "Abreast" / "Astern", "To ▶" in the Move Crew title, spacing in "<name> is posted", Production list
   alignment and "Keel Torp." in its build list; the steering tutorials name the modes as the icons do ("Move",
