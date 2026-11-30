@@ -263,6 +263,8 @@ outside patcher, README for the release.
   ("左右両舷底部魚雷|solo"), the full "Port & Stbd Torpedo" stays in the main panel.
 - Fighter formations: "Line Abreast" (12 letters) is partly covered by the cursor arrow: now "Abreast" /
   "Astern". Move Crew title box: "Move ▶ Pilots' Room" touched the box edge: "To ▶".
+- Steering tutorials (scn_b08, scn_b08b) named the modes "Normal Move" / "Turn" / "Evade"; the game's icons
+  say MOVE / ROT. / SHIFT (checked on screen): the tutorials now say "Move" / "Rotate" / "Shift".
 - How later screens were reached: test-only YM_SWAP="fire_mn=change,fire_at=product" (build.py _swap) makes
   Kodai's Manual/Auto Fire open another battle screen file in the first battle.
 - 2026-11-29: every later battle screen now seen for real in the emulator (debugger method, NOTES.md

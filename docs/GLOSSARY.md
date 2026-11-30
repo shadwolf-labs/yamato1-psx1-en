@@ -52,6 +52,7 @@ The seat tab holds 12 letters, so the panel uses short forms; dialogue uses the 
 Move Crew (クルー移動), Manual Fire (手動砲撃), Auto Fire (自動砲撃), Steer Ship (ヤマト操縦),
 Destination (目的地設定), Warp Prep (ワープ準備), Warp (ワープ航法), Cancel Warp (ワープ解除),
 Full Stop (強制停止), Route Map (航路図確認), Repairs (修理指示), Boost Output (出力強制UP),
+Steering modes (icons MOVE / ROT. / SHIFT; tutorials: "Move", "Rotate", "Shift"),
 Production (生産), Launch (出撃), Treatment (集中治療; dialogue: intensive care), Rally Crew (全クルー激励), Wait a Day (一日待機).
 
 ## Weapons and ship systems
