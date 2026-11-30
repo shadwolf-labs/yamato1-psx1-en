@@ -321,3 +321,6 @@ Each character is a 16-byte record, little-endian:
 - Seen on screen this way: Launch, Black Tiger launch lines, fighter orders, all formation names, Nearest Foe /
   Pick Target (both fighter files), Cosmo Zero launch and orders, the four status words, Move Crew with "Move ▶"
   titles, Treatment patient list and its question, the aiming label. (Production was seen earlier via YM_SWAP.)
+
+- Title crew messages: tools/redux/plans/allclip.lua patches the title script in memory (random range 8 -> 1, length
+  table slot 0 = length of YM_CLIP, play command channel = YM_CLIP) and keeps the cleared bit set. All 8 checked.

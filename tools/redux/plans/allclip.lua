@@ -30,6 +30,7 @@ ym_clip = PCSX.Events.createEventListener("GPU::Vsync", function()
     end
 end)
 local p = {}
-for t = 110, 230, 2 do p[#p + 1] = { frame = t * 60, shot = string.format("t%03d", t) } end
+local step = tonumber(os.getenv("YM_STEP") or "120")
+for f = 110 * 60, 230 * 60, step do p[#p + 1] = { frame = f, shot = string.format("f%05d", f) } end
 p[#p + 1] = { frame = 231 * 60, quit = true }
 return p

@@ -269,3 +269,6 @@ outside patcher, README for the release.
   Kodai's Manual/Auto Fire open another battle screen file in the first battle.
 - 2026-11-29: every later battle screen now seen for real in the emulator (debugger method, NOTES.md
   "Reaching the later battle screens"); README's known limitation about them can be removed in the next release.
+- 2026-11-29: all 8 title-screen crew messages (ALL.STR, played after the game is cleared) seen with every subtitle
+  line in order (tools/redux/plans/allclip.lua: forces the cleared bit and the message number; YM_CLIP, YM_STEP).
+  README's other known limitation can go too in the next release.
