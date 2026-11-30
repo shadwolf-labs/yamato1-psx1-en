@@ -277,3 +277,6 @@ outside patcher, README for the release.
 - Built from main (pending fixes + steering tutorial names), both versions pass Delta Patcher (patched md5 rev0
   8516976f..., Rev 1 f365a590...). https://github.com/shadwolf-labs/yamato1-psx1-en/releases/tag/v1.1.1
 - README: no known limitations. Nothing outstanding; next step only if the user reports something.
+- Clean-up (user OK): test discs, captures (kept the two summary sheets), Rev 1 check disc, old patches (on GitHub)
+  and logs deleted (~4 GB). Play/Yamato (English 1.1.1).bin/.cue = the released disc for playing (md5 8516976f...,
+  boots to the title in Redux). Kept: originals, work/redump, work/disc*, work/audio, work/movies, work/duckstation.
