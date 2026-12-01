@@ -3,7 +3,7 @@
 An English fan translation of *Uchuu Senkan Yamato: Haruka naru Hoshi Iscandar* (宇宙戦艦ヤマト 遥かなる星イスカンダル,
 Bandai, 1999, SLPS-01900) for the Sony PlayStation, by **shadwolf-labs**.
 
-**Current version: 1.1.2** (30 November 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.1.3** (30 November 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -26,6 +26,7 @@ Bandai, 1999, SLPS-01900) for the Sony PlayStation, by **shadwolf-labs**.
 - Title subtitle "The Faraway Planet Iscandar" and credit line
 - English subtitles for all 17 voiced movies and for Starsha's message on the title screen
   (songs are not subtitled)
+- The ending's staff credits (drawn into the movie) in English: each card and the scrolling list, on a black box
 
 Names follow the Japanese original (Kodai, Okita, Gamilas ...); Dessler and the "Cosmo DNA" follow the
 Star Blazers dub. Every name is the same wherever it appears (dialogue, menus, battle screens); the list is
@@ -37,8 +38,8 @@ There is one patch for each Redump dump of the game; each translates that versio
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.1.2].xdelta` |
-| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.1.2].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.1.3].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.1.3].xdelta` |
 
 Apply the patch to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another
 xdelta patcher, and keep your `.cue` next to the patched `.bin`.
@@ -83,6 +84,9 @@ fan project, not affiliated with the rights holders. Please own the original gam
 
 ## Version history
 
+- **1.1.3** (2026-11-30): the staff credits in the ending movie are in English (each brush-stroke card and the
+  scrolling list, on a black box over the Japanese). Names are read from the Japanese; a few readings are
+  best guesses (no English credits list exists).
 - **1.1.2** (2026-11-30): three place captions inside scene pictures were still in Japanese and are now in English:
   "Officer Academy" and "Earth Fleet Command" (the corridor outside the meeting room, start of the game) and
   "144 days later / Milky Way, Orion" (return voyage). Found by the Eiyuu no Kiseki translation, which reuses

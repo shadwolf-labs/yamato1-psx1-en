@@ -40,6 +40,7 @@ Start-Sleep -Seconds 1
 $msg = $null
 for ($i = 0; $i -lt 900 -and -not $msg; $i++) {
   Start-Sleep -Seconds 1
+  if ($p.HasExited) { $msg = "(Delta Patcher was closed before its result could be read)"; break }
   $wins = $root.FindAll([System.Windows.Automation.TreeScope]::Children, $pc)
   foreach ($w in $wins) {
     if ($w.Current.Name -ne "Delta Patcher" -or $wins.Count -gt 1) {
