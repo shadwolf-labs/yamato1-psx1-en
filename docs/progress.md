@@ -292,3 +292,18 @@ outside patcher, README for the release.
 - Learned: captions can sit anywhere in a picture, not only in the hidden rows below 224.
 - Not acted on: the Game 2 voice-clip note (for Saraba only).
 - Next: nothing pending.
+
+## 1.1.3 published (2026-11-30): ending staff credits in English
+- Finished: END00's burned-in credits (17 brush-stroke cards + the scrolling list) subtitled in English on a black
+  box (script/credits_en.json; moviesubs "[box]"). Code block 24 -> 26 KB. Checked in Redux: the whole ending on a
+  test disc and on the Rev 1 release disc; the first real battle and scn_b08d still run (heap ~500 KB free above
+  its top). Delta Patcher: both patches give identical discs (rev0 583ff6d7..., Rev 1 561359dc...); downloads
+  verified. https://github.com/shadwolf-labs/yamato1-psx1-en/releases/tag/v1.1.3. Play/ holds 1.1.3.
+- Learned: the early movie survey missed END00's credits; exepatch's free room must count the .space buffers.
+  Movie test poke window moved (YM_POKEFROM=1200). deltapatcher_test.ps1 hung when the result dialog was closed
+  before it was read; it now stops when Delta Patcher exits.
+- Names only the user (or a Japanese speaker) can confirm, best-guess readings: Keitora (啓乕), Kazutomo Hara,
+  Shinofuji, Hinata, Hiroki Shiroma, Bansui Hirota, Hanma, Tsuyoshi Hondate, Ikiro Tanaka, Mikito Someya,
+  Masaaki Kayumi, Yoshiaki Seo, Azumi Nishimura (Japanese in work/credits_ja.json).
+- Clean-up (user OK): 1.1.1/1.1.2 patches, test captures, Rev 1 check disc, logs, scratch files deleted.
+- Next: nothing pending.
