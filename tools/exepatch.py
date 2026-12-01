@@ -23,7 +23,7 @@ from mipsasm import assemble
 
 import reloc
 ORIG_BASE = reloc.load_addr()          # 0x8010E800 original release, 0x8010DF00 Rev 1
-RESERVE = 0x6000   # 24 KB (was 16 KB; movie + title voice subtitles need the room)
+RESERVE = 0x6800   # 26 KB (16 KB at first; 24 KB for movie + title voice subtitles; 26 KB with the ending credits)
 BASE = ORIG_BASE - RESERVE
 
 ASM = r"""

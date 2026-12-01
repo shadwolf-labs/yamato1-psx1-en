@@ -1,0 +1,285 @@
+{
+ "_note": "Ending staff credits (END00), English subtitles in a black box: [start s, end s, English]. The Japanese they translate is in work/credits_ja.json (not in git). Scroll part timed from the measured scroll (1.533 px/frame, NOTES.md). tools/movietime.py adds it to script/movies.json.",
+ "END00": [
+  [
+   5.0,
+   9.0,
+   "Creator, World Design & Supervision:\nLeiji Matsumoto"
+  ],
+  [
+   9.0,
+   13.0,
+   "Main Programmer: Ikuya Mochida"
+  ],
+  [
+   13.0,
+   18.0,
+   "Programmers:\nKenji Nishida, Jun Horikawa"
+  ],
+  [
+   18.0,
+   20.0,
+   "System Design: Hidekazu Funakoshi"
+  ],
+  [
+   20.0,
+   22.0,
+   "3D Modeling:\nJunji Kawamoto, Toru Mizomoto"
+  ],
+  [
+   22.0,
+   26.0,
+   "3D Graphics: Ryoko Inoue,\nHiroki Shiroma, Nozomi Taniguchi"
+  ],
+  [
+   26.0,
+   30.0,
+   "2D Graphics:\nRieko Doi, Michiaki Takahashi"
+  ],
+  [
+   30.0,
+   34.0,
+   "Sound Effects & Music:\nKen Kojima (DTC), Atsushi Migaki"
+  ],
+  [
+   34.0,
+   36.6,
+   "Scenario: Takehiko Kishi\nMechanical Design: Kazutaka Miyatake"
+  ],
+  [
+   36.6,
+   38.0,
+   "Character Design: Keisuke Masunaga"
+  ],
+  [
+   38.0,
+   40.0,
+   "Cast\nSusumu Kodai: Koichi Yamadera"
+  ],
+  [
+   40.0,
+   42.0,
+   "Yuki Mori: Yoko Asagami\nJuzo Okita: Goro Naya"
+  ],
+  [
+   42.0,
+   44.7,
+   "Daisuke Shima: Isao Sasaki\nShiro Sanada: Takeshi Aono"
+  ],
+  [
+   44.7,
+   46.0,
+   "Sakezo Sado: Ichiro Nagai"
+  ],
+  [
+   46.0,
+   50.0,
+   "Hikozaemon Tokugawa: Ichiro Nagai\nAnalyzer: Kenichi Ogata"
+  ],
+  [
+   50.0,
+   52.0,
+   "Kenjiro Ota: Yoshito Yasuhara"
+  ],
+  [
+   52.0,
+   54.7,
+   "Yoshikazu Aihara: Shinji Nomura\nYasuo Nambu: Kazuo Hayashi"
+  ],
+  [
+   54.7,
+   56.0,
+   "Saburo Kato: Akira Kamiya"
+  ],
+  [
+   56.0,
+   58.7,
+   "Starsha: Miyuki Ueda\nMamoru Kodai: Taichiro Hirokawa"
+  ],
+  [
+   58.7,
+   60.0,
+   "Dessler: Masato Ibu"
+  ],
+  [
+   60.0,
+   62.7,
+   "Hiss: Keisuke Yamashita\nSchulz: Takeshi Obayashi"
+  ],
+  [
+   62.7,
+   64.0,
+   "Domel: Osamu Kobayashi"
+  ],
+  [
+   64.0,
+   66.7,
+   "Gamilas Soldier: Kazuyuki Ishikawa\nYamato Crew A: Bansui Hirota"
+  ],
+  [
+   66.7,
+   68.0,
+   "Yamato Crew B: Toshiaki Doi"
+  ],
+  [
+   68.0,
+   73.0,
+   "Producers: Hisaya Yabusaki (BEC),\nHiroaki Hori (BEC)"
+  ],
+  [
+   73.0,
+   80.0,
+   "Director: Takehiko Kishi"
+  ],
+  [
+   82.93,
+   86.23,
+   "Sound Production: Astro Vision\nSound Engineer: Hiroyuki Keitora"
+  ],
+  [
+   86.33,
+   89.49,
+   "Recording: Theatre Echo, Abaco Studio"
+  ],
+  [
+   89.59,
+   93.05,
+   "CG Producer: Junichi Doi (PD Inc.)\nCG Director: Kazutomo Hara (PD Inc.)"
+  ],
+  [
+   93.15,
+   95.36,
+   "CG Visuals (PD Inc.):\nShohei Muramatsu, Toyokazu Shinofuji"
+  ],
+  [
+   95.46,
+   99.18,
+   "Miki Hinata, Miho Hayashi,\nYasuhiro Hanafusa, Yuri Kawada"
+  ],
+  [
+   99.28,
+   102.75,
+   "Animation Direction: Yuji Asada\nAnimation Supervisor: Keisuke Masunaga"
+  ],
+  [
+   102.85,
+   105.66,
+   "Key Animation: Keisuke Masunaga,\nMasaaki Iwane, Hiromi Naganawa"
+  ],
+  [
+   105.76,
+   109.18,
+   "In-Betweens: Ashi Productions\nShanghai Hongqiao Animation: Jiao Lili"
+  ],
+  [
+   109.28,
+   111.53,
+   "Kino Production: Yoshiko Ando,\nMidori Saito, Masami Mori"
+  ],
+  [
+   111.63,
+   113.83,
+   "Eriko Nomura, Junichi Hanma,\nTakamasa Ishikawa, Shunsuke Kondo"
+  ],
+  [
+   113.93,
+   116.18,
+   "Azusa Oikawa, Naoyasu Shimada,\nTatsunori Ozawa, Mayumi Tamura"
+  ],
+  [
+   116.28,
+   118.05,
+   "Natsuko Chiba, Yoshiaki Honda"
+  ],
+  [
+   118.15,
+   120.36,
+   "Studio Cockpit: Yoko Kosone,\nSatsuki Muramatsu, Takehiro Matsumoto"
+  ],
+  [
+   120.46,
+   122.7,
+   "Mariko Aikawa, Tomomichi Katsube,\nChinatsu Ueno, Hiromi Suzuki"
+  ],
+  [
+   122.8,
+   125.66,
+   "Noriko Kai, Tsuyoshi Hondate,\nKayo Oshima, Noriko Sugiyama"
+  ],
+  [
+   125.76,
+   129.18,
+   "Digital Compositing: Yuji Asada\nProduction Manager: Masahiko Watanabe"
+  ],
+  [
+   129.28,
+   132.75,
+   "Color Design: Takehiro Ishikawa\nColor Assignment: Takehiro Ishikawa"
+  ],
+  [
+   132.85,
+   134.44,
+   "Digital Ink & Paint:\nTakehiro Ishikawa, Toshiyuki Matsuda"
+  ],
+  [
+   134.54,
+   136.79,
+   "Nobuyuki Eguchi, Mayumi Oikawa,\nMaki Okubo, Ikiro Tanaka"
+  ],
+  [
+   136.89,
+   139.79,
+   "Hideki Kanai, Eriko Tsuchiya,\nNozomi Kawai, Taichi Sasaki"
+  ],
+  [
+   139.89,
+   141.57,
+   "Ending & Package Art: Keisuke Masunaga"
+  ],
+  [
+   141.67,
+   143.83,
+   "Ending Ink & Paint:\nTakehiro Ishikawa, Ippei Kobayashi"
+  ],
+  [
+   143.93,
+   145.66,
+   "Package Ink & Paint: Takehiro Ishikawa"
+  ],
+  [
+   145.76,
+   147.44,
+   "Special Thanks:\nMikito Someya (Bandai Visual)"
+  ],
+  [
+   147.54,
+   151.31,
+   "Masaaki Kayumi, Naoyoshi Kitatani,\nYoshiaki Seo, Azumi Nishimura"
+  ],
+  [
+   151.41,
+   154.18,
+   "Game Concept: Bandai Co., Ltd.\nBEC Co., Ltd. Section 3"
+  ],
+  [
+   154.28,
+   155.92,
+   "CG Movies: PD Inc."
+  ],
+  [
+   156.02,
+   158.31,
+   "Digital Animation:\nStudio Cockpit, Studio Peacock"
+  ],
+  [
+   158.41,
+   160.05,
+   "Game Development:\nVingt-et-un Systems Corporation"
+  ],
+  [
+   160.15,
+   167.33,
+   "Development Assistance:\nNK System Co., Ltd."
+  ]
+ ]
+}

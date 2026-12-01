@@ -12,6 +12,7 @@ import moviesubs
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 EN = os.path.join(ROOT, "script", "movies_en.json")
+CREDITS = os.path.join(ROOT, "script", "credits_en.json")   # ending staff credits: timed already, drawn in a box
 
 
 def srt(name):
@@ -65,6 +66,17 @@ def main():
                 bad.append(p)
             res.append(["%.2f" % start, "%.2f" % end, p])
         out[name] = res
+    for name, lines in json.load(open(CREDITS, encoding="utf-8")).items():
+        if name.startswith("_"):
+            continue
+        out[name] = []
+        for s, e, text in (x[:3] for x in lines):
+            try:
+                moviesubs.wrap(text)
+            except ValueError:
+                print("TOO LONG", name, repr(text))
+                bad.append(text)
+            out[name].append(["%.2f" % s, "%.2f" % e, moviesubs.BOX + text])
     if bad:
         sys.exit(1)
     json.dump(out, open(moviesubs.SUBS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

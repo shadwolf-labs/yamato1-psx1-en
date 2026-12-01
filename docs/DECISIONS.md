@@ -30,3 +30,7 @@ docs/PLAN.md.
   Spelling choice Raineck/Aluminart: closer to the katakana; reverse by swapping the FIX lines.
 - Short forms only where a box is too small (seat tab, lists), listed in the glossary. unlock.dat (an unused
   stale copy of the weapon screen) keeps its old short names where English could not fit.
+
+## Ending credits (1.1.3)
+- 2026-11-30: Ending staff credits (END00, burned into the movie) subtitled in English on a black box, role + name, timed to each brush card and to the scrolling list; staff names romanized from the Japanese (main staff and cast match Japanese Wikipedia; actors' usual spellings); uncertain readings listed in docs/progress.md. Why: user chose "subtitle the whole credits"; box per the overlap rule. Reverse: script/credits_en.json, BOX in tools/moviesubs.py.
+- 2026-11-30: Code block below the program 24 KB -> 26 KB (heap 2 KB smaller) for the credit text. Why: the top ~209 KB of the heap is never used (NOTES.md). Reverse: RESERVE in tools/exepatch.py.

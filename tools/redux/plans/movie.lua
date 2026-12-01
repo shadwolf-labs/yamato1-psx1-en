@@ -11,7 +11,7 @@ for f = tonumber(os.getenv("YM_POKEFROM") or "2330"), tonumber(os.getenv("YM_POK
     p[#p + 1] = { frame = f, poke = tonumber(os.getenv("YM_MOVIEVAR") or "0x8019484C") + 4, value = fr, size = 4 }
 end
 local i = 0
-for f = 2400, 2400 + secs * 60, 10 do
+for f = 2400, 2400 + secs * 60, tonumber(os.getenv("YM_SHOTSTEP") or "10") do
     i = i + 1
     p[#p + 1] = { frame = f, shot = string.format("v%04d", f) }
 end

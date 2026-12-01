@@ -324,3 +324,18 @@ Each character is a 16-byte record, little-endian:
 
 - Title crew messages: tools/redux/plans/allclip.lua patches the title script in memory (random range 8 -> 1, length
   table slot 0 = length of YM_CLIP, play command channel = YM_CLIP) and keeps the cleared bit set. All 8 checked.
+
+## Ending staff credits (END00, 2026-11-30)
+- END00 (file 59, 2804 frames) has the staff credits burned in (the earlier "no captions in movies" sampling
+  missed them): 0-80 s brush-stroke cards (staff, then the voice cast with character names), 81-168 s a
+  scrolling list at 1.533 px per frame (11.5 px per 7.5 frames), last line gone by frame ~2525.
+- English: script/credits_en.json [start s, end s, English] (Japanese beside it in work/credits_ja.json); movietime.py adds it to movies.json with
+  the "[box]" prefix. moviesubs: text starting with byte 1 + half width gets every undrawn mask pixel in the
+  text's rows (from one row above) and width set to black (BOXHW/BOXY0, after the outline pass).
+- Scroll timing: a line at y in the stitched scroll (median of the 2-per-second frames, frame i = t*2) is at
+  screen row y + 4 - (f/7.5 - 161) * 11.5 at movie frame f (checked against 3 frames, within 4 px). English
+  shows from row 175 (just above the box) until the next group gets there.
+- Code block now 26 KB (RESERVE 0x6800). Size check: exepatch's assert counts the .space buffers (MASK, TBUF);
+  trailing zeros are not free room.
+- movie.lua: YM_POKEFROM=1200 was needed on the 26 KB test disc (the opening started before frame 2330);
+  YM_SHOTSTEP sets the screenshot interval.
