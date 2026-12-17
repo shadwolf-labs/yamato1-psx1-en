@@ -261,6 +261,10 @@ def build(orig=None, jump=None):
     assert (heap - RESERVE) >> 16 == 0xF, "lui a1, 0x000f would need changing too"
     # font hook
     put(0x80168A8C, [0x08000000 | (sym["GLYPH"] >> 2) & 0x3FFFFFF, 0], [0x27BDFFE0, 0xAFB10014])
+    # Text speed "Fast": after a wait the game clears the box and re-lays out the rest of the message at
+    # 16 pixels per record ($80123FD0 loop), which crushed our one-letter-per-record messages (NOTES.md).
+    # Keep each record's own x, set only y:  lw v0,0x20(sp) / sw v0,4(a3)  ->  lhu v0,0x22(sp) / sh v0,6(a3)
+    put(0x8012401C, [0x97A20022, 0, 0xA4E20006], [0x8FA20020, 0, 0xACE20004])
     # title credit line
     put(0x80157C08, [jal(sym["CREDHOOK"])], [jal(reloc.R(0x8016924C))])
     # movie subtitles (tools/moviesubs.py)

@@ -339,3 +339,15 @@ Each character is a 16-byte record, little-endian:
   trailing zeros are not free room.
 - movie.lua: YM_POKEFROM=1200 was needed on the 26 KB test disc (the opening started before frame 2330);
   YM_SHOTSTEP sets the screenshot interval.
+
+## Text speed "Fast" re-lays out messages (found 2026-12-16 from a player's video)
+- Options "Text speed": Slow (default) scrolls the 4-line box at a wait; Fast clears the box instead, and the
+  routine that does it ($80123F00, loop $80123FD0) frees the shown glyphs, then REWRITES x/y of every remaining
+  record of the message: x = 16 per record, y = 16 per line (flag 0x10 starts a line). Japanese and our pair
+  records are 16 px apart anyway, so only one-letter-per-record messages (8 px) broke: letters 16 px apart, no
+  spaces, lines cut by the box (442 messages with waits in 222 files in 1.1.3). Also a pair message with a
+  skipped "  " record or "{@N}" columns would shift (3 such messages).
+- Fix (exepatch): $8012401C lw v0,0x20(sp) -> lhu v0,0x22(sp); $80124024 sw v0,4(a3) -> sh v0,6(a3): the game
+  sets only y, our x stays. Checked in Redux with Fast: scn_b08d (Okita) and scn_a06 (Starsha) clean; Slow unchanged.
+- Test plan tools/redux/plans/optscene.lua: change title options (default: Text speed -> Fast), then a scene jump.
+  Test everything text-related with BOTH text speeds.

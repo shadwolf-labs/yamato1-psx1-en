@@ -307,3 +307,17 @@ outside patcher, README for the release.
   Masaaki Kayumi, Yoshiaki Seo, Azumi Nishimura (Japanese in work/credits_ja.json).
 - Clean-up (user OK): 1.1.1/1.1.2 patches, test captures, Rev 1 check disc, logs, scratch files deleted.
 - Next: nothing pending.
+
+## 2026-12-16: "Text speed: Fast" bug (from a player's YouTube video, screenshots in wth/)
+- Found: with Options > Text speed = Fast, the text after each "continue" mark in long messages came out as one
+  letter per 16-px cell with no spaces, cut off at the box edge (e.g. Okita in scn_b08d). The game re-lays out
+  the rest of a message at 16 px per character when Fast clears the box; our one-letter-per-record messages
+  (8 px apart) don't survive that. 442 messages in 222 files were affected in 1.1.3 (all releases since 1.0).
+  Slow (the default, used in all earlier tests) was fine. Details in NOTES.md.
+- Fixed: two instructions in the game's re-layout (exepatch.py): it now sets only the line height and keeps our
+  letter positions. Checked in Redux with Fast: scn_b08d and scn_a06 (Starsha's long message) clean, Rev 1
+  scn_b08d clean; Slow unchanged. Test discs test_lng2 (original release) and test_r1lng2 (Rev 1).
+- New test plan tools/redux/plans/optscene.lua (sets title options, then jumps to a scene).
+- Learned: always test text with both text speeds. Seen but not changed: the last letter of a full 28-letter line
+  can sit under the "continue" arrow (e.g. "too." in scn_b08d), same in every version and both speeds.
+- Needs the user: OK to publish 1.1.4 (both versions) with this fix.
