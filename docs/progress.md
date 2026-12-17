@@ -321,3 +321,12 @@ outside patcher, README for the release.
 - Learned: always test text with both text speeds. Seen but not changed: the last letter of a full 28-letter line
   can sit under the "continue" arrow (e.g. "too." in scn_b08d), same in every version and both speeds.
 - Needs the user: OK to publish 1.1.4 (both versions) with this fix.
+
+## 1.1.4 published (2026-12-17): Text speed "Fast" fix
+- Both versions built with tools/release.py; Delta Patcher 3.1.6 gives discs identical to the builds (rev0 md5
+  bdfa0892..., Rev 1 7d8b3463...). Release disc boots in Redux, options set to Fast, NEW GAME starts.
+  https://github.com/shadwolf-labs/yamato1-psx1-en/releases/tag/v1.1.4 (downloads verified by md5).
+- Learned: gh release create treats "[...]" in file names as a pattern; upload copies with dotted names.
+- Play/ holds 1.1.4 (1.1.3 still there until the user OKs removing it).
+- Needs the user: OK to delete Play/ 1.1.3, the 1.1.3 patches in work/release, test_lng2/test_r1lng2, check_rev1.bin
+  and the Delta Patcher copies in captures/dp_rev0, dp_rev1 (~3.5 GB).
