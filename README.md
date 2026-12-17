@@ -3,7 +3,7 @@
 An English fan translation of *Uchuu Senkan Yamato: Haruka naru Hoshi Iscandar* (宇宙戦艦ヤマト 遥かなる星イスカンダル,
 Bandai, 1999, SLPS-01900) for the Sony PlayStation, by **shadwolf-labs**.
 
-**Current version: 1.1.3** (30 November 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.1.4** (17 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -38,8 +38,8 @@ There is one patch for each Redump dump of the game; each translates that versio
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.1.3].xdelta` |
-| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.1.3].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan).bin` (original release, SLPS-01900) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) [English 1.1.4].xdelta` |
+| `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1).bin` (Rev 1, SLPS-01900 / SLPS-03234) | `Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1) [English 1.1.4].xdelta` |
 
 Apply the patch to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another
 xdelta patcher, and keep your `.cue` next to the patched `.bin`.
@@ -84,6 +84,9 @@ fan project, not affiliated with the rights holders. Please own the original gam
 
 ## Version history
 
+- **1.1.4** (2026-12-17): with the option "Text speed: Fast", long messages came out garbled after each
+  "continue" mark (one letter per wide space, no spaces, lines cut off at the box edge). Fixed; "Slow" was
+  never affected. Thanks to the player whose video showed it.
 - **1.1.3** (2026-11-30): the staff credits in the ending movie are in English (each brush-stroke card and the
   scrolling list, on a black box over the Japanese). Names are read from the Japanese; a few readings are
   best guesses (no English credits list exists).
