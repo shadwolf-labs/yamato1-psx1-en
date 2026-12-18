@@ -327,6 +327,6 @@ outside patcher, README for the release.
   bdfa0892..., Rev 1 7d8b3463...). Release disc boots in Redux, options set to Fast, NEW GAME starts.
   https://github.com/shadwolf-labs/yamato1-psx1-en/releases/tag/v1.1.4 (downloads verified by md5).
 - Learned: gh release create treats "[...]" in file names as a pattern; upload copies with dotted names.
-- Play/ holds 1.1.4 (1.1.3 still there until the user OKs removing it).
-- Needs the user: OK to delete Play/ 1.1.3, the 1.1.3 patches in work/release, test_lng2/test_r1lng2, check_rev1.bin
-  and the Delta Patcher copies in captures/dp_rev0, dp_rev1 (~3.5 GB).
+- Play/ holds 1.1.4. Clean-up (user OK): 1.1.3 play disc and patches, test_lng2/test_r1lng2, check_rev1.bin and
+  the Delta Patcher copies deleted (~3.5 GB).
+- Next: nothing pending.
