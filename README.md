@@ -3,6 +3,8 @@
 An English fan translation of *Uchuu Senkan Yamato: Haruka naru Hoshi Iscandar* (宇宙戦艦ヤマト 遥かなる星イスカンダル,
 Bandai, 1999, SLPS-01900) for the Sony PlayStation, by **shadwolf-labs**.
 
+**Also known as:** Space Battleship Yamato: Distant Star Iscandar, Star Blazers. **Platform:** PlayStation (PS1 / PSX).
+
 **Current version: 1.1.4** (17 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
